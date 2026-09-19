@@ -1,5 +1,10 @@
 # ParchApp Android Wiki
 
+
+##VIDEO DE FUNCIONAMIENTO
+[https://youtube.com/playlist?list=PLIambY0uc7Io&si=XtWiF_KQspTCbIws](https://youtube.com/playlist?list=PLIambY0uc7Io&si=XtWiF_KQspTCbIws)
+
+
 ## Overview
 
 ParchApp is a native Android application that helps university students plan activities together. It lets a user share their live availability, see when friends and roommates are free, join or propose group plans, and confirm activities with a group in a few taps.
