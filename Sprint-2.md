@@ -2,7 +2,6 @@
 
 The following Business Questions (BQs) define the information and knowledge that can be obtained from ParchApp's data through an analytics engine. 
 
-
 | ID | Type | Business Question | Justification |
 |---|---|---|---|
 | **BQ1** | **Type 1. App Telemetry** | What is the average response time of the availability engine when calculating common time slots for groups of different sizes? | The availability engine is one of ParchApp's core technical components. Measuring its response time helps detect performance problems and determine whether larger groups significantly affect calculation time. |
