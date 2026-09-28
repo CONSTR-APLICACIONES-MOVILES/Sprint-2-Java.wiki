@@ -30,7 +30,7 @@ The following Business Questions (BQs) define the information and knowledge that
 ---
 ## 3. Analytics Pipeline
 
-![Analytics_Pipeline](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Analytics_Pipeline.png))
+![Analytics_Pipeline](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Analytics_Pipeline.png)
 
 **1. Data source.** Every event goes through one class, `AnalyticsTracker`. The views never call Firebase directly, so event names and parameters stay the same across the app. Business data, such as groups and activities, is written to Firestore.
 
@@ -65,7 +65,7 @@ The following Business Questions (BQs) define the information and knowledge that
 ## 3. Architecture Design
 
 ### 3.1 General MVC architecture
-
+![MVC](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/MVC.png)
 
 
 The **General MVC architecture, adapted to Android,** is ideal for ParchApp because it separates the data, the interaction logic and the presentation. XML layouts are the View, Activities and bottom sheets are the Controller, and entities, domain services and repositories form the Model.
@@ -81,7 +81,7 @@ At system level the app follows a **client-server** style. The Android app is th
 
 ### 3.2 Repository pattern for data access
 
-
+![Repository pattern](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Repositorypattern.png)
 
 The **Repository pattern for data access, implemented in Java by Juan David Guzmán Casadiego,** gives each entity one access point. Controllers never know if the data comes from the local cache or from Firestore, so if we change the backend, only the repositories change.
 
@@ -92,7 +92,7 @@ The **Repository pattern for data access, implemented in Java by Juan David Guzm
 
 ### 3.3 Strategy pattern for slot ranking
 
-
+![Strategy pattern](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Strategypattern.png)
 
 The **Strategy pattern for slot ranking, implemented in Java by Juan David Guzmán Casadiego,** lets `AvailabilityEngine` rank common time slots with different criteria without changing its code. The engine depends on the `SlotRanker` interface, and each ranking is a separate class.
 
@@ -103,10 +103,10 @@ The **Strategy pattern for slot ranking, implemented in Java by Juan David Guzm�
 
 Each member implemented one ranking. `OverlapRanking` by Juan David orders slots by the number of available members. `PreferenceRanking` by Tatiana uses each member's preferred hours. `SoonestRanking` by David Alfonso breaks ties by the earliest start.
 
-### 3.4 Observer pattern for real-time group updates
+### 3.4  pattern for real-time group updates
 
 
-
+![Observer pattern](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Observerpattern.png)
 The **Observer pattern for real-time group updates, implemented in Java by Tatiana Pérez Suancha,** keeps the screens synchronised with Firestore. When someone confirms a plan, every open screen updates at once, without asking the server again and again. The backend is decoupled from the UI, which improves modularity and keeps the experience responsive.
 
 - `GroupDetailActivity`, `DashboardActivity` and `CreateGroupActivity` implement the `GroupListener` interface.
@@ -118,7 +118,7 @@ The same idea is used by `QuickStatusSheet.Listener`, which sends the new availa
 
 ### 3.5 Singleton and Facade patterns for analytics
 
-
+![Singleton and Facade patterns](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/SingletonandFacade.png)
 
 The **Singleton and Facade patterns for analytics, implemented in Java by David Alfonso Pérez Rojas,** are combined in `AnalyticsTracker`. As a Singleton, it guarantees one shared instance, so every event in the app uses the same format. As a Facade, it offers one simple method and hides the event queue, the connection check and Firebase.
 
@@ -129,7 +129,7 @@ The **Singleton and Facade patterns for analytics, implemented in Java by David 
 
 ### 3.6 Integrated architecture
 
-
+![Integrated architecture](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Integratedarchitecture.png)
 
 The **integrated architecture** gives a complete view of how all the design patterns fit inside the MVC framework. The MVC framework includes the data access layer, coordinates the real-time updates, uses the slot ranking and tracks events through the analytics module.
 
@@ -144,8 +144,7 @@ Each member contributed to one part of the architecture:
 | Layered architecture | Data | Juan David Guzmán Casadiego | Repositories and the Firestore offline cache |
 
 ### 3.7 Sequence diagram for comparing availability and creating an activity
-
-
+![Sequence diagram](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Sequence.png)
 
 The **sequence diagram for comparing availability and creating an activity** shows the main flow of ParchApp. It shows how the Repository, Strategy and Singleton patterns work together, from the moment the organiser selects a group until the Activity Created screen appears.
 
