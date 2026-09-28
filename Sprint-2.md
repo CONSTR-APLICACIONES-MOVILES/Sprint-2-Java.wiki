@@ -152,3 +152,216 @@ Each tactic answers one of the [quality scenarios defined in Sprint 1](https://g
 | Timeout and fallback | Availability, graceful degradation | 9.9 | Distance Matrix client with an 8 second timeout and a fallback message | Tatiana Pérez Suancha |
 | Batching and adaptive sensor sampling | Energy efficiency | 9.4 | `AnalyticsTracker` and `StatusService` | David Alfonso Pérez Rojas |
 
+## 4. Implemented Features
+
+Every member contributed to one functionality of each required item, as the table of each feature shows.
+
+| # | Required item | Feature | Responsible |
+|---|---|---|---|
+| F1 | a. Uses a sensor | Automatic *Commuting* status | David Alfonso Pérez Rojas |
+| F2 | b. Answers a Type 2 BQ | Recommended slot, BQ3 | Tatiana Pérez Suancha |
+| F3 | c. Context-aware | Context-aware plan card | Tatiana Pérez Suancha |
+| F4 | d. Smart feature | Best-slot recommender | Juan David Guzmán Casadiego |
+| F5 | e. Authentication | Sign in with Firebase Auth | Juan David Guzmán Casadiego |
+| F6 | f. External service, backend | Groups, activities and RSVPs in Firestore | Tatiana Pérez Suancha |
+| F7 | f. External service | Travel time from Google Maps | David Alfonso Pérez Rojas |
+
+### F1. Automatic *Commuting* status
+
+The accelerometer detects sustained movement and the GPS detects that the user left the campus area. When both agree, the app suggests changing the status to *Commuting / In transit*.
+
+| Member | Contribution |
+|---|---|
+| David Alfonso Pérez Rojas | `StatusService` with accelerometer sampling and the suggestion in Set Availability Status |
+| Tatiana Pérez Suancha | Campus area check with the Fused Location Provider and the runtime location permission |
+| Juan David Guzmán Casadiego | Live status card in the Dashboard that updates when the suggestion is accepted |
+
+### F2. Recommended slot, BQ3
+
+The Compare Availability sheet marks as *Recommended* the slot position that organisers accept without changes most often. The value comes from the BQ3 result in `config/analytics`.
+
+| Member | Contribution |
+|---|---|
+| Tatiana Pérez Suancha | `slot_selected` event and the BQ3 query that writes `suggested_slot_acceptance` |
+| Juan David Guzmán Casadiego | *Recommended* badge in `CompareAvailabilitySheet` that reads the config document |
+| David Alfonso Pérez Rojas | `was_modified` flag saved when the activity is confirmed in Activity Created |
+
+### F3. Context-aware plan card
+
+The plan card uses the current location, the current time and the connection state. It shows the travel time to the venue, warns *"You won't make it on time"* when the plan starts before the user can arrive, and shows an offline banner without connection.
+
+| Member | Contribution |
+|---|---|
+| Tatiana Pérez Suancha | Plan card in Group Details with the travel time and the late warning |
+| Juan David Guzmán Casadiego | Same card in the Today's Plans section of the Dashboard |
+| David Alfonso Pérez Rojas | `ConnectivityMonitor` that shows the offline banner |
+
+### F4. Best-slot recommender
+
+The availability engine intersects the free and busy blocks of all members for the chosen duration. Then it ranks the slots and shows the best ones first.
+
+| Member | Contribution |
+|---|---|
+| Juan David Guzmán Casadiego | `AvailabilityEngine` and `OverlapRanking`, by number of available members |
+| Tatiana Pérez Suancha | `PreferenceRanking`, by each member's preferred hours |
+| David Alfonso Pérez Rojas | `SoonestRanking`, which breaks ties by the earliest start |
+
+### F5. Sign in with Firebase Auth
+
+Users sign in with email and password or with Google Sign-In. The session is kept between launches.
+
+| Member | Contribution |
+|---|---|
+| Juan David Guzmán Casadiego | Sign In view connected to `AuthRepository`, email and password, and Google Sign-In |
+| Tatiana Pérez Suancha | *Continue as* card that restores the session with `getCurrentUser()` |
+| David Alfonso Pérez Rojas | Log out, which clears `UserSession` and returns to Sign In |
+
+### F6. Groups, activities and RSVPs in Firestore
+
+Groups, invitations and responses are read from and written to Cloud Firestore. This functionality is connected to the backend and is different from authentication.
+
+| Member | Contribution |
+|---|---|
+| Tatiana Pérez Suancha | Create Group writes the group and its invitations, and Group Details listens in real time |
+| Juan David Guzmán Casadiego | Dashboard reads the groups and today's plans |
+| David Alfonso Pérez Rojas | Activity Created reads and writes the activity and its reminder setting |
+
+### F7. Travel time from Google Maps
+
+The Distance Matrix API gives the travel time used by F3. If the API does not answer in 8 seconds, the card shows a fallback message and the user can still continue.
+
+| Member | Contribution |
+|---|---|
+| David Alfonso Pérez Rojas | `DistanceMatrixClient` with the timeout and fallback |
+| Tatiana Pérez Suancha | Travel time shown in the Group Details plan card |
+| Juan David Guzmán Casadiego | Travel time cached per activity in `ActivityRepository` |
+
+---
+
+## 5. Implemented Views
+
+Each member implemented two views in Java with the Android SDK, AppCompat and Material Components. The UI keeps the visual identity defined in MS6: primary blue `#003D9B`, a clean sans-serif typeface and custom vector icons.
+
+| View | Responsible | Navigation pattern |
+|---|---|---|
+| Sign In | Juan David Guzmán Casadiego | Root entry point, forward-only navigation into the Dashboard |
+| Home Dashboard | Juan David Guzmán Casadiego | Hub with persistent bottom navigation and modal bottom sheets |
+| Group Details | Tatiana Pérez Suancha | Pushed onto the back stack from the Dashboard, reuses its bottom sheets |
+| Create Group | Tatiana Pérez Suancha | Linear, wizard-style forward navigation with a Cancel path |
+| Activity Created & Confirmed | David Alfonso Pérez Rojas | Terminal screen that exits to Schedule or back to Home with `finishAffinity()` |
+| Set Availability Status | David Alfonso Pérez Rojas | Modal `BottomSheetDialogFragment` with no back stack entry |
+
+### 5.1 Sign In
+
+**Implemented by:** Juan David Guzmán Casadiego
+
+The Sign In view is the entry point of ParchApp. It shows the brand emblem, a *Continue as* card for returning users, the Google option and the email and password form. In Sprint 2 it is connected to Firebase Auth, F5, and it shows inline errors and a loading state.
+
+**UI/UX concepts applied:**
+- Visual hierarchy between the quick *Continue as* path and the manual form.
+- Primary and secondary call-to-action.
+- Google sign-in placed above the form to reduce friction.
+- Inline validation and error feedback.
+
+
+
+### 5.2 Home Dashboard
+
+**Implemented by:** Juan David Guzmán Casadiego
+
+This is the central hub. The greeting, invite card, live status card, today's plans and active groups scroll under a fixed header, the FAB and the bottom navigation. Secondary tasks open as bottom sheets, so the user never loses context.
+
+In Sprint 2 the plans and groups come from Firestore, F6, and the status card reflects F1.
+
+**UI/UX concepts applied:**
+- Information hierarchy across cards.
+- Progressive disclosure through bottom sheets.
+- Live status indicators.
+- A FAB for the main creation action.
+- Persistent bottom navigation.
+
+
+
+### 5.3 Group Details
+
+**Implemented by:** Tatiana Pérez Suancha
+
+This view shows the shared context of a group:
+- a banner with the synchronisation status,
+- the next group plan with its RSVP progress bar,
+- the live roster,
+- quick coordination actions,
+- a recent activity log.
+
+It reuses the Dashboard bottom sheets. In Sprint 2 it listens to Firestore in real time, F6, and shows the context-aware plan card, F3.
+
+**UI/UX concepts applied:**
+- Social presence indicators.
+- RSVP progress visualisation.
+- Component reuse across screens.
+- Role signalling with the LEADER badge.
+- Chronological activity feed.
+
+
+
+### 5.4 Create Group
+
+**Implemented by:** Tatiana Pérez Suancha
+
+This full-screen form includes:
+- group name, date and time,
+- three invitation methods: link, QR code and email chips,
+- a list of pending invitations.
+
+The link is copied with the Android clipboard API, and the QR block can be hidden to keep the form short. In Sprint 2 the group is saved in Firestore, F6.
+
+**UI/UX concepts applied:**
+- Structured form with required fields marked.
+- Progressive disclosure of the QR code.
+- Several invitation methods.
+- Dynamic chips for invitees.
+- Clear action hierarchy.
+
+
+
+### 5.5 Activity Created & Confirmed
+
+**Implemented by:** David Alfonso Pérez Rojas
+
+This confirmation screen:
+- summarises the activity that was created,
+- lists the invited friends with their RSVP state,
+- offers calendar sync with `SwitchCompat` and the reminder setting,
+- ends with two exits: *View in Schedule* or *Back to Home*.
+
+In Sprint 2 it saves the `was_modified` flag used by BQ3.
+
+**UI/UX concepts applied:**
+- Success feedback pattern.
+- Recap card that closes the loop.
+- Social proof with status pills per person.
+- Fast sharing actions.
+- Clear final actions.
+
+
+
+### 5.6 Set Availability Status
+
+**Implemented by:** David Alfonso Pérez Rojas
+
+This modal bottom sheet has:
+- five exclusive states: Available now, In Class, Deep Focus, Busy/Personal and Commuting,
+- a duration chip group,
+- an auto-sync toggle.
+
+In Sprint 2 the *Commuting* state can be suggested automatically by the sensor feature, F1.
+
+**UI/UX concepts applied:**
+- Single-selection list with a clear selected state.
+- Icon-coded categories.
+- Chip-based duration selection.
+- An automation toggle.
+- Toast feedback on save.
+
+
+
