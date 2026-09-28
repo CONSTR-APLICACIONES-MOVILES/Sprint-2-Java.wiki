@@ -29,6 +29,9 @@ The following Business Questions (BQs) define the information and knowledge that
 | **BQ8** | David Alfonso Pérez Rojas | Type 3. Feature Analysis | Which core coordination functionalities are used least frequently during the process of organizing an activity? | Comparing how often Groups, Compare Availability, Schedule, Invitations and Alerts are opened shows which features give value and which need a redesign. It is Type 3 because it measures features that are not used over time and the answer affects adding, removing or updating them. It is not shown to the user. |
 ---
 ## 3. Analytics Pipeline
+
+![Analytics_Pipeline](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Analytics_Pipeline.png))
+
 **1. Data source.** Every event goes through one class, `AnalyticsTracker`. The views never call Firebase directly, so event names and parameters stay the same across the app. Business data, such as groups and activities, is written to Firestore.
 
 **2. Ingestion.** Events wait in a local queue and are sent in batches when the phone is online. This protects the data when a student loses signal, for example inside TransMilenio, and it saves battery.
@@ -43,19 +46,78 @@ The following Business Questions (BQs) define the information and knowledge that
 
 ## 3. Architecture Design
 
-### 3.1 Architecture: overall structure and components
+### 3.1 General MVC architecture
 
-<<Imagen: página "2 Architecture" de parchapp-sprint2-diagrams.drawio>>
 
-**Rationale.** At system level ParchApp follows a **client-server** style. The Android app is the client, and Firebase and Google Maps provide authentication, storage, analytics and travel times. Heavy and shared work stays outside the phone.
 
-Inside the app we use a **layered architecture**. Controllers never talk to Firebase or to the sensors directly:
+The **General MVC architecture, adapted to Android,** is ideal for ParchApp because it separates the data, the interaction logic and the presentation. XML layouts are the View, Activities and bottom sheets are the Controller, and entities, domain services and repositories form the Model.
 
-- The **presentation layer** keeps the **MVC adapted to Android** pattern from MS7. XML layouts are the Views, and Activities and bottom sheets are the Controllers. We kept it because the prototype was already built this way.
-- The **domain layer** holds the logic that must be testable without Android: slot calculation, slot ranking and status inference.
-- The **data layer** hides where the data comes from. Changing Firestore for another backend would only change the repositories.
+This structure lets the three members of the Android team work in parallel on different screens without breaking each other. It also gives each design pattern a clear place in the code, which improves scalability and maintainability.
 
-Each member built one layer:
+- The user taps a control in a View, for example *Compare Availability*.
+- The View only sends the event to the Controller. It has no business logic.
+- The Controller updates or queries the Model through a repository or a domain service.
+- The Model answers with a callback, and the Controller updates the View.
+
+At system level the app follows a **client-server** style. The Android app is the client, and Firebase and Google Maps work as the server side.
+
+### 3.2 Repository pattern for data access
+
+
+
+The **Repository pattern for data access, implemented in Java by Juan David Guzmán Casadiego,** gives each entity one access point. Controllers never know if the data comes from the local cache or from Firestore, so if we change the backend, only the repositories change.
+
+- `DashboardActivity` and `GroupDetailActivity` depend on the `GroupRepository` interface, never on Firestore.
+- `FirestoreGroupRepository` implements the interface and reads the local cache first, then the server.
+- Every result returns through a `Callback`, so the UI thread never waits for the network.
+- `ActivityRepository` and `AuthRepository` follow the same structure.
+
+### 3.3 Strategy pattern for slot ranking
+
+
+
+The **Strategy pattern for slot ranking, implemented in Java by Juan David Guzmán Casadiego,** lets `AvailabilityEngine` rank common time slots with different criteria without changing its code. The engine depends on the `SlotRanker` interface, and each ranking is a separate class.
+
+- `CompareAvailabilitySheet` chooses a ranking and passes it to the engine with `setRanker()`.
+- The engine intersects the free and busy blocks of all members.
+- The engine delegates the order to `ranker.rank()` without knowing which ranking it is.
+- A new ranking, for example one based on the BQ3 results, only needs a new class.
+
+Each member implemented one ranking. `OverlapRanking` by Juan David orders slots by the number of available members. `PreferenceRanking` by Tatiana uses each member's preferred hours. `SoonestRanking` by David Alfonso breaks ties by the earliest start.
+
+### 3.4 Observer pattern for real-time group updates
+
+
+
+The **Observer pattern for real-time group updates, implemented in Java by Tatiana Pérez Suancha,** keeps the screens synchronised with Firestore. When someone confirms a plan, every open screen updates at once, without asking the server again and again. The backend is decoupled from the UI, which improves modularity and keeps the experience responsive.
+
+- `GroupDetailActivity`, `DashboardActivity` and `CreateGroupActivity` implement the `GroupListener` interface.
+- Each screen subscribes with `observeGroup()` when it opens.
+- When the group document changes in Firestore, `GroupRepository` receives the snapshot and calls `notifyListeners()`.
+- Each screen updates its own part: the RSVP bar, the groups card or the pending invitations. Screens unsubscribe in `onStop()` to avoid memory leaks.
+
+The same idea is used by `QuickStatusSheet.Listener`, which sends the new availability status back to the Dashboard.
+
+### 3.5 Singleton and Facade patterns for analytics
+
+
+
+The **Singleton and Facade patterns for analytics, implemented in Java by David Alfonso Pérez Rojas,** are combined in `AnalyticsTracker`. As a Singleton, it guarantees one shared instance, so every event in the app uses the same format. As a Facade, it offers one simple method and hides the event queue, the connection check and Firebase.
+
+- Every screen calls `AnalyticsTracker.getInstance()`, so the whole app shares one instance.
+- Screens only know one method: `track(name, params)`.
+- The tracker adds the event to `EventQueue` and asks `ConnectivityMonitor` if the phone is online.
+- When there is a connection, the queue is sent in one batch to `FirebaseAnalytics`, which saves battery.
+
+### 3.6 Integrated architecture
+
+
+
+The **integrated architecture** gives a complete view of how all the design patterns fit inside the MVC framework. The MVC framework includes the data access layer, coordinates the real-time updates, uses the slot ranking and tracks events through the analytics module.
+
+Controllers never call Firebase, Google Maps or the sensors directly. This keeps responsibilities separated, makes each subsystem easy to replace, and shows how the patterns collaborate in the main flows of the app.
+
+Each member contributed to one part of the architecture:
 
 | Architectural pattern | Layer | Member | What they built |
 |---|---|---|---|
@@ -63,37 +125,23 @@ Each member built one layer:
 | Layered architecture | Domain | David Alfonso Pérez Rojas | `StatusService` and the domain models used by the engine |
 | Layered architecture | Data | Juan David Guzmán Casadiego | Repositories and the Firestore offline cache |
 
-### 3.2 Architecture design: how the components interact
-
-**Sequence 1: Compare availability and create an activity**
+### 3.7 Sequence diagram for comparing availability and creating an activity
 
 
 
-**Rationale.** This is the main flow of the app, from comparing availability to creating an activity. The slot calculation runs on a background thread with `ExecutorService` and returns its result through a callback, so the UI thread never waits.
+The **sequence diagram for comparing availability and creating an activity** shows the main flow of ParchApp. It shows how the Repository, Strategy and Singleton patterns work together, from the moment the organiser selects a group until the Activity Created screen appears.
 
-The repository reads the cache first, so the comparison still works offline with the last known data. The BQ1 and BQ3 events are logged at the exact moment the time is measured or the slot is chosen, which keeps the data accurate.
+The slot calculation runs on a background thread with `ExecutorService`, so the interface never freezes. The BQ1 and BQ3 events are logged at the exact moment the time is measured or the slot is chosen, which keeps the analytics data accurate.
 
-**Sequence 2: Sign in**
-
-
-
-**Rationale.** The app never stores passwords. Firebase keeps the token and restores the session on the next launch, so returning users skip the form. This is the *Continue as* behaviour designed in MS6.
-
-### 3.3 Design patterns
+### 3.8 Sequence diagram for sign in
 
 
-| Design pattern | Where in the code | Responsible | Why |
-|---|---|---|---|
-| **Repository** | `AuthRepository`, `GroupRepository`, `ActivityRepository` | Juan David Guzmán Casadiego | One access point per entity that hides whether the data comes from the cache or from Firestore. |
-| **Strategy** | `SlotRanker` with `OverlapRanking`, `PreferenceRanking` and `SoonestRanking` | Juan David Guzmán Casadiego | The ranking criterion can change, for example after the BQ3 results, without touching `AvailabilityEngine`. |
-| **Observer** | `GroupListener`, Firestore snapshot listeners, `QuickStatusSheet.Listener` | Tatiana Pérez Suancha | Group Details reacts to new RSVPs and status changes in real time, without asking the server again and again. |
-| **Singleton + Facade** | `AnalyticsTracker` | David Alfonso Pérez Rojas | One shared instance for analytics and one simple method, `track(event, params)`, that hides batching, the offline queue and Firebase. |
 
-**Rationale.** The class diagram shows how the patterns work together. Repositories only offer asynchronous methods with a `Callback`, which is the contract the controllers depend on.
+The **sequence diagram for sign in** shows how `MainActivity` authenticates the user through `AuthRepository` and Firebase Authentication. The app never stores passwords.
 
-`GroupDetailActivity` implements `GroupListener`, so the repository notifies it when the group changes. `AnalyticsTracker` controls its single instance. `AvailabilityEngine` depends on the `SlotRanker` interface, not on one ranking, and this is what makes the Strategy easy to change.
+Firebase keeps the token and restores the session on the next launch, so returning users skip the form and see the *Continue as* card designed in MS6.
 
-### 3.4 Architectural tactics
+### 3.9 Architectural tactics
 
 Each tactic answers one of the [quality scenarios defined in Sprint 1](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-1/wiki/Sprint-1#9-quality-scenarios).
 
