@@ -40,24 +40,6 @@ The following Business Questions (BQs) define the information and knowledge that
 
 **4. Processing.** One scheduled SQL query per Business Question aggregates the raw events. No heavy calculation runs on the phone.
 
-**5. Presentation.** BQ1 and BQ8 are shown in a Looke
-**1. Data source.** Every event goes through one class, `AnalyticsTracker`. The views never call Firebase directly, so event names and parameters stay the same across the app. Business data, such as groups 
-**1. Data source.** Every event goes through one class, `AnalyticsTracker`. The views never call Firebase directly, so event names and parameters stay the same across the app. Business data, such as groups and activities, is written to Firestore.
-
-**2. Ingestion.** Events wait in a local queue and are sent in batches when the phone is online. This protects the data when a student loses signal, for example inside TransMilenio, and it saves battery.
-
-**3. Storage.** Telemetry events live in Firebase Analytics and business data lives in Cloud Firestore. Both are exported every day to BigQuery, so analytical data is separated from the data the app uses to work.
-
-**4. Processing.** One scheduled SQL query per Business Question aggregates the raw events. No heavy calculation runs on the phone.
-
-**5. Presentation.** BQ1 and BQ8 are shown in and activities, is written to Firestore.
-
-**2. Ingestion.** Events wait in a local queue and are sent in batches when the phone is online. This protects the data when a student loses signal, for example inside TransMilenio, and it saves battery.
-
-**3. Storage.** Telemetry events live in Firebase Analytics and business data lives in Cloud Firestore. Both are exported every day to BigQuery, so analytical data is separated from the data the app uses to work.
-
-**4. Processing.** One scheduled SQL query per Business Question aggregates the raw events. No heavy calculation runs on the phone.
-
 **5. Presentation.** BQ1 and BQ8 are shown in r Studio dashboard for the team. BQ3 is written back to a Firestore document that the app reads, so the answer changes what the user sees. This is the Type 2 feedback loop.
 
 **Privacy.** No event includes calendar titles, places or attendees. Only free and busy blocks, group sizes and timestamps are logged, and user IDs are anonymised before the export. This follows the privacy decisions made since MS3.
@@ -151,7 +133,7 @@ The **sequence diagram for comparing availability and creating an activity** sho
 The slot calculation runs on a background thread with `ExecutorService`, so the interface never freezes. The BQ1 and BQ3 events are logged at the exact moment the time is measured or the slot is chosen, which keeps the analytics data accurate.
 
 ### 3.8 Sequence diagram for sign in
-
+![Sign in diagram](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/sign-in.png)
 
 
 The **sequence diagram for sign in** shows how `MainActivity` authenticates the user through `AuthRepository` and Firebase Authentication. The app never stores passwords.
@@ -169,5 +151,4 @@ Each tactic answers one of the [quality scenarios defined in Sprint 1](https://g
 | Maintain a local copy of data | Availability | 9.2 | Firestore offline persistence and the local event queue | Tatiana Pérez Suancha |
 | Timeout and fallback | Availability, graceful degradation | 9.9 | Distance Matrix client with an 8 second timeout and a fallback message | Tatiana Pérez Suancha |
 | Batching and adaptive sensor sampling | Energy efficiency | 9.4 | `AnalyticsTracker` and `StatusService` | David Alfonso Pérez Rojas |
-| Data minimisation | Privacy | 9.5 | Only free and busy blocks are stored, never event titles | Whole team |
 
