@@ -1,6 +1,14 @@
 <html>
 <body>
-
+<!--StartFragment--><html><head></head><body>&lt;!--
+BORRADOR – ParchApp Android (Java). Estos comentarios NO se ven en la wiki.
+Antes de publicar, verificar contra el código:
+  1. Responsables (Juan David / Tatiana / David) de cada BQ, feature, view y patrón.
+  2. Nombres de clases y paquetes (sección 3) = los que existan en el repo.
+  3. Backend asumido: Firebase (Auth, Firestore, Cloud Messaging, Analytics) + BigQuery + Looker Studio. Cambiar si usan otro.
+  4. Reemplazar cada &lt;&lt;...&gt;&gt; por el link/imagen/valor real y borrar filas de lo que NO se implemente
+     (la rúbrica dice que lo no implementado no se considera).
+--&gt;
 <h1>Sprint 2 – ParchApp Android (Java)</h1>
 <p><strong>Team (Android Java):</strong> Juan David Guzmán Casadiego · Tatiana Pérez Suancha · David Alfonso Pérez Rojas
 <strong>Repository:</strong> <a href="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java">CONSTR-APLICACIONES-MOVILES/Sprint-2-Java</a>
