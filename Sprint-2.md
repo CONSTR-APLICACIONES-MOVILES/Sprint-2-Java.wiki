@@ -40,7 +40,25 @@ The following Business Questions (BQs) define the information and knowledge that
 
 **4. Processing.** One scheduled SQL query per Business Question aggregates the raw events. No heavy calculation runs on the phone.
 
-**5. Presentation.** BQ1 and BQ8 are shown in a Looker Studio dashboard for the team. BQ3 is written back to a Firestore document that the app reads, so the answer changes what the user sees. This is the Type 2 feedback loop.
+**5. Presentation.** BQ1 and BQ8 are shown in a Looke
+**1. Data source.** Every event goes through one class, `AnalyticsTracker`. The views never call Firebase directly, so event names and parameters stay the same across the app. Business data, such as groups 
+**1. Data source.** Every event goes through one class, `AnalyticsTracker`. The views never call Firebase directly, so event names and parameters stay the same across the app. Business data, such as groups and activities, is written to Firestore.
+
+**2. Ingestion.** Events wait in a local queue and are sent in batches when the phone is online. This protects the data when a student loses signal, for example inside TransMilenio, and it saves battery.
+
+**3. Storage.** Telemetry events live in Firebase Analytics and business data lives in Cloud Firestore. Both are exported every day to BigQuery, so analytical data is separated from the data the app uses to work.
+
+**4. Processing.** One scheduled SQL query per Business Question aggregates the raw events. No heavy calculation runs on the phone.
+
+**5. Presentation.** BQ1 and BQ8 are shown in and activities, is written to Firestore.
+
+**2. Ingestion.** Events wait in a local queue and are sent in batches when the phone is online. This protects the data when a student loses signal, for example inside TransMilenio, and it saves battery.
+
+**3. Storage.** Telemetry events live in Firebase Analytics and business data lives in Cloud Firestore. Both are exported every day to BigQuery, so analytical data is separated from the data the app uses to work.
+
+**4. Processing.** One scheduled SQL query per Business Question aggregates the raw events. No heavy calculation runs on the phone.
+
+**5. Presentation.** BQ1 and BQ8 are shown in r Studio dashboard for the team. BQ3 is written back to a Firestore document that the app reads, so the answer changes what the user sees. This is the Type 2 feedback loop.
 
 **Privacy.** No event includes calendar titles, places or attendees. Only free and busy blocks, group sizes and timestamps are logged, and user IDs are anonymised before the export. This follows the privacy decisions made since MS3.
 
