@@ -284,7 +284,8 @@ In Sprint 2 the plans and groups come from Firestore, F6, and the status card re
 
 
 ### 5.3 Group Details
-
+![View Group Details](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewGroupDetails.jpeg)
+![View Group Details2](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewGroupDetails2.jpeg)
 **Implemented by:** Tatiana Pérez Suancha
 
 This view shows the shared context of a group:
@@ -306,7 +307,7 @@ It reuses the Dashboard bottom sheets. In Sprint 2 it listens to Firestore in re
 
 
 ### 5.4 Create Group
-
+![View Create Group](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewCreateGroup.jpeg)
 **Implemented by:** Tatiana Pérez Suancha
 
 This full-screen form includes:
@@ -326,7 +327,8 @@ The link is copied with the Android clipboard API, and the QR block can be hidde
 
 
 ### 5.5 Activity Created & Confirmed
-
+![View Activity Created](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewActivityCreated.jpeg)
+![View Activity Confirmed](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewActivityConfirmed.jpeg)
 **Implemented by:** David Alfonso Pérez Rojas
 
 This confirmation screen:
@@ -347,7 +349,8 @@ In Sprint 2 it saves the `was_modified` flag used by BQ3.
 
 
 ### 5.6 Set Availability Status
-
+![View Availability Status](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewAvailabilityStatus.jpeg)
+![View Availability Status2](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewAvailabilityStatus2.jpeg)
 **Implemented by:** David Alfonso Pérez Rojas
 
 This modal bottom sheet has:
