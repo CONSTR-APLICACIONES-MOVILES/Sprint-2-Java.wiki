@@ -251,6 +251,7 @@ Each member implemented two views in Java with the Android SDK, AppCompat and Ma
 | Set Availability Status | David Alfonso Pérez Rojas | Modal `BottomSheetDialogFragment` with no back stack entry |
 
 ### 5.1 Sign In
+![View Sign In](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewSignIn.jpeg)
 
 **Implemented by:** Juan David Guzmán Casadiego
 
@@ -265,7 +266,8 @@ The Sign In view is the entry point of ParchApp. It shows the brand emblem, a *C
 
 
 ### 5.2 Home Dashboard
-
+![View Home Dashboard](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewHomeDashboard.jpeg)
+![View Home Dashboard](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewHomeDashboard2.jpeg)
 **Implemented by:** Juan David Guzmán Casadiego
 
 This is the central hub. The greeting, invite card, live status card, today's plans and active groups scroll under a fixed header, the FAB and the bottom navigation. Secondary tasks open as bottom sheets, so the user never loses context.
