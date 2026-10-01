@@ -21,11 +21,13 @@ The following Business Questions (BQs) define the information and knowledge that
 
 ---
 ## 2. Implemented Business Questions
+
 | ID | Implemented by | Type | Business Question | Rationale |
 |---|---|---|---|---|
 | **BQ1** | Juan David Guzmán Casadiego | Type 1. App Telemetry | What is the average response time of the availability engine when calculating common time slots for groups of different sizes? | The availability engine is the core of ParchApp. Measuring its latency by group size shows whether large groups slow down the experience. It is Type 1 because it measures a technical resource, it uses internal telemetry and the answer is not shown to the user. |
 | **BQ3** | Tatiana Perez Suancha | Type 2. Direct User Experience Improvement | What percentage of the time slots suggested by the recommendation engine are accepted by the organizer without being changed? | Knowing which suggestions organisers accept helps the app show better options. It is Type 2 because it is based on the user's own interactions and the answer returns to the user: the slot position that groups usually accept is marked as *Recommended*, feature F2. |
 | **BQ8** | David Alfonso Pérez Rojas | Type 3. Feature Analysis | Which core coordination functionalities are used least frequently during the process of organizing an activity? | Comparing how often Groups, Compare Availability, Schedule, Invitations and Alerts are opened shows which features give value and which need a redesign. It is Type 3 because it measures features that are not used over time and the answer affects adding, removing or updating them. It is not shown to the user. |
+| **BQ4** | Gabriel Polania | Type 2. Direct User Experience Improvement | How often are activity invitations accepted when one or more participants are marked as busy during the proposed time slot? | ParchApp combines manually created availability with free/busy information imported from external calendars. Measuring whether users accept invitations that overlap with busy periods helps determine whether a busy block should always be treated as a strict restriction or as a soft conflict. It is Type 2 because the information comes from users' availability and invitation responses, and its result can directly improve the time-slot recommendations shown in Schedule. |
 ---
 ## 3. Analytics Pipeline
 
