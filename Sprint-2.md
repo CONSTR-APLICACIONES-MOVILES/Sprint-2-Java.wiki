@@ -31,8 +31,9 @@ The following Business Questions (BQs) define the information and knowledge that
 ---
 ## 3. Analytics Pipeline
 
-![Analytics_Pipeline](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Analytics_Pipeline.png)
+![Analytics_Pipeline](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/pipelineGeneral.png)
 
+![Analytics_Pipeline2](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/pipelineGoogleCalendar.png)
 **1. Data source.** Every event goes through one class, `AnalyticsTracker`. The views never call Firebase directly, so event names and parameters stay the same across the app. Business data, such as groups and activities, is written to Firestore.
 
 **2. Ingestion.** Events wait in a local queue and are sent in batches when the phone is online. This protects the data when a student loses signal, for example inside TransMilenio, and it saves battery.
