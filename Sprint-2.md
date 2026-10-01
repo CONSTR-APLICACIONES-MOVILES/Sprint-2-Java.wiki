@@ -41,7 +41,7 @@ The following Business Questions (BQs) define the information and knowledge that
 
 **4. Processing.** One scheduled SQL query per Business Question aggregates the raw events. No heavy calculation runs on the phone.
 
-**5. Presentation.** BQ1 and BQ8 are shown in r Studio dashboard for the team. BQ3 is written back to a Firestore document that the app reads, so the answer changes what the user sees. This is the Type 2 feedback loop.
+**5. Presentation.** BQ1, BQ4, BQ8 are shown in r Studio dashboard for the team. BQ3 is written back to a Firestore document that the app reads, so the answer changes what the user sees. This is the Type 2 feedback loop.
 
 **Privacy.** No event includes calendar titles, places or attendees. Only free and busy blocks, group sizes and timestamps are logged, and user IDs are anonymised before the export. This follows the privacy decisions made since MS3.
 
