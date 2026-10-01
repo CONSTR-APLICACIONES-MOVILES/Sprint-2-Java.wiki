@@ -33,7 +33,6 @@ The following Business Questions (BQs) define the information and knowledge that
 
 ![Analytics_Pipeline](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/pipelineGeneral.png)
 
-![Analytics_Pipeline2](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/pipelineGoogleCalendar.png)
 **1. Data source.** Every event goes through one class, `AnalyticsTracker`. The views never call Firebase directly, so event names and parameters stay the same across the app. Business data, such as groups and activities, is written to Firestore.
 
 **2. Ingestion.** Events wait in a local queue and are sent in batches when the phone is online. This protects the data when a student loses signal, for example inside TransMilenio, and it saves battery.
@@ -45,6 +44,18 @@ The following Business Questions (BQs) define the information and knowledge that
 **5. Presentation.** BQ1, BQ4, BQ8 are shown in r Studio dashboard for the team. BQ3 is written back to a Firestore document that the app reads, so the answer changes what the user sees. This is the Type 2 feedback loop.
 
 **Privacy.** No event includes calendar titles, places or attendees. Only free and busy blocks, group sizes and timestamps are logged, and user IDs are anonymised before the export. This follows the privacy decisions made since MS3.
+
+![Analytics_Pipeline2](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/pipelineGoogleCalendar.png)
+
+**1. Data source.** Google Calendar is the external data source for imported availability.
+
+**2. Ingestion.** ParchApp connects to Google Calendar through the calendar integration layer. Calendar events are read and passed through a mapper that converts the external calendar format into ParchApp availability blocks.
+
+**3. Storage.** The normalized availability blocks are stored in Cloud Firestore together with the user's manually created availability. Each block keeps only the information required by ParchApp, such as the start time, end time, availability status and source. This allows imported and manually created availability to be handled through the same backend.
+
+**4. Processing.** The scheduling logic uses normalized blocks to calculate common availability and evaluate possible time slots without depending directly on Google Calendar.
+
+**5. Presentation.** The resulting availability is shown in the Schedule view as busy or available periods.
 
 ## 3. Architecture Design
 
