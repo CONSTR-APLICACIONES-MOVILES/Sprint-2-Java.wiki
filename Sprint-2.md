@@ -414,8 +414,13 @@ In Sprint 2 it saves the `was_modified` flag used by BQ3.
 
 
 ### 5.6 Set Availability Status
-![View Availability Status](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewAvailabilityStatus.png)
-![View Availability Status2](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewAvailabilityStatus2.png)
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewAvailabilityStatus.png?raw=true"
+     alt="View Availability Status"
+     width="300">
+
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewAvailabilityStatus2.png?raw=true"
+     alt="View Availability Status 2"
+     width="300">
 **Implemented by:** David Alfonso Pérez Rojas
 
 This modal bottom sheet has:
