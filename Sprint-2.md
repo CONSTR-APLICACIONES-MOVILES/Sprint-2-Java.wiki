@@ -57,7 +57,7 @@ The following Business Questions (BQs) define the information and knowledge that
 
 **5. Presentation.** The resulting availability is shown in the Schedule view as busy or available periods.
 
-## 3. Architecture Design
+# 3. Architecture Design
 
 ### Architectural Style — Client-Server
 
@@ -94,6 +94,8 @@ The Flutter development team decided to organize ParchApp using the Model-View-V
 Using MVVM allows the Flutter team to keep the UI separated from presentation and business logic. The View is responsible for rendering widgets and capturing user actions, while the ViewModel manages the state required by the screen and coordinates the operations that must be performed. This separation is especially useful for ParchApp because the application depends on several data sources and external services. 
 
 Finally, MVVM improves modifiability, testability, and parallel development. Presentation logic can be tested independently from the widgets, backend implementations can be replaced behind repository abstractions, and different team members can work on views, ViewModels, domain logic, and integrations with fewer dependencies between their changes. 
+
+## Design patterns
 
 ### Repository pattern for data access
 
