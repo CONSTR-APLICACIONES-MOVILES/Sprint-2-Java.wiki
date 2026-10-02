@@ -86,7 +86,14 @@ This structure lets the three members of the Android team work in parallel on di
 
 At system level the app follows a **client-server** style. The Android app is the client, and Firebase and Google Maps work as the server side.
 
-## Design patterns
+
+### MVVM architecture
+
+The Flutter development team decided to organize ParchApp using the Model-View-ViewModel (MVVM) architectural pattern. Flutter has declarative and reactive approach to user interfaces that makes this pattern a natural fit. In Flutter, the interface is rebuilt when its state changes, and mechanisms such as ValueNotifier, ChangeNotifier, Streams, and similar state-listening tools allow the View to react to changes without containing the business logic that produced them. This matches the MVVM principle in which the View observes the state exposed by the ViewModel.     
+
+Using MVVM allows the Flutter team to keep the UI separated from presentation and business logic. The View is responsible for rendering widgets and capturing user actions, while the ViewModel manages the state required by the screen and coordinates the operations that must be performed. This separation is especially useful for ParchApp because the application depends on several data sources and external services. 
+
+Finally, MVVM improves modifiability, testability, and parallel development. Presentation logic can be tested independently from the widgets, backend implementations can be replaced behind repository abstractions, and different team members can work on views, ViewModels, domain logic, and integrations with fewer dependencies between their changes. 
 
 ### Repository pattern for data access
 
