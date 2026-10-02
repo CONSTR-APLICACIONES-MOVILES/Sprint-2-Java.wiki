@@ -67,7 +67,7 @@ ParchApp provide the user interface and handle user interactions, while shared s
 
 This architectural style is appropriate for ParchApp because the application is multi-user and both mobile platforms need to work with the same users, groups, activities, invitations, availability information, and analytics data. Instead of each mobile client maintaining an independent version of the system state, the shared backend acts as the common source of information.
 
-![CS](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Client-server.png)
+![CS](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Client-server2.png)
 
 
 ### 3.1 General MVC architecture
