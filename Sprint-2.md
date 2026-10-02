@@ -59,6 +59,17 @@ The following Business Questions (BQs) define the information and knowledge that
 
 ## 3. Architecture Design
 
+### Architectural Style — Client-Server
+
+ParchApp follows a **Client-Server architectural style** because the application is composed of multiple mobile clients that need to access and modify shared information through centralized cloud services.
+
+ParchApp provide the user interface and handle user interactions, while shared services such as Firebase Authentication, cloud Firestore, Firebase Analytics, and BigQuery provide the server-side capabilities required by the system. External services, such as Google Calendar and Google Maps, are also consumed through integration components.
+
+This architectural style is appropriate for ParchApp because the application is multi-user and both mobile platforms need to work with the same users, groups, activities, invitations, availability information, and analytics data. Instead of each mobile client maintaining an independent version of the system state, the shared backend acts as the common source of information.
+
+
+
+
 ### 3.1 General MVC architecture
 ![MVC](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/MVC.png)
 
