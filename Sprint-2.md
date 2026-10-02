@@ -316,7 +316,8 @@ Each member implemented two views in Java with the Android SDK, AppCompat and Ma
 | Set Availability Status | David Alfonso Pérez Rojas | Modal `BottomSheetDialogFragment` with no back stack entry |
 
 ### 5.1 Sign In
-![View Sign In](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewSignIn.png)
+
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewSignIn.png?raw=true" alt="View Sign In" width="300">
 
 **Implemented by:** Juan David Guzmán Casadiego
 
@@ -331,8 +332,9 @@ The Sign In view is the entry point of ParchApp. It shows the brand emblem, a *C
 
 
 ### 5.2 Home Dashboard
-![View Home Dashboard](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewHomeDashboard.png)
-![View Home Dashboard](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewHomeDashboard2.png)
+
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewHomeDashboard.png?raw=true" alt="View Home Dashboard" width="300"> <img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewHomeDashboard2.png?raw=true" alt="View Home Dashboard 2" width="300">
+
 **Implemented by:** Juan David Guzmán Casadiego
 
 This is the central hub. The greeting, invite card, live status card, today's plans and active groups scroll under a fixed header, the FAB and the bottom navigation. Secondary tasks open as bottom sheets, so the user never loses context.
@@ -347,10 +349,10 @@ In Sprint 2 the plans and groups come from Firestore, F6, and the status card re
 - Persistent bottom navigation.
 
 
-
 ### 5.3 Group Details
-![View Group Details](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewGroupDetails.png)
-![View Group Details2](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewGroupDetails2.png)
+
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewGroupDetails.png?raw=true" alt="View Group Details" width="300"> <img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewGroupDetails2.png?raw=true" alt="View Group Details 2" width="300">
+
 **Implemented by:** Tatiana Pérez Suancha
 
 This view shows the shared context of a group:
@@ -372,7 +374,9 @@ It reuses the Dashboard bottom sheets. In Sprint 2 it listens to Firestore in re
 
 
 ### 5.4 Create Group
-![View Create Group](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewCreateGroup.png)
+
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewCreateGroup.png?raw=true" alt="View Create Group" width="300">
+
 **Implemented by:** Tatiana Pérez Suancha
 
 This full-screen form includes:
@@ -389,11 +393,10 @@ The link is copied with the Android clipboard API, and the QR block can be hidde
 - Dynamic chips for invitees.
 - Clear action hierarchy.
 
-
-
 ### 5.5 Activity Created & Confirmed
-![View Activity Created](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewActivityCreated.png)
-![View Activity Confirmed](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewActivityConfirmed.png)
+
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewActivityCreated.png?raw=true" alt="View Activity Created" width="300"> <img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewActivityConfirmed.png?raw=true" alt="View Activity Confirmed" width="300">
+
 **Implemented by:** David Alfonso Pérez Rojas
 
 This confirmation screen:
@@ -414,13 +417,9 @@ In Sprint 2 it saves the `was_modified` flag used by BQ3.
 
 
 ### 5.6 Set Availability Status
-<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewAvailabilityStatus.png?raw=true"
-     alt="View Availability Status"
-     width="300">
 
-<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewAvailabilityStatus2.png?raw=true"
-     alt="View Availability Status 2"
-     width="300">
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewAvailabilityStatus.png?raw=true" alt="View Availability Status" width="300"> <img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewAvailabilityStatus2.png?raw=true" alt="View Availability Status 2" width="300">
+
 **Implemented by:** David Alfonso Pérez Rojas
 
 This modal bottom sheet has:
