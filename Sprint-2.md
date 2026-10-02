@@ -202,8 +202,8 @@ Each tactic answers one of the [quality scenarios defined in Sprint 1](https://g
 | Batching and adaptive sensor sampling | Energy efficiency | 9.4 | `AnalyticsTracker` and `StatusService` | David Alfonso Pérez Rojas |
 | Restrict access to sensitive calendar data | Confidentiality, privacy by design | 9.5 |  | Gabriel Polania|
 
-## 4. Implemented Features
-
+## 4. Implemented Features 
+## Java team
 Every member contributed to one functionality of each required item, as the table of each feature shows.
 
 | # | Required item | Feature | Responsible |
@@ -285,6 +285,20 @@ The Distance Matrix API gives the travel time used by F3. If the API does not an
 | David Alfonso Pérez Rojas | `DistanceMatrixClient` with the timeout and fallback |
 | Tatiana Pérez Suancha | Travel time shown in the Group Details plan card |
 | Juan David Guzmán Casadiego | Travel time cached per activity in `ActivityRepository` |
+
+
+## Flutter team
+
+Every member contributed to one functionality of each required item, as the table of each feature shows.
+
+| # | Required item | Feature | Responsible |
+|---|---|---|---|
+| F1 | a. Uses a sensor | |  |
+| F2 | b. Answers a Type 2 BQ |  |  |
+| F3 | c. Context-aware |  |  |
+| F4 | d. Smart feature |  |  |
+| F5 | e. Authentication | Sign up with Firebase Auth | Gabriel Polania |
+| F6 | f. External service | slots from Google calendar | Gabriel Polania |
 
 ---
 
