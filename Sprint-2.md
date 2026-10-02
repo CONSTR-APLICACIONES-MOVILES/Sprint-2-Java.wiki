@@ -149,6 +149,9 @@ The **Singleton and Facade patterns for analytics, implemented in Java by David 
 
 **Adapter design pattern** is used to integrate Google Calendar with ParchApp's availability model.
 
+![Adapter patterns](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Adapter.png)
+
+
 Google Calendar exposes calendar information using its own data structures and fields. However, the scheduling functionality in ParchApp should not depend directly on the Google Calendar representation. Schedule only needs a normalized representation of a user's availability, such as the start time, end time, availability status, and source of each block.
 
 For this reason, a `GoogleCalendarAdapter` is placed between the external calendar service and the ParchApp domain model. The adapter receives the calendar information returned by Google Calendar and transforms it into the internal `AvailabilityBlock` representation used by ParchApp.
