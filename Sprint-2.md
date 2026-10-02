@@ -67,10 +67,11 @@ ParchApp provide the user interface and handle user interactions, while shared s
 
 This architectural style is appropriate for ParchApp because the application is multi-user and both mobile platforms need to work with the same users, groups, activities, invitations, availability information, and analytics data. Instead of each mobile client maintaining an independent version of the system state, the shared backend acts as the common source of information.
 
-![CS](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Client-server2.png)
+![CS](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Client-server3.png)
 
+## Architecture design
 
-### 3.1 General MVC architecture
+### MVC architecture
 ![MVC](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/MVC.png)
 
 
@@ -85,7 +86,9 @@ This structure lets the three members of the Android team work in parallel on di
 
 At system level the app follows a **client-server** style. The Android app is the client, and Firebase and Google Maps work as the server side.
 
-### 3.2 Repository pattern for data access
+## Design patterns
+
+### Repository pattern for data access
 
 ![Repository pattern](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Repositorypattern.png)
 
@@ -96,7 +99,7 @@ The **Repository pattern for data access, implemented in Java by Juan David Guzm
 - Every result returns through a `Callback`, so the UI thread never waits for the network.
 - `ActivityRepository` and `AuthRepository` follow the same structure.
 
-### 3.3 Strategy pattern for slot ranking
+### Strategy pattern for slot ranking
 
 ![Strategy pattern](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Strategypattern.png)
 
@@ -109,7 +112,7 @@ The **Strategy pattern for slot ranking, implemented in Java by Juan David Guzm√
 
 Each member implemented one ranking. `OverlapRanking` by Juan David orders slots by the number of available members. `PreferenceRanking` by Tatiana uses each member's preferred hours. `SoonestRanking` by David Alfonso breaks ties by the earliest start.
 
-### 3.4  pattern for real-time group updates
+### Observer pattern 
 
 
 ![Observer pattern](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Observerpattern.png)
@@ -122,7 +125,7 @@ The **Observer pattern for real-time group updates, implemented in Java by Tatia
 
 The same idea is used by `QuickStatusSheet.Listener`, which sends the new availability status back to the Dashboard.
 
-### 3.5 Singleton and Facade patterns for analytics
+### Singleton and Facade patterns for analytics
 
 ![Singleton and Facade patterns](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/SingletonandFacade.png)
 
