@@ -147,7 +147,7 @@ The **Singleton and Facade patterns for analytics, implemented in Java by David 
 
 ### Adapter Pattern — Google Calendar Integration
 
-**Adapter design pattern** is used to integrate Google Calendar with ParchApp's availability model.
+**Adapter design pattern** is implemented by Gabriel Polania and it is used to integrate Google Calendar with ParchApp's availability model.
 
 ![Adapter patterns](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/adapter.png)
 
