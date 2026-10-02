@@ -200,6 +200,7 @@ Each tactic answers one of the [quality scenarios defined in Sprint 1](https://g
 | Maintain a local copy of data | Availability | 9.2 | Firestore offline persistence and the local event queue | Tatiana Pérez Suancha |
 | Timeout and fallback | Availability, graceful degradation | 9.9 | Distance Matrix client with an 8 second timeout and a fallback message | Tatiana Pérez Suancha |
 | Batching and adaptive sensor sampling | Energy efficiency | 9.4 | `AnalyticsTracker` and `StatusService` | David Alfonso Pérez Rojas |
+| Restrict access to sensitive calendar data | Confidentiality, privacy by design | 9.5 |  | Gabriel Polania|
 
 ## 4. Implemented Features
 
