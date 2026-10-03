@@ -501,6 +501,31 @@ The Schedule feature allows users to:
 - Manual Google Calendar import, giving users control over when their calendar is synchronized.
 - Privacy-by-design, keeping full calendar information private while exposing only busy/free availability to other users.
 
+### 5.8 Activity Details
+
+
+**Implemented by:** Gabriel Pinto
+
+The Activity Details view presents the complete information of a selected activity and provides access to its scheduling and editing actions.
+
+The main screen shows:
+- the number of participants,
+- category, activity name and description,
+- scheduled date and time,
+- location,
+- recommended time slots based on the group's availability and preferences,
+- an action to modify the activity.
+
+### UI/UX Concepts Applied
+
+- Information hierarchy through separated content cards.
+- Persistent bottom navigation.
+- Modal bottom sheet for contextual editing.
+- Clear primary actions for finding times and modifying the session.
+- Progressive disclosure: editing options appear only when requested.
+- Loading, success and error feedback during backend operations.
+- Recommended alternatives that preserve user choice instead of automatically selecting a time.
+
 -----
 
 ### Ethics Video Reflection
