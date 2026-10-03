@@ -122,7 +122,7 @@ Finally, MVVM improves modifiability, testability, and parallel development. Pre
 
 ### Repository pattern for data access
 
-![Repository pattern](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Repositorypattern.png)
+![Repository pattern] (https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Repositorypattern.png)
 
 The **Repository pattern for data access, implemented in Java by Juan David Guzmán Casadiego,** gives each entity one access point. Controllers never know if the data comes from the local cache or from Firestore, so if we change the backend, only the repositories change.
 
