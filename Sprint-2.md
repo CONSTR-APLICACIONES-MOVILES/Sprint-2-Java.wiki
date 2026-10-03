@@ -303,6 +303,9 @@ Every member contributed to one functionality of each required item, as the tabl
 | F5 | e. Authentication | Google Auth | Gabriel Polania |
 | F6 | f. External service | slots from Google calendar | Gabriel Polania |
 
+F3. Context-aware activity time recommendations
+The Activity Details flow generates recommended time slots using participant busy periods, preferred hours, requested duration, current server time, and the current day. The feature adapts its suggestions to the current activity and group context.
+
 ---
 
 ## 5. Implemented Views
