@@ -181,7 +181,7 @@ For this reason, a `GoogleCalendarAdapter` is placed between the external calend
 
 ### Repository pattern in Flutter, BQ5 insights and camera
 
-![Repository Pattern(https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Repository_Pattern.png)
+![Repository Pattern](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Repository_Pattern.png)
 
 The **Repository pattern in Flutter, implemented by Jhon Vega,** keeps the domain and the ViewModels independent from Firestore and from the camera plugin. Each repository is an interface in the domain layer, and the implementations live in the data layer.
 
