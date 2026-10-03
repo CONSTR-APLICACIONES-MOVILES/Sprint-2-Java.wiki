@@ -64,7 +64,7 @@ The following Business Questions (BQs) define the information and knowledge that
 
 ### BQ5 feedback loop (Flutter), by Jhon Vega
 
-![Analytics_Pipeline_BQ5](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/pipeline%20analytics.png)
+![Analytics_Pipeline_BQ5](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Repository_Pattern.png)
 
 **1. Data source.** When a member answers Going on an Active Groups card, the use case logs `rsvp_submitted` with `activity_id`, `group_size`, `response_ms` and `response`. `response_ms` is the time since the latest activity of the group was created, which is the invitation.
 
