@@ -366,6 +366,8 @@ Each member implemented two views in Java with the Android SDK, AppCompat and Ma
 | Set Availability Status | David Alfonso Pérez Rojas | Modal `BottomSheetDialogFragment` with no back stack entry |
 | Schedule | Gabriel Polania | Bottom Navigation / Tab Navigation |
 | Activity Details | Gabriel Enrique Rodríguez Pinto | Detail screen accessed from Schedule, with persistent bottom navigation and a modal bottom sheet for editing |
+| Profile | Jhon Vega | Bottom navigation tab with modal bottom sheets |
+| Active Groups | Jhon Vega | Pushed from Home and Profile, with filter chips and back action |
 
 ### 5.1 Sign In
 
@@ -541,6 +543,30 @@ The main screen shows:
 - Progressive disclosure: editing options appear only when requested.
 - Loading, success and error feedback during backend operations.
 - Recommended alternatives that preserve user choice instead of automatically selecting a time.
+
+### 5.9 Profile
+
+**Implemented by:** Jhon Vega
+
+Shows the identity card with avatar and status, the academic card, statistics and links to Edit Availability and My Groups. Edit profile opens a bottom sheet with the fields and the two camera options, F1.
+
+**UI/UX concepts applied:**
+- Identity first: avatar, name and status at the top.
+- Progressive disclosure with bottom sheets.
+- Inline validation on Save.
+- Snackbar feedback and a destructive Log Out button.
+
+### 5.10 Active Groups
+
+**Implemented by:** Jhon Vega
+
+Lists the user's groups with filter chips by category. Roster cards show RSVP progress and the BQ5 expected reply time, F2.
+
+**UI/UX concepts applied:**
+- Filter chips with counters.
+- RSVP progress with expected coordination time.
+- Color-coded status per group.
+- Loading, empty and error states with retry.
 
 -----
 
