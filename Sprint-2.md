@@ -62,6 +62,31 @@ The following Business Questions (BQs) define the information and knowledge that
 
 **5. Presentation.** The resulting availability is shown in the Schedule view as busy or available periods.
 
+### BQ5 feedback loop (Flutter), by Jhon Vega
+
+```mermaid
+flowchart LR
+  A[Active Groups card: RSVP saved] -->|rsvp_submitted| B[AnalyticsService facade]
+  B --> C[Firebase Analytics]
+  C -->|daily export| D[(BigQuery events)]
+  D -->|bq5_response_time.sql| E[refreshResponseTimeInsight, 4:15 AM]
+  E -->|writes| F[(Firestore insights/bq5_response_time)]
+  F -->|FirestoreResponseTimeInsightsRepository| G[Active Groups card: expected reply time]
+```
+
+**1. Data source.** When a member answers Going on an Active Groups card, the use case logs `rsvp_submitted` with `activity_id`, `group_size`, `response_ms` and `response`. `response_ms` is the time since the latest activity of the group was created, which is the invitation.
+
+**2. Ingestion.** Events go through the `AnalyticsService` facade, so the use case never calls Firebase directly. Firebase Analytics batches them and keeps them while the phone is offline.
+
+**3. Storage.** Firebase Analytics exports the events every day to BigQuery. The user ID is a SHA-256 hash, the same format as the Android app.
+
+**4. Processing.** `bq5_response_time.sql` keeps the first answer of each person per invitation. An invitation is complete when as many people answered as the group has members, and its time is the last answer. The query groups the results by group size. The Cloud Function `refreshResponseTimeInsight` runs it every night and chooses one estimate per size: the time until everyone replied when there are at least 3 complete invitations, otherwise the time of one answer when there are at least 5 answers. A second function, `resetRsvpOnNewActivity`, clears the RSVPs when a new activity is created, so every invitation starts with no answers.
+
+**5. Presentation.** The function writes `insights/bq5_response_time` in Firestore. The Flutter app reads it and shows the estimate under the RSVP progress bar of the closest group size. If the document is missing or there is not enough data, the card shows nothing.
+
+**Rationale.** The phone only logs one small event per answer. The heavy aggregation runs in BigQuery once a day, and the app reads a single small document, which saves battery and data. Writing the result back to Firestore closes the Type 2 loop: the answer to BQ5 changes what the organiser sees.
+
+
 # 3. Architecture Design
 
 ### Architectural Style — Client-Server
