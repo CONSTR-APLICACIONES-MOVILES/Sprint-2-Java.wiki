@@ -186,6 +186,19 @@ Google Calendar exposes calendar information using its own data structures and f
 
 For this reason, a `GoogleCalendarAdapter` is placed between the external calendar service and the ParchApp domain model. The adapter receives the calendar information returned by Google Calendar and transforms it into the internal `AvailabilityBlock` representation used by ParchApp.
 
+### Repository pattern in Flutter, BQ5 insights and camera
+
+![Repository pattern Flutter](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/adapter.png)
+
+The **Repository pattern in Flutter, implemented by Jhon Vega,** keeps the domain and the ViewModels independent from Firestore and from the camera plugin. Each repository is an interface in the domain layer, and the implementations live in the data layer.
+
+- `ResponseTimeInsightsRepository` has two implementations: `FirestoreResponseTimeInsightsRepository` reads `insights/bq5_response_time`, and `MockResponseTimeInsightsRepository` gives demo values and is used in tests.
+- `ProfilePhotoRepository` is implemented by `DeviceProfilePhotoRepository`, which opens the front or rear camera with `image_picker` and copies the photo to the app folder with `path_provider`.
+- The use cases `EstimateResponseTime` and `ChangeProfilePhoto` only depend on the interfaces, and the implementations are chosen in `app/dependency_injection/`.
+
+**Rationale.** The insight comes from a nightly job and can be missing, and the camera depends on permissions and on the device. Hiding both behind interfaces lets the ViewModels be tested with fakes, lets the app run with demo data, and means that changing the data source only changes one class.
+
+
 ### 3.6 Integrated architecture
 
 ![Integrated architecture](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Integratedarchitecture.png)
@@ -201,6 +214,7 @@ Each member contributed to one part of the architecture:
 | MVC adapted to Android | Presentation | Tatiana Pérez Suancha | Controllers of Group Details and Create Group connected to the domain and data layers |
 | Layered architecture | Domain | David Alfonso Pérez Rojas | `StatusService` and the domain models used by the engine |
 | Layered architecture | Data | Juan David Guzmán Casadiego | Repositories and the Firestore offline cache |
+| MVVM with layered architecture | Domain and Data | Jhon Vega | Domain entities and use cases for BQ5 and the profile photo, Firestore and device repositories, and the Profile and Active Groups ViewModels |
 
 ### 3.7 Sequence diagram for comparing availability and creating an activity
 ![Sequence diagram](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/Sequence.png)
