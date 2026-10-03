@@ -314,6 +314,7 @@ Each member implemented two views in Java with the Android SDK, AppCompat and Ma
 | Create Group | Tatiana Pérez Suancha | Linear, wizard-style forward navigation with a Cancel path |
 | Activity Created & Confirmed | David Alfonso Pérez Rojas | Terminal screen that exits to Schedule or back to Home with `finishAffinity()` |
 | Set Availability Status | David Alfonso Pérez Rojas | Modal `BottomSheetDialogFragment` with no back stack entry |
+| Schedule | Gabriel Polania | Bottom Navigation / Tab Navigation |
 
 ### 5.1 Sign In
 
