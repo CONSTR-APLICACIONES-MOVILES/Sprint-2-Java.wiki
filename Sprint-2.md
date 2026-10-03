@@ -450,6 +450,27 @@ In Sprint 2 the *Commuting* state can be suggested automatically by the sensor f
 ### 5.7 Schedule
 
 
-<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewHomeDashboard.png?raw=true" alt="Schedule" width="300"> <img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/schedulegoogle.png?raw=true" alt="Schedule" width="300">
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/schedulegoogle.png?raw=true" alt="Schedule" width="300">
 
 
+**Implemented by:** Gabriel Polania
+
+The Schedule feature allows users to:
+
+- Navigate through different days and weeks.
+- Select the expected duration of a plan.
+- Import events from Google Calendar.
+- Visualize personal calendar events directly in the schedule.
+- Compare their availability with selected friends.
+- Identify common available time slots for creating plans.
+
+
+### UI/UX Concepts Applied
+
+- Timeline-based visualization of daily availability.
+- Date and week navigation.
+- Chip-based meeting duration selection.
+- Friend selection for availability comparison.
+- Clear visual distinction between personal events, friends' busy periods, and common available slots.
+- Manual Google Calendar import, giving users control over when their calendar is synchronized.
+- Privacy-by-design, keeping full calendar information private while exposing only busy/free availability to other users.
