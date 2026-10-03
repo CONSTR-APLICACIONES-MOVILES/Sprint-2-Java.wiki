@@ -296,8 +296,8 @@ Every member contributed to one functionality of each required item, as the tabl
 
 | # | Required item | Feature | Responsible |
 |---|---|---|---|
-| F1 | a. Uses a sensor | |  |
-| F2 | b. Answers a Type 2 BQ |  |  |
+| F1 | a. Uses a sensor | Profile photo with the front or rear camera | Jhon Vega |
+| F2 | b. Answers a Type 2 BQ | Expected reply time on the Active Groups roster card, BQ5 | Jhon Vega |
 | F3 | c. Context-aware | Context-aware activity time recommendations  | Gabriel Pinto |
 | F4 | d. Smart feature | Best-slot recommender for Activity Details  | Gabriel Pinto |
 | F5 | e. Authentication | Google Auth | Gabriel Polania |
