@@ -325,6 +325,7 @@ Each member implemented two views in Java with the Android SDK, AppCompat and Ma
 | Activity Created & Confirmed | David Alfonso Pérez Rojas | Terminal screen that exits to Schedule or back to Home with `finishAffinity()` |
 | Set Availability Status | David Alfonso Pérez Rojas | Modal `BottomSheetDialogFragment` with no back stack entry |
 | Schedule | Gabriel Polania | Bottom Navigation / Tab Navigation |
+| Activity Details | Gabriel Enrique Rodríguez Pinto | Detail screen accessed from Schedule, with persistent bottom navigation and a modal bottom sheet for editing |
 
 ### 5.1 Sign In
 
