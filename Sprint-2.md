@@ -200,7 +200,7 @@ Each tactic answers one of the [quality scenarios defined in Sprint 1](https://g
 | Maintain a local copy of data | Availability | 9.2 | Firestore offline persistence and the local event queue | Tatiana Pérez Suancha |
 | Timeout and fallback | Availability, graceful degradation | 9.9 | Distance Matrix client with an 8 second timeout and a fallback message | Tatiana Pérez Suancha |
 | Batching and adaptive sensor sampling | Energy efficiency | 9.4 | `AnalyticsTracker` and `StatusService` | David Alfonso Pérez Rojas |
-| Restrict access to sensitive calendar data | Confidentiality, privacy by design | 9.5 |  | Gabriel Polania|
+| Restrict access to sensitive calendar data | Confidentiality, privacy by design | 9.5 | ScheduleRepositoryImpl.getFriendsBusyBlocks() only creates friendBusy blocks with start, end, and ownerId, without persisting title, subtitle, or location. ScheduleView._buildFriendBusyBlock() renders only the friend identity/busy state, while _buildPersonalBlock() can render full event details for the owner. | Gabriel Polania|
 
 ## 4. Implemented Features 
 ## Java team
@@ -297,7 +297,7 @@ Every member contributed to one functionality of each required item, as the tabl
 | F2 | b. Answers a Type 2 BQ |  |  |
 | F3 | c. Context-aware |  |  |
 | F4 | d. Smart feature |  |  |
-| F5 | e. Authentication | Sign up with Firebase Auth | Gabriel Polania |
+| F5 | e. Authentication | Google Auth | Gabriel Polania |
 | F6 | f. External service | slots from Google calendar | Gabriel Polania |
 
 ---
