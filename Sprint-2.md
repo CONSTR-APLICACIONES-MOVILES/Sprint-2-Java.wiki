@@ -503,7 +503,7 @@ The Schedule feature allows users to:
 
 ### 5.8 Activity Details
 
-![ActivityDetail](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/de0dd50f9f24d97131f73dbf8ab93031ee14de43/img/activitydetail.png)
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/de0dd50f9f24d97131f73dbf8ab93031ee14de43/img/activitydetail.png" width="300">
 
 **Implemented by:** Gabriel Pinto
 
