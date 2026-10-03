@@ -474,3 +474,8 @@ The Schedule feature allows users to:
 - Clear visual distinction between personal events, friends' busy periods, and common available slots.
 - Manual Google Calendar import, giving users control over when their calendar is synchronized.
 - Privacy-by-design, keeping full calendar information private while exposing only busy/free availability to other users.
+
+-----
+
+### Ethics Video Reflection
+https://youtu.be/yTLTN7v-tO8
