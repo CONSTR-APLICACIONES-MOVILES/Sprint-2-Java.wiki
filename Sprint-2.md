@@ -449,5 +449,7 @@ In Sprint 2 the *Commuting* state can be suggested automatically by the sensor f
 
 ### 5.7 Schedule
 
-![schedulegoogle](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/schedulegoogle.png)
+
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/ViewHomeDashboard.png?raw=true" alt="Schedule" width="300"> <img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/schedulegoogle.png?raw=true" alt="Schedule" width="300">
+
 
