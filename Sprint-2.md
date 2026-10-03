@@ -545,7 +545,7 @@ The main screen shows:
 - Recommended alternatives that preserve user choice instead of automatically selecting a time.
 
 ### 5.9 Profile
-
+![Profile](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-1/blob/main/micro-sprints/MS7/profile_view.png)
 **Implemented by:** Jhon Vega
 
 Shows the identity card with avatar and status, the academic card, statistics and links to Edit Availability and My Groups. Edit profile opens a bottom sheet with the fields and the two camera options, F1.
@@ -557,6 +557,7 @@ Shows the identity card with avatar and status, the academic card, statistics an
 - Snackbar feedback and a destructive Log Out button.
 
 ### 5.10 Active Groups
+![Profile](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-1/blob/main/micro-sprints/MS7/active_groups.png)
 
 **Implemented by:** Jhon Vega
 
