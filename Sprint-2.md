@@ -298,8 +298,8 @@ Every member contributed to one functionality of each required item, as the tabl
 |---|---|---|---|
 | F1 | a. Uses a sensor | |  |
 | F2 | b. Answers a Type 2 BQ |  |  |
-| F3 | c. Context-aware |  |  |
-| F4 | d. Smart feature |  |  |
+| F3 | c. Context-aware | Context-aware activity time recommendations  | Gabriel Pinto |
+| F4 | d. Smart feature | Best-slot recommender for Activity Details  | Gabriel Pinto |
 | F5 | e. Authentication | Google Auth | Gabriel Polania |
 | F6 | f. External service | slots from Google calendar | Gabriel Polania |
 
