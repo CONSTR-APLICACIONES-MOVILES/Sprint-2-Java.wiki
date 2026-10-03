@@ -326,7 +326,7 @@ The Distance Matrix API gives the travel time used by F3. If the API does not an
 
 ## Flutter team
 
-Every member contributed to one functionality of each required item, as the table of each feature shows.
+Each member is responsible for two of the required items, as the table shows.
 
 | # | Required item | Feature | Responsible |
 |---|---|---|---|
@@ -336,6 +336,12 @@ Every member contributed to one functionality of each required item, as the tabl
 | F4 | d. Smart feature | Best-slot recommender for Activity Details  | Gabriel Pinto |
 | F5 | e. Authentication | Google Auth | Gabriel Polania |
 | F6 | f. External service | slots from Google calendar | Gabriel Polania |
+
+### F1. Profile photo with the front or rear camera:
+In Edit profile, the user chooses Take a selfie or Rear camera. The app opens the phone camera, saves the photo in the app folder and shows it in the profile avatar. If the user closes the camera, the current photo stays. If the camera permission is denied, the profile shows an error.
+
+### F2. Expected reply time on the Active Groups roster card, BQ5:
+The roster card shows how long groups of a similar size usually take until everyone replies, and warns when replies are taking longer than usual. The value comes from insights/bq5_response_time in Firestore, written by the BQ5 nightly job, so this feature is also connected to the backend.
 
 ### F3. Context-aware activity time recommendations:
 The Activity Details flow generates recommended time slots using participant busy periods, preferred hours, requested duration, current server time, and the current day. The feature adapts its suggestions to the current activity and group context.
