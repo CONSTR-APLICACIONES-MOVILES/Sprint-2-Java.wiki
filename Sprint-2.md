@@ -64,15 +64,7 @@ The following Business Questions (BQs) define the information and knowledge that
 
 ### BQ5 feedback loop (Flutter), by Jhon Vega
 
-```mermaid
-flowchart LR
-  A[Active Groups card: RSVP saved] -->|rsvp_submitted| B[AnalyticsService facade]
-  B --> C[Firebase Analytics]
-  C -->|daily export| D[(BigQuery events)]
-  D -->|bq5_response_time.sql| E[refreshResponseTimeInsight, 4:15 AM]
-  E -->|writes| F[(Firestore insights/bq5_response_time)]
-  F -->|FirestoreResponseTimeInsightsRepository| G[Active Groups card: expected reply time]
-```
+![Analytics_Pipeline_BQ5](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/pipeline%20analytics.png)
 
 **1. Data source.** When a member answers Going on an Active Groups card, the use case logs `rsvp_submitted` with `activity_id`, `group_size`, `response_ms` and `response`. `response_ms` is the time since the latest activity of the group was created, which is the invitation.
 
