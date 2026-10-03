@@ -447,5 +447,7 @@ In Sprint 2 the *Commuting* state can be suggested automatically by the sensor f
 - An automation toggle.
 - Toast feedback on save.
 
+### 5.7 Schedule
 
+![schedulegoogle](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/main/img/schedulegoogle.png)
 
