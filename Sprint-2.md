@@ -237,6 +237,8 @@ Each tactic answers one of the [quality scenarios defined in Sprint 1](https://g
 | Batching and adaptive sensor sampling | Energy efficiency | 9.4 | `AnalyticsTracker` and `StatusService` | David Alfonso Pérez Rojas |
 | Restrict access to sensitive calendar data | Confidentiality, privacy by design | 9.5 | ScheduleRepositoryImpl.getFriendsBusyBlocks() only creates friendBusy blocks with start, end, and ownerId, without persisting title, subtitle, or location. ScheduleView._buildFriendBusyBlock() renders only the friend identity/busy state, while _buildPersonalBlock() can render full event details for the owner. | Gabriel Polania|
 | Atomic transaction | Data consistency, correctness under concurrency | 9.7 | Activity scheduling saves the selected time slot and recommendation outcome in a single backend transaction, preventing partial or duplicated updates. | Gabriel Pinto|
+| Graceful degradation | Availability | 9.9 | `FirestoreResponseTimeInsightsRepository` returns no estimate when the insight can't be read, and `FirebaseAnalyticsService` never lets a failed event break the screen | Jhon Vega |
+
 ## 4. Implemented Features 
 ## Java team
 Every member contributed to one functionality of each required item, as the table of each feature shows.
