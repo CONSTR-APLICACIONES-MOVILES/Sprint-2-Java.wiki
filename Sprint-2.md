@@ -306,6 +306,8 @@ Every member contributed to one functionality of each required item, as the tabl
 F3. Context-aware activity time recommendations
 The Activity Details flow generates recommended time slots using participant busy periods, preferred hours, requested duration, current server time, and the current day. The feature adapts its suggestions to the current activity and group context.
 
+F4. Best-slot recommender
+The recommendation engine filters infeasible time slots and ranks the remaining alternatives using ContextAwareSlotRankingStrategy. It considers how well each slot matches participant preferences and presents the best options first.
 ---
 
 ## 5. Implemented Views
