@@ -308,6 +308,8 @@ The Activity Details flow generates recommended time slots using participant bus
 
 F4. Best-slot recommender
 The recommendation engine filters infeasible time slots and ranks the remaining alternatives using ContextAwareSlotRankingStrategy. It considers how well each slot matches participant preferences and presents the best options first.
+
+
 ---
 
 ## 5. Implemented Views
