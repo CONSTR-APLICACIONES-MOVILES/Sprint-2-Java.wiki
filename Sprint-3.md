@@ -37,3 +37,53 @@ The following Business Questions (BQs) define the information and knowledge that
 | ID | Implemented by | Type | Business Question | Rationale |
 |---|---|---|---|---|
 | **BQ9** Changed| Gabriel Polania | **Type 3. Feature Analysis**  | How often are activities created from the Schedule screen compared with other activity-creation entry points in ParchApp?| Knowing how many activities originate from Schedule helps evaluate whether the availability-planning experience is being used as a starting point for creating activities. It is Type 3 because the information is aggregated across users and is intended to help the product team understand feature usage and make future product decisions |
+
+### b. Features to be delivered in Sprint 3
+
+Features for schedule view:
+
+- Google Calendar import into the Schedule module. (external service and auth)
+- Schedule timeline visualization with the user’s imported events.
+- Comparison of availability between the current user and selected friends.
+- Calculation and display of common available time slots.
+- Nearby Friends functionality based on the user’s current location. (context aware) GPS is used as a sensor
+- Manual meeting-duration selection.
+- Customizable quick meeting-duration slots. (type 2)
+- Activity creation from the Schedule screen.
+
+### c. Eventual connectivity strategies
+
+The Schedule follows an **online-first strategy with local fallback**. When the device has connectivity, the application retrieves the most recent schedule and availability information from Firebase. When connectivity is unavailable, the application attempts to keep previously available schedule information visible instead of immediately blocking the user with an error screen.
+
+Three main connectivity scenarios are handled:
+
+- **Online:** the application retrieves current data from Firebase and displays the most recent schedule and availability information.
+- **Offline with previously available data:** the Schedule remains usable with locally available information and indicates that the displayed data may not be up to date.
+- **Offline without previously available data:** the application displays a specific offline state and asks the user to reconnect and retry.
+
+The application also monitors connectivity changes. When the device recovers its internet connection, the Schedule automatically requests fresh information again, replacing the previously displayed offline data.
+
+Some operations are intentionally treated as online-only. For example, importing new events from Google Calendar requires an internet connection because the application must communicate with the Google Calendar API. In this case, the application detects the offline state before executing the operation and displays an explanatory message instead of allowing the request to fail unexpectedly.
+
+This strategy was added to Schedule because users should still be able to access useful planning information when connectivity is temporarily unavailable, while operations that inherently require a remote service remain clearly identified as online-only.
+
+### d. Local storage strategies
+
+Local storage is used for information that belongs to the user's personal interface configuration and does not need to be synchronized with the backend. The main local-storage strategy is the persistence of **custom quick meeting-duration slots** using `SharedPreferences`.
+
+Users can personalize the quick-duration buttons displayed in Schedule by adding, editing, or removing preferred values. These preferences are stored locally on the device and associated with the authenticated user's identifier. When the user returns to Schedule, the application restores the saved configuration instead of resetting the interface to the default durations.
+
+For example, while the default configuration may contain values such as 30, 45, 60, and 120 minutes, a user may replace them with durations that better match their own scheduling habits.
+
+Local storage was selected for this functionality because these values are lightweight UI preferences, do not require collaboration with other users, and do not need to be stored remotely in Firebase. This reduces unnecessary network operations while preserving the personalized Schedule experience between sessions on the same device.
+
+### f. Caching strategies
+
+Caching is used for remote Schedule information that may still be useful when temporary connectivity problems occur.
+
+The application relies on **Firestore local persistence** to retain previously retrieved Firebase data on the device. This allows schedule-related information that has already been accessed to remain available when the network becomes temporarily unavailable.
+
+In addition, the application stores metadata indicating the time of the last successful Schedule update. This allows the interface to distinguish between current online information and previously retrieved information being used as a fallback.
+
+Caching makes sense in the Schedule module because schedules and availability data are remote information that users may still need to consult during short periods without connectivity. Instead of replacing the entire screen with an error, the application can preserve useful information and later synchronize again when connectivity returns.
+
