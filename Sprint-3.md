@@ -194,7 +194,7 @@ This strategy was appropriate because these operations are independent, network-
 
 About **45% less waiting**. A Perfetto system trace (CPU profiler → System Trace) shows both `Dashboard.load` sections on the `parch-dashboard` threads. The frames that draw the data stay under 16 ms; the only long frame (88.8 ms) is the first draw of the screen after inflating the layout, before any data arrives.
 
-**2. AvailabilityEngine: slots computed off the main thread (F4).** Intersecting and ranking every member's busy blocks is CPU work, so `findCommonSlotsAsync` runs it on a **single-thread executor** (`parch-availability`) and delivers the ranked slots on the main thread. One thread works as a **serial queue**: if the user switches the ranking (Most free → Preferred hours → Soonest) quickly, the answers arrive in the same order, so an old result never overwrites a new one. That avoids the race condition without locks. Each calculation logs its duration (it feeds BQ1) and is marked with a Trace section for the profiler.
+**2. AvailabilityEngine: slots computed off the main thread (F4).** Intersecting and ranking every member's busy blocks is CPU work, so `findCommonSlotsAsync` runs it on a **single-thread executor** (`parch-availability`) and delivers the ranked slots on the main thread. One thread works as a **serial queue**: if the user switches the ranking (Most free -> Preferred hours -> Soonest) quickly, the answers arrive in the same order, so an old result never overwrites a new one. That avoids the race condition without locks. Each calculation logs its duration (it feeds BQ1) and is marked with a Trace section for the profiler.
 
 Tests (`BackgroundThreadsTest`): threads are named after their pool, the serial queue keeps the order of 50 tasks, and the pool of two really runs both reads at the same time.
 
@@ -210,7 +210,7 @@ Caching makes sense in the Schedule module because schedules and availability da
 
 #### Java team · Juan David Guzmán Casadiego: Schedule days in memory (LRU)
 
-Every tap on a day of the Schedule week called the backend (`getScheduleDay`, 0.4–1 s), even for a day seen seconds before. `ScheduleDayCache` keeps those answers **in memory**, so a day is read in three layers: **memory → network → phone** (the saved copy above).
+Every tap on a day of the Schedule week called the backend (`getScheduleDay`, 0.4–1 s), even for a day seen seconds before. `ScheduleDayCache` keeps those answers **in memory**, so a day is read in three layers: **memory to network to phone** (the saved copy above).
 
 | Question | Answer |
 |---|---|
@@ -223,5 +223,5 @@ Every tap on a day of the Schedule week called the backend (`getScheduleDay`, 0.
 | Without network | Memory still answers for 5 minutes; then the saved copy on the phone |
 | When the network returns | The next tap on an expired day goes to the network and refreshes memory and phone |
 
-*Measured on the emulator:* Tuesday from the network in **436 ms**; switching Friday ↔ Tuesday afterwards from memory in **0 ms**. The methods are `synchronized` because answers arrive on Firebase threads while the screen reads from the main thread. Code: PR #120, issue #46.
+*Measured on the emulator:* Tuesday from the network in **436 ms**; switching Friday <-> Tuesday afterwards from memory in **0 ms**. The methods are `synchronized` because answers arrive on Firebase threads while the screen reads from the main thread. Code: PR #120, issue #46.
 
