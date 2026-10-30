@@ -43,11 +43,11 @@ Screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); 
 
 **Views:** Groups screen and shared bottom navigation (#76), Group Details (#75, #90), Create Group with input rules (#90, #102), shared top header, calendar logo and app icon (#98). **Team dashboard:** the app sends its analytics events to Firestore (#105).
 
-<img src="images/tatiana/01-groups-list.png" width="190"> <img src="images/tatiana/02-create-group-typing.png" width="190"> <img src="images/tatiana/F6-4-group-created-with-pending-invite.png" width="190"> <img src="images/tatiana/09-group-details-members-realtime.png" width="190">
+<img src="images/tatiana/01-groups-list.png" width="190"> <img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Create_Group_Typing.png" width="190"> <img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Group_Details_Owner_Share_Link.png" width="190"> <img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Group_Details_Members.png" width="190">
 
 *Phone: Groups list, Create Group with an invite, and the members of Group Details listening in real time. Emulator: the new group with its pending invite.*
 
-<img src="images/tatiana/08-group-details-online.png" width="190"> <img src="images/tatiana/F1-1-campus-check-on-campus.png" width="190"> <img src="images/tatiana/F3-3-group-details-plan-card-travel-late.png" width="190"> <img src="images/tatiana/10-compare-preferred-hours-and-bq3.png" width="190">
+<img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Group_Details_Online.png" width="190"> <img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Group_Details_Online.png" width="190"> <img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Group_Details_Late.png" width="190"> <img src="images/tatiana/10-compare-preferred-hours-and-bq3.png" width="190">
 
 *Phone: Group Details online (synced just now, F1 off campus with the phone's GPS, F3/F7 travel time from Google Maps) and F4 ranking by preferred hours with the BQ3 answer. Emulator: F1 on campus and the F3 late warning.*
 
@@ -84,7 +84,7 @@ Screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); 
 | Storage type | Room (SQLite) |
 | Data type | Group name, date, time and invited emails (persistent until the group is created) |
 
-<img src="images/tatiana/02-create-group-typing.png" width="190"> <img src="images/tatiana/03-create-group-draft-restored.png" width="190"> <img src="images/tatiana/04-create-group-draft-invite-restored.png" width="190"> <img src="images/tatiana/05-create-group-offline-button-off.png" width="190">
+<img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Create_Group_Typing.png" width="190"> <img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Create_Group_Draft_Restored.png" width="190"> <img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Group_Invite_Prompt.png" width="190"> <img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Create_Group_Offline.png" width="190">
 
 *Phone: the form being filled; after killing the app and opening it again the name and the invite come back from Room; offline the button turns off and the notice explains why.*
 
@@ -102,7 +102,7 @@ Screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); 
 | Storage type | Firestore offline persistence + SharedPreferences (last sync time) |
 | Data type | Group, members and plans (shared, change often) |
 
-<img src="images/tatiana/06-group-details-offline-last-synced.png" width="190">
+<img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Group_Details_Offline.png" width="190">
 
 *Phone, offline: saved copy, campus check and walking estimate.*
 
