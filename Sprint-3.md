@@ -192,7 +192,7 @@ This strategy was appropriate because these operations are independent, network-
 |---|---|---|---|---|
 | Average | 1497 ms | 1836 ms | **1839 ms** | 3333 ms |
 
-About **45% less waiting**. A Perfetto system trace (CPU profiler → System Trace) shows both `Dashboard.load` sections on the `parch-dashboard` threads. The frames that draw the data stay under 16 ms; the only long frame (88.8 ms) is the first draw of the screen after inflating the layout, before any data arrives.
+About **45% less waiting**. A Perfetto system trace (CPU profiler to System Trace) shows both `Dashboard.load` sections on the `parch-dashboard` threads. The frames that draw the data stay under 16 ms; the only long frame (88.8 ms) is the first draw of the screen after inflating the layout, before any data arrives.
 
 **2. AvailabilityEngine: slots computed off the main thread (F4).** Intersecting and ranking every member's busy blocks is CPU work, so `findCommonSlotsAsync` runs it on a **single-thread executor** (`parch-availability`) and delivers the ranked slots on the main thread. One thread works as a **serial queue**: if the user switches the ranking (Most free -> Preferred hours -> Soonest) quickly, the answers arrive in the same order, so an old result never overwrites a new one. That avoids the race condition without locks. Each calculation logs its duration (it feeds BQ1) and is marked with a Trace section for the profiler.
 
@@ -210,7 +210,7 @@ Caching makes sense in the Schedule module because schedules and availability da
 
 #### Java team · Juan David Guzmán Casadiego: Schedule days in memory (LRU)
 
-Every tap on a day of the Schedule week called the backend (`getScheduleDay`, 0.4–1 s), even for a day seen seconds before. `ScheduleDayCache` keeps those answers **in memory**, so a day is read in three layers: **memory to network to phone** (the saved copy above).
+Every tap on a day of the Schedule week called the backend (`getScheduleDay`, 0.4-1 s), even for a day seen seconds before. `ScheduleDayCache` keeps those answers **in memory**, so a day is read in three layers: **memory to network to phone** (the saved copy above).
 
 | Question | Answer |
 |---|---|
