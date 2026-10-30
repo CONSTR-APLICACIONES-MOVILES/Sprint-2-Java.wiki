@@ -1,4 +1,8 @@
 > **Juan David Guzmán Casadiego (Java):** full explanation with screenshots, code and measurements in [[Sprint 3 JD Extra|Sprint-3-JD-Extra]].
+>
+> **Tatiana Pérez Suancha (Java):** [[Sprint 3 Tatiana Extra|Sprint-3-Tatiana-Extra]].
+>
+> **David Alfonso Pérez Rojas (Java):** [[Sprint 3 David Extra|Sprint-3-David-Extra]].
 
 ## 1. Business Questions
 
@@ -40,6 +44,9 @@ The following Business Questions (BQs) define the information and knowledge that
 |---|---|---|---|---|
 | **BQ9** Changed| Gabriel Polania | **Type 3. Feature Analysis**  | How often are activities created from the Schedule screen compared with other activity-creation entry points in ParchApp?| Knowing how many activities originate from Schedule helps evaluate whether the availability-planning experience is being used as a starting point for creating activities. It is Type 3 because the information is aggregated across users and is intended to help the product team understand feature usage and make future product decisions |
 | **BQ9** (Java) | Juan David Guzmán Casadiego | **Type 3. Feature Analysis** | How often is the Compare Availability feature used before creating an activity, and how does its use affect the percentage of activities that reach Confirmed status? | Compare Availability is the core of ParchApp, so we need to know if people really use it before planning and if it pays off: plans made after comparing should be confirmed more often. It is Type 3 because it is aggregated over all users and helps the team decide whether to keep investing in the feature. **How it is answered:** the app logs `activity_created` with `source = suggested_slot` (from a Compare Availability slot) or `comparison_id` (from a Schedule comparison with friends), and `activity_confirmed` when a plan reaches CONFIRMED. The backend counts both groups and their confirmation rate (`bq9_comparison_confirmation.sql`, and the BQ9 card of the team dashboard, which also uses the real activity status in Firestore). |
+| **BQ7** (Java) | Tatiana Pérez Suancha | **Type 3. Feature Analysis** | At which step do most users abandon the activity creation process: group selection, category selection, date and time selection, location, activity details, or review? | Knowing where people leave the New Activity form shows which step is too complex and should be simplified. It is Type 3 because it is aggregated over all users to guide product decisions. The app logs each attempt and the steps it reaches (`CreationFlowTracker`) and the team dashboard shows the step where most attempts stop. Details: [[Sprint 3 Tatiana Extra|Sprint-3-Tatiana-Extra]]. |
+| **BQ2** (Java) | David Alfonso Pérez Rojas | **Type 1. App Telemetry** | What percentage of activity creation requests fail or time out when users submit a new activity? | Failed or slow submissions stop users from making plans, so the team needs to see reliability problems. It is Type 1 because it measures the app's own behavior. Every entry point logs an attempt and its result with duration, success or failure and error code (`ActivityCreationTelemetry`). Details: [[Sprint 3 David Extra|Sprint-3-David-Extra]]. |
+| **BQ6** (Java) | David Alfonso Pérez Rojas | **Type 2. Direct User Experience Improvement** | At what time after an invitation is sent are pending participants most likely to respond to a reminder? | It tunes reminder timing, so people are notified when they are most likely to answer and fewer useless reminders are sent. The app logs each delivered reminder with its strategy, sequence and delivery time (`ReminderTelemetry`). Details: [[Sprint 3 David Extra|Sprint-3-David-Extra]]. |
 
 ### b. Features to be delivered in Sprint 3
 

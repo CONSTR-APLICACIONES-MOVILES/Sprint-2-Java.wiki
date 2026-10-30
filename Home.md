@@ -8,6 +8,8 @@
 - [[Sprint 2|Sprint-2]]
 - [[Sprint 3|Sprint-3]]
 - [[Sprint 3 · JD Extra (Juan David): code, screenshots and measurements|Sprint-3-JD-Extra]]
+- [[Sprint 3 Tatiana Extra (Tatiana): code, screenshots and strategies|Sprint-3-Tatiana-Extra]]
+- [[Sprint 3 David Extra (David): code, screenshots and strategies|Sprint-3-David-Extra]]
 
 ## Overview
 
