@@ -3,6 +3,12 @@
 ## VIDEO DE FUNCIONAMIENTO
 [https://youtube.com/playlist?list=PLIambY0uc7Io&si=XtWiF_KQspTCbIws](https://youtube.com/playlist?list=PLIambY0uc7Io&si=XtWiF_KQspTCbIws)
 
+## Sprint pages
+
+- [[Sprint 2|Sprint-2]]
+- [[Sprint 3|Sprint-3]]
+- [[Sprint 3 · JD Extra (Juan David): code, screenshots and measurements|Sprint-3-JD-Extra]]
+
 ## Overview
 
 ParchApp is a native Android application that helps university students plan activities together. A user can share their live availability, see when friends and roommates are free, compare the schedules of a whole group, join or propose group plans, and confirm activities with a group in a few taps.
@@ -205,4 +211,3 @@ To set up the backend (deploying the rules, seeding the demo groups, linking Big
 * `FirestoreGroupRepository` still tries to create a demo group when it is missing. The security rules now reject that write because the backend seeds the groups, so this code can be removed.
 * The folder `analytics/sql` is a copy of the queries that now live in the Backend repository and should be removed to avoid two versions.
 * `AvailabilityActivity` and its layout `activity_availability.xml` are legacy code replaced by `AvailabilityStatusSheet`. Nothing opens them, and they remain only until the team decides to delete them.
-- [[Sprint 3 · JD Extra (Juan David)|Sprint-3-JD-Extra]]
