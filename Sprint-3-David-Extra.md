@@ -68,9 +68,6 @@ Screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); 
 | **BQ6** (Sprint 3) | David Alfonso Pérez Rojas | **Type 2. Direct User Experience Improvement** | At what time after an invitation is sent are pending participants most likely to respond to a reminder? | It tunes reminder timing, so people get notified when they are most likely to answer and fewer useless reminders are sent. |
 | **BQ8** (Sprint 2) | David Alfonso Pérez Rojas | **Type 3. Feature Analysis** | Which core coordination functionalities are used least frequently during the process of organizing an activity? | It shows which features the team should improve or promote. |
 
-**How BQ2 is answered.** Every creation entry point logs `activity_create_attempt` and then `activity_create_result` with the same session id, the duration in milliseconds, *success* or *failure*, and an error code. The share of failures and slow results comes from `bq2_activity_creation_failures.sql`, and the team dashboard has a BQ2 card.
-
-<img src="images/david/D-BQ2-activity-creation-telemetry.png" width="700">
 
 **How BQ6 is answered.** When a reminder is delivered, the app logs it with its strategy, sequence, delay and the delivery time measured by the server (`ReminderTelemetry`), and `bq6_reminder_response_timing.sql` relates each reminder to when people answered.
 
