@@ -50,16 +50,6 @@ The following Business Questions (BQs) define the information and knowledge that
 
 ### b. Features to be delivered in Sprint 3
 
-Features for schedule view:
-
-- Google Calendar import into the Schedule module. (external service and auth)
-- Schedule timeline visualization with the user’s imported events.
-- Comparison of availability between the current user and selected friends.
-- Calculation and display of common available time slots.
-- Nearby Friends functionality based on the user’s current location. (context aware) GPS is used as a sensor
-- Manual meeting-duration selection.
-- Customizable quick meeting-duration slots. (type 2)
-- Activity creation from the Schedule screen.
 
 #### Java team: features delivered in Sprint 3 (Sprint 2 features included)
 
@@ -74,6 +64,21 @@ Every member built a part of each required feature. All of them are in `develop`
 | F5 | Authentication | Sign in with Firebase Auth | Juan David | Email, password and **Google Sign-In** | *Continue as* with the saved session | Log out |
 | F6 | External service, backend | Groups, activities and RSVPs in Firestore | Tatiana | Dashboard reads groups and today's plans | Create Group with invitations, Group Details in real time | Activity Created and its reminder |
 | F7 | External service | Travel time from Google Maps | David | Travel time per activity, reused only nearby | Travel time in the Group Details card | Travel-time client with 8 s timeout and walking fallback, and its cache |
+
+
+#### Flutter team: features delivered in Sprint 3 (Sprint 2 features included)
+
+
+
+
+| # | Required item | Feature | Responsible | Contribution |
+|---|---|---|---|---|
+| F1 | Uses a sensor | GPS Location Tracking | Gabriel Polania | Implemented GPS-based location tracking to obtain the user's real-time geographic coordinates. |
+| F2 | Answers a Type 2 BQ | Personalized Slot Recommendation | Gabriel Polania | Implemented personalized time-slot recommendations based on user preferences and shared availability. |
+| F3 | Context-aware | Nearby Friends Recommendation | Gabriel Polania | Developed context-aware friend recommendations based on the user's current location and geographic proximity. |
+| F4 | Authentication | Google Sign-In | Gabriel Polania | Integrated Google OAuth authentication to securely authorize access to the user's Google Calendar. |
+| F5 | External service | Google Calendar Integration | Gabriel Polania | Integrated the Google Calendar API to import calendar availability and synchronize private events and shared busy/free slots with Firebase Firestore. |
+
 
 **New in Sprint 3**
 
