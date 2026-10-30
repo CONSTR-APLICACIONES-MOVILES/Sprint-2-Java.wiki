@@ -121,22 +121,78 @@ Flutter
 
 ### c. Eventual connectivity strategies
 
-> **Juan David Guzmán Casadiego (Java):** full explanation with screenshots, code and measurements in [[Sprint 3 JD Extra|Sprint-3-JD-Extra]].
+### Flutter
 
+Gabriel Polania
 
 The Schedule follows an **online-first strategy with local fallback**. When the device has connectivity, the application retrieves the most recent schedule and availability information from Firebase. When connectivity is unavailable, the application attempts to keep previously available schedule information visible instead of immediately blocking the user with an error screen.
-
-Three main connectivity scenarios are handled:
-
-- **Online:** the application retrieves current data from Firebase and displays the most recent schedule and availability information.
-- **Offline with previously available data:** the Schedule remains usable with locally available information and indicates that the displayed data may not be up to date.
-- **Offline without previously available data:** the application displays a specific offline state and asks the user to reconnect and retry.
 
 The application also monitors connectivity changes. When the device recovers its internet connection, the Schedule automatically requests fresh information again, replacing the previously displayed offline data.
 
 Some operations are intentionally treated as online-only. For example, importing new events from Google Calendar requires an internet connection because the application must communicate with the Google Calendar API. In this case, the application detects the offline state before executing the operation and displays an explanatory message instead of allowing the request to fail unexpectedly.
 
-This strategy was added to Schedule because users should still be able to access useful planning information when connectivity is temporarily unavailable, while operations that inherently require a remote service remain clearly identified as online-only.
+
+### Scenario 1: Opening Schedule with Internet Connection
+
+| Field | Value |
+|---|---|
+| Title | Loading Schedule while online |
+| Event | The user opens Schedule while the device has an active internet connection. |
+| System response | The application retrieves the user's schedule and selected friends' availability from Firebase Firestore. The latest available information is displayed, allowing the user to compare schedules and identify common free time slots. |
+| Antipatterns avoided | Displaying outdated information without attempting to retrieve current data; loading friends' availability sequentially when concurrent queries are possible. |
+| Caching strategy | Online-first retrieval, using previously available Firestore data as a fallback when necessary. |
+| Storage type | Firebase Firestore local persistence and the Schedule's in-memory state. |
+| Data type | Personal schedule blocks, friends' busy/free availability, and calculated common time slots. |
+
+### Scenario 2: Opening Schedule Offline with Previously Available Data
+
+| Field | Value |
+|---|---|
+| Title | Accessing previously loaded Schedule information while offline |
+| Event | The user loses internet connectivity after previously loading Schedule information. |
+| System response | The application attempts to preserve previously available schedule information instead of immediately replacing the interface with an error screen. An offline indication informs the user that the displayed availability may be outdated. |
+| Antipatterns avoided | Clearing previously available information when the network is unavailable; showing an indefinite loading indicator; presenting cached availability as guaranteed current information. |
+| Caching strategy | Local fallback using previously loaded information and Firestore's offline persistence when the required documents are cached. |
+| Storage type | Firebase Firestore local cache and in-memory Schedule state. |
+| Data type | Previously retrieved personal schedule blocks, friends' availability, and calculated time slots. |
+
+### Scenario 3: Opening Schedule Offline Without Cached Data
+
+| Field | Value |
+|---|---|
+| Title | Opening Schedule without connectivity or previously available data |
+| Event | The user opens Schedule without an internet connection and no relevant schedule information is available locally. |
+| System response | The application displays an offline state explaining that the requested schedule information cannot currently be retrieved. The user is instructed to reconnect and retry rather than being presented with an unexplained empty schedule. |
+| Antipatterns avoided | Displaying an empty schedule as if the user had no events; showing generic Firebase errors; waiting indefinitely for a network response. |
+| Caching strategy | Cache-first availability check with an explicit offline fallback when no usable information exists. |
+| Storage type | Firebase Firestore local cache and Schedule state management. |
+| Data type | Cache availability status and previously persisted schedule information, if any. |
+
+### Scenario 4: Importing Google Calendar Without Internet
+
+| Field | Value |
+|---|---|
+| Title | Attempting to import Google Calendar events while offline |
+| Event | The user taps Import Google Calendar while the device has no internet connection. |
+| System response | The application detects the offline state and informs the user that importing Google Calendar requires an internet connection. The import operation is not executed, and previously stored schedule information remains available. |
+| Antipatterns avoided | Starting Google authentication or Calendar API requests without connectivity; indefinite loading indicators; replacing previously imported events with an empty result caused by a failed request. |
+| Caching strategy | Network-only for Google Calendar imports, with previously stored schedule information retained locally when available. |
+| Storage type | Google Calendar API for remote events, Firebase Firestore for synchronized schedule blocks, and local Firestore persistence for cached data. |
+| Data type | Google Calendar events, private schedule blocks, and shared busy/free availability. |
+
+### Scenario 5: Recovering Internet Connectivity
+
+| Field | Value |
+|---|---|
+| Title | Automatically refreshing Schedule after reconnection |
+| Event | The device reconnects to the internet after Schedule was operating with unavailable or previously cached information. |
+| System response | The ConnectivityMonitor detects the connection change and triggers a new retrieval of the user's schedule and friends' availability from Firebase. The interface is updated with the latest retrieved information, replacing outdated data when the request succeeds. |
+| Antipatterns avoided | Requiring the user to restart the application; leaving stale schedule information visible indefinitely; failing to recover automatically after a temporary connection loss. |
+| Caching strategy | Online-first synchronization after reconnection, retaining existing data until refreshed information is available. |
+| Storage type | Firebase Firestore remote database, local Firestore persistence, and in-memory Schedule state. |
+| Data type | Updated personal schedules, friends' availability, and recalculated common free time slots. |
+
+
 
 #### Java app: eventual connectivity in every functionality
 
