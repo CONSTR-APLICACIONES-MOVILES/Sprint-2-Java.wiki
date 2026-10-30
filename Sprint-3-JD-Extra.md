@@ -181,7 +181,7 @@ Refresh when the connection comes back:
 | Event | The user opens Schedule or changes the day without internet |
 | System response | The week shows from the copy saved on the phone, with *Offline - showing your schedule saved from 11:59 AM. Planning needs a connection.* |
 | Antipatterns avoided | Empty timeline (loss of context); old data shown as if it were fresh |
-| Caching strategy | Memory → network → saved copy (see d and f) |
+| Caching strategy | Memory to network to saved copy (see d and f) |
 | Storage type | SharedPreferences (JSON per user) |
 | Data type | Free/busy minutes of me and my friends (never event titles) |
 
@@ -251,7 +251,7 @@ About **45% less waiting**.
 
 ### 2. AvailabilityEngine: slots computed off the main thread (F4)
 
-Intersecting and ranking every member's busy blocks is CPU work, so `findCommonSlotsAsync` runs it on a **single-thread executor** (`parch-availability`) and delivers the ranked slots on the main thread. One thread works as a **serial queue**: if the user switches the ranking quickly (Most free → Preferred hours → Soonest), the answers arrive in the same order, so an old result never overwrites a new one. That avoids a race condition without locks. Each calculation logs its duration for BQ1 and is marked with a Trace section for the profiler.
+Intersecting and ranking every member's busy blocks is CPU work, so `findCommonSlotsAsync` runs it on a **single-thread executor** (`parch-availability`) and delivers the ranked slots on the main thread. One thread works as a **serial queue**: if the user switches the ranking quickly (Most free -> Preferred hours -> Soonest), the answers arrive in the same order, so an old result never overwrites a new one. That avoids a race condition without locks. Each calculation logs its duration for BQ1 and is marked with a Trace section for the profiler.
 
 <img src="images/jd-extra/MT-4-availability-engine-async.png" width="760">
 
@@ -259,7 +259,7 @@ Intersecting and ranking every member's busy blocks is CPU work, so `findCommonS
 
 ## f. Caching strategy
 
-**Schedule days in memory, LRU** (`ScheduleDayCache`). Every tap on a day of the Schedule week called the backend (`getScheduleDay`), even for a day seen seconds before. Now a day is read in three layers: **memory → network → saved copy on the phone**.
+**Schedule days in memory, LRU** (`ScheduleDayCache`). Every tap on a day of the Schedule week called the backend (`getScheduleDay`), even for a day seen seconds before. Now a day is read in three layers: **memory -> network -> saved copy on the phone**.
 
 | Question | Answer |
 |---|---|
@@ -307,7 +307,7 @@ adb shell cmd connectivity airplane-mode enable    # offline scenarios
 adb shell cmd connectivity airplane-mode disable   # network returns
 ```
 
-For the profiler: Android Studio → Profiler → CPU → System Trace, then look for the `Dashboard.load` and `AvailabilityEngine.findCommonSlots` sections on the `parch-dashboard` and `parch-availability` threads.
+For the profiler: Android Studio -> Profiler -> CPU --> System Trace, then look for the `Dashboard.load` and `AvailabilityEngine.findCommonSlots` sections on the `parch-dashboard` and `parch-availability` threads.
 
 ---
 
