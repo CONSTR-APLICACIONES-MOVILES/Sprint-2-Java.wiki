@@ -1,4 +1,4 @@
-# Sprint 3 · JD Extra (Juan David Guzmán Casadiego, Java team)
+# Sprint 3 JD Extra (Juan David Guzmán Casadiego, Java team)
 
 This page explains, with screenshots, code and measurements, everything Juan David built for Sprint 3 in the Java app (`SPRINT-3-JAVA`). It complements the team page [[Sprint 3|Sprint-3]].
 
@@ -57,7 +57,7 @@ In Sprint 2 Juan David was responsible for **F4 Best-slot recommender** and **F5
 
 | # | Feature | Juan David's part |
 |---|---|---|
-| F1 | Automatic *Commuting* status | Live status card in the Dashboard (*Commute / In Transit · Motion sensor*) |
+| F1 | Automatic *Commuting* status | Live status card in the Dashboard (*Commute / In Transit - Motion sensor*) |
 | F2 | Recommended slot, BQ3 | *★ Recommended* badge in Compare Availability |
 | F3 | Context-aware plan card | The card in Today's Plans of the Dashboard: travel time, *You won't make it on time*, offline banner |
 | **F4** | **Best-slot recommender** | **`AvailabilityEngine` and `OverlapRanking`**, off the main thread, works offline |
@@ -179,7 +179,7 @@ Refresh when the connection comes back:
 |---|---|
 | Title | Schedule from the saved copy |
 | Event | The user opens Schedule or changes the day without internet |
-| System response | The week shows from the copy saved on the phone, with *Offline · showing your schedule saved from 11:59 AM. Planning needs a connection.* |
+| System response | The week shows from the copy saved on the phone, with *Offline - showing your schedule saved from 11:59 AM. Planning needs a connection.* |
 | Antipatterns avoided | Empty timeline (loss of context); old data shown as if it were fresh |
 | Caching strategy | Memory → network → saved copy (see d and f) |
 | Storage type | SharedPreferences (JSON per user) |
