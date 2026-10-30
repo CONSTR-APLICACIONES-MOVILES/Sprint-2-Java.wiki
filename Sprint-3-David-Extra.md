@@ -47,11 +47,11 @@ The existing app screenshots marked *phone* were taken on a real Xiaomi 25078RA3
 
 *Phone, F1 with the real accelerometer: detection active while the sheet is open, the suggestion after shaking the phone, and the status set by the motion sensor.*
 
-<img src="images/david/04-compare-soonest-ranking.png" width="190"> <img src="images/david/05-profile.png" width="190"> <img src="images/david/09-logged-out-sign-in.png" width="190"> <img src="images/david/06-privacy-and-settings.png" width="190">
+<img src="images/david/04-compare-soonest-ranking.png" width="190"> <img src="images/david/S3_Profile_Current.png" width="190"> <img src="images/david/09-logged-out-sign-in.png" width="190"> <img src="images/david/06-privacy-and-settings.png" width="190">
 
 *Phone: F4 Soonest ranking, Sign In after logging out (F5), Privacy and settings. Emulator (`Medium_Phone`, local demo data): the current Profile with academic details, photo controls, stats and availability.*
 
-<img src="images/david/F2-2-activity-created-decision-saved.png" width="190"> <img src="images/david/F6-7-reminder-30-min-saved.png" width="190">
+<img src="images/david/S3_Activity_Created.png" width="190"> <img src="images/david/S3_Activity_Reminder_Saved.png" width="190">
 
 *Emulator (`Medium_Phone`, local demo data): the current Activity Created screen with Copy Invite Link and WhatsApp actions, and the same screen after its 30-minute reminder is saved.*
 
