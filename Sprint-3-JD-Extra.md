@@ -2,7 +2,7 @@
 
 This page explains, with screenshots, code and measurements, everything Juan David built for Sprint 3 in the Java app (`SPRINT-3-JAVA`). It complements the team page [[Sprint 3|Sprint-3]].
 
-Screenshots were taken on the Android emulator and on a real phone (see *Test on a real device*), always against the real Firebase project `parchapp-ee6cc`. Every code image is the real code from `develop` (or from the PR that adds it), with its line numbers.
+The existing app screenshots were taken on the Android emulator or on the real phone described in *Test on a real device*, against the real Firebase project `parchapp-ee6cc`. The refreshed Profile screenshot was taken on Android Studio's `Medium_Phone` emulator with the local `demo-parchapp` Firebase emulators. Code, log and measurement images show the original development tooling; every code image is the real code from `develop` (or from the PR that adds it), with its line numbers.
 
 **Contents**
 
@@ -49,9 +49,9 @@ In Sprint 2 Juan David was responsible for **F4 Best-slot recommender** and **F5
 | The offline banner only appeared if the app started offline | Appears and hides while the app is open | Bug found while testing |
 | A saved travel time was reused after moving across the city | Reused only within 300 m of where it was measured | Wrong travel times |
 
-<img src="images/jd-extra/F5-6-google-account-picker.png" width="200"> <img src="images/jd-extra/01-sign-in-online-continue-as.png" width="200"> <img src="images/jd-extra/F5-3-profile-with-logout.png" width="200">
+<img src="images/jd-extra/F5-6-google-account-picker.png" width="200"> <img src="images/jd-extra/01-sign-in-online-continue-as.png" width="200"> <img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Profile_With_Logout.png" width="200">
 
-*Google Sign-In on the real project, Continue as with the saved session, and Log out.*
+*Google Sign-In and Continue as from the existing captures. The refreshed Profile image shows the current profile with Log out on `Medium_Phone` using local demo data.*
 
 ---
 
