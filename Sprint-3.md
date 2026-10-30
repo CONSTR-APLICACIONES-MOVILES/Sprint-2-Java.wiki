@@ -295,11 +295,13 @@ Screenshots and code: [[Sprint 3 David Extra|Sprint-3-David-Extra]].
 
 ### d. Local storage strategies
 
-Local storage is used for information that belongs to the user's personal interface configuration and does not need to be synchronized with the backend. The main local-storage strategy is the persistence of **custom quick meeting-duration slots** using `SharedPreferences`.
+## FLutter
 
-Users can personalize the quick-duration buttons displayed in Schedule by adding, editing, or removing preferred values. These preferences are stored locally on the device and associated with the authenticated user's identifier. When the user returns to Schedule, the application restores the saved configuration instead of resetting the interface to the default durations.
+# Gabriel Polania
 
-For example, while the default configuration may contain values such as 30, 45, 60, and 120 minutes, a user may replace them with durations that better match their own scheduling habits.
+The local-storage strategy in the schedule view is the persistence of **custom quick meeting-duration slots** using `SharedPreferences`. Users can personalize the quick-duration buttons displayed in Schedule by adding, editing, or removing preferred values. These preferences are stored locally on the device and associated with the authenticated user's identifier. When the user returns to Schedule, the application restores the saved configuration instead of resetting the interface to the default durations.
+
+For example, while the default configuration may contain values such as 30, 45, 60, and 120 minutes, a user may replace them with durations that better match their own scheduling habits. 
 
 Local storage was selected for this functionality because these values are lightweight UI preferences, do not require collaboration with other users, and do not need to be stored remotely in Firebase. This reduces unnecessary network operations while preserving the personalized Schedule experience between sessions on the same device.
 
@@ -328,9 +330,12 @@ Local storage was selected for this functionality because these values are light
 
 ### e. multi-threading/concurrency strategy
 
-The Schedule feature applies asynchronous concurrency to independent I/O operations during availability comparison. Personal schedule data and friends’ busy-time data are retrieved at the same time instead of sequentially. In addition, availability requests for multiple selected friends are executed concurrently.
 
-This strategy was appropriate because these operations are independent, network-bound tasks. Running them concurrently reduces cumulative waiting time and improves responsiveness, while the common availability calculation is performed only after all required data has been collected.
+#### Flutter team: 
+
+Gabriel Polania
+
+The Schedule feature applies asynchronous concurrency to independent I/O operations during availability comparison. Personal schedule data and friends’ busy-time data are retrieved at the same time instead of sequentially. In addition, availability requests for multiple selected friends are executed concurrently. This strategy was appropriate because these operations are independent, network-bound tasks. Running them concurrently reduces cumulative waiting time and improves responsiveness, while the common availability calculation is performed only after all required data has been collected.
 
 #### Java team: multi-threading summary
 
@@ -364,13 +369,18 @@ Tests (`BackgroundThreadsTest`): threads are named after their pool, the serial 
 
 ### f. Caching strategies
 
-Caching is used for remote Schedule information that may still be useful when temporary connectivity problems occur.
+
+#### Flutter team: 
+
+Gabriel Polania
+
 
 The application relies on Firestore local persistence to retain previously retrieved Firebase data on the device. This allows schedule-related information that has already been accessed to remain available when the network becomes temporarily unavailable.
 
 In addition, the application stores metadata indicating the time of the last successful Schedule update. This allows the interface to distinguish between current online information and previously retrieved information being used as a fallback.
 
 Caching makes sense in the Schedule module because schedules and availability data are remote information that users may still need to consult during short periods without connectivity. Instead of replacing the entire screen with an error, the application can preserve useful information and later synchronize again when connectivity returns.
+
 
 #### Java team: caching summary
 
