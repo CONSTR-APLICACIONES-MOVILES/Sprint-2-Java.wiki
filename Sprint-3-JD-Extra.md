@@ -11,6 +11,7 @@ Every screenshot was taken on the Android emulator running the app against the r
 - [a. Features delivered in Sprint 3](#a-features-delivered-in-sprint-3)
 - [b. BQ9](#b-bq9)
 - [Eventual connectivity: scenarios and behavior (15 points)](#eventual-connectivity-scenarios-and-behavior-15-points)
+- [Eventual connectivity in every functionality](#eventual-connectivity-in-every-functionality)
 - [c. Eventual connectivity strategies](#c-eventual-connectivity-strategies)
 - [d. Local storage strategy](#d-local-storage-strategy)
 - [e. Multi-threading strategy](#e-multi-threading-strategy)
@@ -186,6 +187,51 @@ Refresh when the connection comes back:
 | Data type | Free/busy minutes of me and my friends (never event titles) |
 
 <img src="images/jd-extra/17-schedule-offline-saved-copy.png" width="200">
+
+---
+
+### Eventual connectivity in every functionality
+
+The rubric asks for a strategy in **each** functionality. This is the full list of the Java app, with who built each part. The screens marked *new* got their strategy in PR #122 (Juan David).
+
+| Functionality | Without internet | Strategy | By |
+|---|---|---|---|
+| Welcome | Works the same | Always offline (static screen) | Team |
+| Sign In (F5) | Banner, Google is not opened, honest messages, *Continue as* works | Network only to sign in, local session | Juan David |
+| Create Account (*new*) | Banner, Google is not opened, the form is kept | Network only | Juan David |
+| Dashboard (F6 part, F1 card, F3 card) | Saved groups and plans at once, banner, reload when the network returns | Cache, then network | Juan David |
+| Set Availability Status, Quick status (F1) | Works the same, the status is saved on the phone | Always offline (SharedPreferences) | David |
+| Travel time (F3, F7) | Walking estimate | Cache (LRU), then Routes API, then walking fallback | David, Tatiana |
+| Groups list (*new*) | Banner, groups and next plans from the phone, honest text when plans can not load, reload | Network, falling back to cache | Juan David |
+| Group Details (F6) | Saved group with *last synced* time | Firestore cache + saved sync time | Tatiana |
+| Create Group | The draft is kept, the button turns off and back on by itself | Local draft + network only to create | Tatiana |
+| Compare Availability (F4, F2) | Slots computed from the saved group, *Connect to plan* | Cached data, local computation | Juan David, Tatiana (BQ3 in memory) |
+| New Activity (*new*) | *Connect to the internet to create the activity. Your form stays as you left it.* | Network only to publish | Juan David |
+| Activity Created (*new*) | Banner, honest error, loads again when the network returns; reminder checks the network | Network only + automatic retry | Juan David |
+| Suggested Times (*new*) | *Suggested times need the server; they will load when you are back online*, then loads by itself | Network only + automatic retry | Juan David |
+| Schedule | Saved week with its time; import checks the network first (*new*) | Memory, network, saved copy | Juan David |
+| Alerts (*new*) | Saved alerts with their time; answering and reminders check the network | Network, falling back to saved copy | Juan David |
+| Profile, photo, Privacy settings | Photo and settings kept on the phone | Local storage | David |
+
+**Shared pieces.** `OfflineGuard` checks the network before an action that needs the server and gives one honest message; the check runs on every tap, so nothing stays disabled after reconnecting. `ConnectivityWatcher` shows the banner and reloads the screen when the network comes back.
+
+<img src="images/jd-extra/EC-7-offline-guard-block.png" width="700">
+
+<img src="images/jd-extra/EC-8-offline-guard-network-error.png" width="700">
+
+<img src="images/jd-extra/EC-9-connectivity-watcher.png" width="600">
+
+**Alerts saved on the phone.** Each alert list the backend answers is saved (SharedPreferences, JSON per user, with its time); without network the saved list is shown instead of an empty screen:
+
+<img src="images/jd-extra/EC-10-offline-alerts-get.png" width="700">
+
+<img src="images/jd-extra/01-groups-list-offline.png" width="200"> <img src="images/jd-extra/02-alerts-offline-saved-copy.png" width="200"> <img src="images/jd-extra/04-schedule-import-offline-message.png" width="200"> <img src="images/jd-extra/05-new-activity-offline-form-kept.png" width="200">
+
+*Groups list, Alerts from the saved copy, Schedule import and New Activity, all without internet.*
+
+<img src="images/jd-extra/06-suggested-times-offline.png" width="200"> <img src="images/jd-extra/07-suggested-times-back-online.png" width="200"> <img src="images/jd-extra/08-create-account-offline-google.png" width="200">
+
+*Suggested Times offline and loading by itself when the network returns; Create Account offline.*
 
 ---
 
