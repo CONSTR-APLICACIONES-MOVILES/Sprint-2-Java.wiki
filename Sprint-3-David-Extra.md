@@ -25,7 +25,7 @@ Screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); 
 | Multi-threading | **Serial queue** `parch-presence-sync` that publishes the status to the backend; the Routes API call on its own executor | #118, #124 |
 | Caching | **LRU travel-time cache** (`TravelTimeCache`): 100 entries, 15 minutes, reused only for the same destination and a nearby origin | #79, #118 |
 | Eventual connectivity | Status changes offline are **saved and published later** (only the latest revision); travel time falls back to a walking estimate; offline banner | #77, #117, #124 |
-| BQs | **BQ2** and **BQ6** (Sprint 3), **BQ8** (Sprint 2) | #93, #99, #114 |
+| BQs |  **BQ6** (Sprint 3), **BQ8** (Sprint 2) | #93, #99, #114 |
 
 ---
 
@@ -65,7 +65,6 @@ Screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); 
 
 | ID | Implemented by | Type | Business question | Rationale |
 |---|---|---|---|---|
-| **BQ2** (Sprint 3) | David Alfonso Pérez Rojas | **Type 1. App Telemetry** | What percentage of activity creation requests fail or time out when users submit a new activity? | The creation flow is central; failed or slow submissions stop users from making plans, so the team needs to see reliability problems. It is Type 1 because it measures the app's own behavior. |
 | **BQ6** (Sprint 3) | David Alfonso Pérez Rojas | **Type 2. Direct User Experience Improvement** | At what time after an invitation is sent are pending participants most likely to respond to a reminder? | It tunes reminder timing, so people get notified when they are most likely to answer and fewer useless reminders are sent. |
 | **BQ8** (Sprint 2) | David Alfonso Pérez Rojas | **Type 3. Feature Analysis** | Which core coordination functionalities are used least frequently during the process of organizing an activity? | It shows which features the team should improve or promote. |
 
