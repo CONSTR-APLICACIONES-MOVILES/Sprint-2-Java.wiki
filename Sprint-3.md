@@ -1,4 +1,4 @@
-> **Juan David Guzmán Casadiego (Java):** full explanation with screenshots, code and measurements in [[Sprint 3 · JD Extra|Sprint-3-JD-Extra]].
+> **Juan David Guzmán Casadiego (Java):** full explanation with screenshots, code and measurements in [[Sprint 3 JD Extra|Sprint-3-JD-Extra]].
 
 ## 1. Business Questions
 
@@ -88,7 +88,7 @@ Features for schedule view:
 
 ### c. Eventual connectivity strategies
 
-> **Juan David Guzmán Casadiego (Java):** full explanation with screenshots, code and measurements in [[Sprint 3 · JD Extra|Sprint-3-JD-Extra]].
+> **Juan David Guzmán Casadiego (Java):** full explanation with screenshots, code and measurements in [[Sprint 3 JD Extra|Sprint-3-JD-Extra]].
 
 
 The Schedule follows an **online-first strategy with local fallback**. When the device has connectivity, the application retrieves the most recent schedule and availability information from Firebase. When connectivity is unavailable, the application attempts to keep previously available schedule information visible instead of immediately blocking the user with an error screen.
