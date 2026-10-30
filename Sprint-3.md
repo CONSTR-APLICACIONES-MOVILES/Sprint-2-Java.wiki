@@ -37,6 +37,7 @@ The following Business Questions (BQs) define the information and knowledge that
 | ID | Implemented by | Type | Business Question | Rationale |
 |---|---|---|---|---|
 | **BQ9** Changed| Gabriel Polania | **Type 3. Feature Analysis**  | How often are activities created from the Schedule screen compared with other activity-creation entry points in ParchApp?| Knowing how many activities originate from Schedule helps evaluate whether the availability-planning experience is being used as a starting point for creating activities. It is Type 3 because the information is aggregated across users and is intended to help the product team understand feature usage and make future product decisions |
+| **BQ9** (Java) | Juan David Guzmán Casadiego | **Type 3. Feature Analysis** | How often is the Compare Availability feature used before creating an activity, and how does its use affect the percentage of activities that reach Confirmed status? | Compare Availability is the core of ParchApp, so we need to know if people really use it before planning and if it pays off: plans made after comparing should be confirmed more often. It is Type 3 because it is aggregated over all users and helps the team decide whether to keep investing in the feature. **How it is answered:** the app logs `activity_created` with `source = suggested_slot` (from a Compare Availability slot) or `comparison_id` (from a Schedule comparison with friends), and `activity_confirmed` when a plan reaches CONFIRMED. The backend counts both groups and their confirmation rate (`bq9_comparison_confirmation.sql`, and the BQ9 card of the team dashboard, which also uses the real activity status in Firestore). |
 
 ### b. Features to be delivered in Sprint 3
 
@@ -50,6 +51,38 @@ Features for schedule view:
 - Manual meeting-duration selection.
 - Customizable quick meeting-duration slots. (type 2)
 - Activity creation from the Schedule screen.
+
+#### Java team: features delivered in Sprint 3 (Sprint 2 features included)
+
+| # | Required item | Feature | Responsible | Juan David Guzmán Casadiego's part |
+|---|---|---|---|---|
+| F1 | Uses a sensor | Automatic *Commuting* status | David Alfonso Pérez Rojas | Live status card in the Dashboard that changes to *Commute / In Transit · Motion sensor* when the suggestion is accepted |
+| F2 | Answers a Type 2 BQ | Recommended slot, BQ3 | Tatiana Pérez Suancha | *★ Recommended* badge in Compare Availability, read from `insights/bq3_slot_acceptance` |
+| F3 | Context-aware | Context-aware plan card | Tatiana Pérez Suancha | Same card in Today's Plans of the Dashboard: travel time, *You won't make it on time* and offline banner |
+| F4 | Smart feature | Best-slot recommender | **Juan David Guzmán Casadiego** | `AvailabilityEngine` and `OverlapRanking`, computed off the main thread; works offline with the saved group |
+| F5 | Authentication | Sign in with Firebase Auth | **Juan David Guzmán Casadiego** | Email and password, **Google Sign-In** (working on the real project `parchapp-ee6cc`), *Continue as* with the saved session, and offline handling |
+| F6 | External service, backend | Groups, activities and RSVPs in Firestore | Tatiana Pérez Suancha | Dashboard reads my groups and today's plans, in parallel and cache-then-network |
+| F7 | External service | Travel time from Google Maps | David Alfonso Pérez Rojas | Travel time cached per activity, reused only near where it was measured |
+
+**New in Sprint 3 by Juan David Guzmán Casadiego**
+
+- **Schedule screen** with the Flutter team's design, ported to Java, keeping the Java features: Google Calendar import (free/busy, 56 days), timeline of my busy blocks and my friends', common slots, hours/minutes duration stepper, and planning from a slot or, after comparing friends, without one.
+- **Compare Availability full screen** (issue #29) and **Groups list** (issue #28).
+- **BQ9** tracking in the app (`activity_created` with `source` / `comparison_id`, `activity_confirmed`) and its card in the team dashboard.
+- **Eventual connectivity** for Sign In, Dashboard and Compare Availability, and **multithreading** for the Dashboard (sections c and e).
+
+#### Changes from Sprint 2 and its feedback (Juan David Guzmán Casadiego)
+
+| Before (Sprint 2) | Now (Sprint 3) | Why |
+|---|---|---|
+| The app ran against the local Firebase emulators | Connected to the real Firebase project `parchapp-ee6cc` (Auth, Firestore, Functions) | A real, shared backend for both apps |
+| Google Sign-In showed *Configure the Firebase OAuth client* | Google Sign-In works (OAuth client and SHA fingerprints registered) | F5 was incomplete |
+| Travel time used the Distance Matrix API | Uses the **Routes API** (`computeRouteMatrix`), with the same 8 s timeout and walking fallback | Google no longer enables the legacy Distance Matrix API on new projects |
+| The Java Schedule had its own design | Same design as the Flutter Schedule, keeping the Java features | Both apps look and behave the same |
+| Offline, Sign In opened Google and said *Email or password is incorrect* | Offline banner, Google is not opened, honest messages, *Continue as* works offline | Eventual connectivity antipatterns |
+| The Dashboard waited for the network and loaded one read after the other | Cache, then network, both reads in parallel, refresh on reconnect | Faster first screen (1.84 s vs 3.33 s) and never empty |
+| The offline banner only appeared if the app started offline | It appears and hides when the connection changes while the app is open | Bug found while testing |
+| The saved travel time was reused after moving across the city | Reused only within 300 m of where it was measured | Wrong travel times |
 
 ### c. Eventual connectivity strategies
 
