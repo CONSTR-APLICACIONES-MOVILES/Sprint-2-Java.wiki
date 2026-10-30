@@ -70,8 +70,6 @@ Every member built a part of each required feature. All of them are in `develop`
 #### Flutter team: features delivered in Sprint 3 (Sprint 2 features included)
 
 
-
-
 | # | Required item | Feature | Responsible | Contribution |
 |---|---|---|---|---|
 | F1 | Uses a sensor | GPS Location Tracking | Gabriel Polania | Implemented GPS-based location tracking to obtain the user's real-time geographic coordinates. |
@@ -106,6 +104,21 @@ Full detail with screenshots and code: [[Sprint 3 JD Extra|Sprint-3-JD-Extra]], 
 | The BQ3 answer only lived in the backend | Shown inside Compare Availability, cached in memory and in a file | The BQ answer changes what the user sees | Tatiana |
 | The availability status stayed on the phone | Published to the group; offline changes saved and sent later (latest only), with expiry | Friends see the real status | David |
 | The travel time was measured every time | LRU cache of 100 entries, 15 minutes, same destination and nearby origin | Fewer Routes API calls | David |
+
+Flutter
+
+
+| Before (Sprint 2) | Now (Sprint 3) | Why | By |
+|---|---|---|---|
+| Schedule used mock Google Calendar events instead of real user data. | Integrated Google Sign-In and the Google Calendar API to retrieve real calendar availability. | Replace simulated events with actual user schedules. | Gabriel Polania |
+| Google Calendar authentication was not fully configured for iOS. | Configured the Google OAuth client and iOS URL scheme to support Calendar authorization. | Enable secure access to Google Calendar on iOS devices. | Gabriel Polania |
+| Imported calendar events were not persisted in a shared backend. | Integrated Firebase Firestore to store private schedule blocks and shared busy/free availability. | Preserve user privacy while allowing friends to compare schedules. | Gabriel Polania |
+| Schedule did not use the device's real GPS location. | Integrated device GPS to retrieve the user's current geographic coordinates. | Support location-based functionality using a physical sensor. | Gabriel Polania |
+| The app could not recommend friends based on geographic proximity. | Implemented Nearby Friends using GPS coordinates, Firestore locations, and distance calculations. | Provide context-aware recommendations based on the user's surroundings. | Gabriel Polania |
+| Schedule availability was not personalized using user preferences. | Added personalized availability recommendations based on preferred slot durations and overlapping free time. | Help users identify suitable meeting slots based on their preferences. | Gabriel Polania |
+| Friend availability was not retrieved concurrently from Firestore. | Implemented asynchronous queries using `Future.wait` to load multiple friends' busy blocks concurrently. | Reduce sequential waiting time and improve Schedule responsiveness. | Gabriel Polania |
+| Schedule relied on local or simulated data during development. | Connected Schedule to the real Firebase project `parchapp-ee6cc`. | Allow real users to access shared schedule information across devices. | Gabriel Polania |
+
 
 ### c. Eventual connectivity strategies
 
