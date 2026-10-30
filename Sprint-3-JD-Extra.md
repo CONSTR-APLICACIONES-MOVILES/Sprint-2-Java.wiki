@@ -2,7 +2,7 @@
 
 This page explains, with screenshots, code and measurements, everything Juan David built for Sprint 3 in the Java app (`SPRINT-3-JAVA`). It complements the team page [[Sprint 3|Sprint-3]].
 
-The existing app screenshots were taken on the Android emulator or on the real phone described in *Test on a real device*, against the real Firebase project `parchapp-ee6cc`. 
+The existing app screenshots were taken on the Android emulator or on the real phone described in *Test on a real device*, against the real Firebase project `parchapp-ee6cc`. The refreshed Profile screenshot was taken on Android Studio's `Medium_Phone` emulator with the local `demo-parchapp` Firebase emulators. Code, log and measurement images show the original development tooling; every code image is the real code from `develop` (or from the PR that adds it), with its line numbers.
 
 **Contents**
 
