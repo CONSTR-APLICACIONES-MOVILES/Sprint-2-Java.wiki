@@ -67,6 +67,54 @@ Some operations are intentionally treated as online-only. For example, importing
 
 This strategy was added to Schedule because users should still be able to access useful planning information when connectivity is temporarily unavailable, while operations that inherently require a remote service remain clearly identified as online-only.
 
+#### Java team · Juan David Guzmán Casadiego: F5 Sign In, F6 Dashboard, F4 Compare Availability
+
+ParchApp Java is **online-first for anything other people share** (plans and groups are edited by the whole group, so the backend is the source of truth) and **offline-first for what is already on the phone**. Firestore keeps a local copy of every document the app read, and `ConnectivityMonitor` (`registerDefaultNetworkCallback`) tells each screen when the connection is lost or comes back. Code: PR #116, issue #43.
+
+**Scenario 1: Sign In without network (F5)**
+
+| Field | Value |
+|---|---|
+| Title | Signing in while offline |
+| Event | The user opens Sign In, or taps Continue with Google, Sign in or Forgot password, without internet |
+| System response | A banner says signing in needs internet and the saved session still works. Google is not opened; a message says *You're offline. Connect to sign in with Google, or use Continue as Juan*. Email sign-in and password reset say the device is offline. **Continue as** opens the app offline with the session Firebase saved on the phone |
+| Antipatterns avoided | Redirecting to Google without checking the connection; the misleading *Email or password is incorrect* when the real problem is the network; an infinite spinner |
+| Caching strategy | Network only for signing in; the restored session is local |
+| Storage type | Firebase Auth's local session store (persisted by the SDK on the device) |
+| Data type | Credentials and session token (persistent, sensitive) |
+
+<img src="images/juan-david/EC-1-sign-in-offline-banner.png" width="210"> <img src="images/juan-david/EC-2-google-offline-message.png" width="210">
+
+**Scenario 2: Opening the Dashboard with no or slow network (F6, Juan David part)**
+
+| Field | Value |
+|---|---|
+| Title | Dashboard: cache, then network |
+| Event | The user opens the app (or comes back to the Dashboard) with no connection or a slow one |
+| System response | My groups and today's plans show at once from the phone; the network answer then replaces them. Offline, a banner says the data is saved. When the connection returns, the banner hides and the Dashboard reloads by itself, without reopening |
+| Antipatterns avoided | Empty screen while waiting; stale data that never refreshes after reconnecting; no feedback about why the data may be old |
+| Caching strategy | **Cache, then network** (two reads: `Source.CACHE`, then `Source.DEFAULT`) + refresh on reconnect |
+| Storage type | Firestore offline persistence (SQLite on the device, managed by the SDK) |
+| Data type | Groups and planned activities (shared, change often) |
+
+Measured on the emulator in airplane mode: 6 groups from the cache in 114 ms and 5 plans in 148 ms. Back online: refreshed from the network in 781 ms / 1144 ms.
+
+<img src="images/juan-david/EC-4-dashboard-offline-from-cache.png" width="210"> <img src="images/juan-david/EC-5-dashboard-back-online-refreshed.png" width="210">
+
+**Scenario 3: Compare Availability without network (F4)**
+
+| Field | Value |
+|---|---|
+| Title | Best-slot recommender offline |
+| Event | The user opens Compare Availability, or loses the connection while comparing |
+| System response | The group and its members' busy blocks come from the phone, and `AvailabilityEngine` computes and ranks the slots locally, so the recommendation still works. Planning needs the backend, so the button says **Connect to plan • time** and is disabled; it turns back into **Schedule Plan** by itself when the network returns |
+| Antipatterns avoided | Blocking the whole screen because one action needs the network; a button that stays disabled after reconnecting; a publish that fails without explanation |
+| Caching strategy | Cache for the data (Firestore), local computation; network only for publishing |
+| Storage type | Firestore offline persistence |
+| Data type | Group members and their busy blocks |
+
+<img src="images/juan-david/EC-6-compare-offline-slots-from-saved-data.png" width="210"> <img src="images/juan-david/EC-7-compare-back-online-plan-enabled.png" width="210">
+
 ### d. Local storage strategies
 
 Local storage is used for information that belongs to the user's personal interface configuration and does not need to be synchronized with the backend. The main local-storage strategy is the persistence of **custom quick meeting-duration slots** using `SharedPreferences`.
@@ -82,6 +130,24 @@ Local storage was selected for this functionality because these values are light
 The Schedule feature applies asynchronous concurrency to independent I/O operations during availability comparison. Personal schedule data and friends’ busy-time data are retrieved at the same time instead of sequentially. In addition, availability requests for multiple selected friends are executed concurrently.
 
 This strategy was appropriate because these operations are independent, network-bound tasks. Running them concurrently reduces cumulative waiting time and improves responsiveness, while the common availability calculation is performed only after all required data has been collected.
+
+#### Java team · Juan David Guzmán Casadiego: Dashboard loading and the availability engine
+
+**1. Dashboard: groups and today's plans in parallel** (issue #34, PR #115). The Dashboard needs two Firestore reads that do not depend on each other. `DashboardLoader` sends both to an `ExecutorService` (fixed pool of 2 threads named `parch-dashboard`, background priority). Each read uses `Tasks.await`, which is only allowed off the main thread, and posts its result to the main thread with `MainThread.post` as soon as it is ready. The main thread only draws, so the groups show without waiting for the plans and nothing blocks the UI.
+
+*Why:* both reads are network I/O, the classic cause of a blocked main thread; doing them at the same time cuts the wait to the slower of the two instead of their sum.
+
+*Measured* (4 cold opens on the emulator against the real project, `ParchPerf` logs):
+
+| | Groups | Plans | Dashboard ready (parallel) | One after the other |
+|---|---|---|---|---|
+| Average | 1497 ms | 1836 ms | **1839 ms** | 3333 ms |
+
+About **45% less waiting**. A Perfetto system trace (CPU profiler → System Trace) shows both `Dashboard.load` sections on the `parch-dashboard` threads. The frames that draw the data stay under 16 ms; the only long frame (88.8 ms) is the first draw of the screen after inflating the layout, before any data arrives.
+
+**2. AvailabilityEngine: slots computed off the main thread (F4).** Intersecting and ranking every member's busy blocks is CPU work, so `findCommonSlotsAsync` runs it on a **single-thread executor** (`parch-availability`) and delivers the ranked slots on the main thread. One thread works as a **serial queue**: if the user switches the ranking (Most free → Preferred hours → Soonest) quickly, the answers arrive in the same order, so an old result never overwrites a new one. That avoids the race condition without locks. Each calculation logs its duration (it feeds BQ1) and is marked with a Trace section for the profiler.
+
+Tests (`BackgroundThreadsTest`): threads are named after their pool, the serial queue keeps the order of 50 tasks, and the pool of two really runs both reads at the same time.
 
 ### f. Caching strategies
 
