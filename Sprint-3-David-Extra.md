@@ -2,8 +2,7 @@
 
 This page explains, with screenshots, code and its reasons, what David built for Sprint 3 in the Java app (`SPRINT-3-JAVA`). It complements the team page [[Sprint 3|Sprint-3]] and was prepared from his pull requests (#55, #57, #62, #65, #74, #77 to #79, #86, #89, #91, #95, #97, #99, #101, #110, #114, #117, #118 and #124).
 
-The existing app screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); the original emulator app screenshots use the real Firebase project `parchapp-ee6cc`. The refreshed Profile and Activity Created screenshots were taken on Android Studio's `Medium_Phone` emulator with the local `demo-parchapp` Firebase emulators. Code images are the real code in `develop`, with their line numbers.
-
+The existing app screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); the original emulator app screenshots use the real Firebase project `parchapp-ee6cc`. 
 **Contents**
 
 - [Summary](#summary)
