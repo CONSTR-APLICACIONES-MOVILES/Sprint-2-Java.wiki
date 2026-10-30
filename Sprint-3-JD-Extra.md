@@ -2,7 +2,7 @@
 
 This page explains, with screenshots, code and measurements, everything Juan David built for Sprint 3 in the Java app (`SPRINT-3-JAVA`). It complements the team page [[Sprint 3|Sprint-3]].
 
-Every screenshot was taken on the Android emulator running the app against the real Firebase project `parchapp-ee6cc`. Every code image is the real code from `develop` (or from the PR that adds it), with its line numbers.
+Screenshots were taken on the Android emulator and on a real phone (see *Test on a real device*), always against the real Firebase project `parchapp-ee6cc`. Every code image is the real code from `develop` (or from the PR that adds it), with its line numbers.
 
 **Contents**
 
@@ -16,6 +16,7 @@ Every screenshot was taken on the Android emulator running the app against the r
 - [d. Local storage strategy](#d-local-storage-strategy)
 - [e. Multi-threading strategy](#e-multi-threading-strategy)
 - [f. Caching strategy](#f-caching-strategy)
+- [Test on a real device](#test-on-a-real-device)
 - [Tests and how to reproduce](#tests-and-how-to-reproduce)
 - [Viva: justifying the strategies of Tatiana and David](#viva-justifying-the-strategies-of-tatiana-and-david)
 
@@ -333,6 +334,41 @@ The three layers:
 **Measured:** the first time each day comes from the network (247–352 ms); after that it comes from memory in 0 ms:
 
 <img src="images/jd-extra/LOG-3-schedule-memory-vs-network.png" width="520">
+
+---
+
+## Test on a real device
+
+Everything below was run on Juan David's phone: **Xiaomi 25078RA3EL, Android 15 (HyperOS), 3-button navigation**, against the real Firebase project. Offline means airplane mode **and** Wi-Fi off (HyperOS keeps Wi-Fi on in airplane mode).
+
+| What | Result on the phone |
+|---|---|
+| Google Sign-In (F5) | Works with the account of the phone |
+| Travel time (F7) | Real GPS of the phone and Routes API: *250 min to Mario Laserna Building - Google Maps* |
+| Compare Availability (F4, F2) | Ranked slots and *Recommended* |
+| Schedule caching | First time from the network (201 ms), then from memory (0 ms) |
+| F1 with the real accelerometer | Shaking the phone shows *Movement detected*; accepting it sets *Commute / In Transit - Motion sensor* |
+| Offline: Sign In, Dashboard, Compare, Schedule, Groups, Alerts | Banner, saved data, honest messages, *Connect to plan* |
+| Network back | The Dashboard reloads by itself and the banner hides |
+
+**Two bugs found only on the real phone, both fixed (PR #122):**
+
+1. **Bottom buttons hidden by the navigation bar.** The app targets Android 15+, where screens are drawn behind the system bars. On a phone with the 3-button bar it covered *I already have an account* and the bottom tabs. `SystemBarsInsets` now keeps every screen clear of the system bars and the keyboard.
+2. **Groups list offline.** The plans line stayed empty while Firestore waited for the network. It now uses the same cache-then-network loader as the Dashboard.
+
+<img src="images/jd-extra/real/01-welcome-buttons-above-nav-bar.png" width="180"> <img src="images/jd-extra/real/04-dashboard-google-signed-in.png" width="180"> <img src="images/jd-extra/real/05-dashboard-plan-card-travel-time.png" width="180"> <img src="images/jd-extra/real/06-compare-availability.png" width="180">
+
+*Welcome with the buttons above the navigation bar, Google Sign-In, real travel time, Compare Availability.*
+
+<img src="images/jd-extra/real/18-status-sheet-motion-detection.png" width="180"> <img src="images/jd-extra/real/19-commute-suggestion-real-sensor.png" width="180"> <img src="images/jd-extra/real/20-dashboard-commuting-motion-sensor.png" width="180"> <img src="images/jd-extra/real/07-schedule.png" width="180">
+
+*F1 with the real accelerometer: detection active, suggestion, and the Dashboard showing Motion sensor. Schedule.*
+
+<img src="images/jd-extra/real/10-sign-in-offline.png" width="180"> <img src="images/jd-extra/real/11-google-offline-message.png" width="180"> <img src="images/jd-extra/real/12-dashboard-offline-cache.png" width="180"> <img src="images/jd-extra/real/13-compare-offline-connect-to-plan.png" width="180">
+
+<img src="images/jd-extra/real/14-schedule-offline-saved-copy.png" width="180"> <img src="images/jd-extra/real/15-groups-offline.png" width="180"> <img src="images/jd-extra/real/16-alerts-offline-saved-copy.png" width="180"> <img src="images/jd-extra/real/17-dashboard-back-online.png" width="180">
+
+*Offline on the phone: Sign In, Google message, Dashboard from cache, Compare, Schedule saved copy, Groups, Alerts saved copy, and back online.*
 
 ---
 
