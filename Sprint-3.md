@@ -111,7 +111,6 @@ Flutter
 | Before (Sprint 2) | Now (Sprint 3) | Why | By |
 |---|---|---|---|
 | Schedule used mock Google Calendar events instead of real user data. | Integrated Google Sign-In and the Google Calendar API to retrieve real calendar availability. | Replace simulated events with actual user schedules. | Gabriel Polania |
-| Google Calendar authentication was not fully configured for iOS. | Configured the Google OAuth client and iOS URL scheme to support Calendar authorization. | Enable secure access to Google Calendar on iOS devices. | Gabriel Polania |
 | Imported calendar events were not persisted in a shared backend. | Integrated Firebase Firestore to store private schedule blocks and shared busy/free availability. | Preserve user privacy while allowing friends to compare schedules. | Gabriel Polania |
 | Schedule did not use the device's real GPS location. | Integrated device GPS to retrieve the user's current geographic coordinates. | Support location-based functionality using a physical sensor. | Gabriel Polania |
 | The app could not recommend friends based on geographic proximity. | Implemented Nearby Friends using GPS coordinates, Firestore locations, and distance calculations. | Provide context-aware recommendations based on the user's surroundings. | Gabriel Polania |
