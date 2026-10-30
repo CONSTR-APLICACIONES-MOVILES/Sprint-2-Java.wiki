@@ -97,7 +97,7 @@ Screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); 
 
 <img src="images/david/03-status-sheet-synced-online.png" width="190">
 
-*Phone, offline: the status changes to Deep Focus at once, and the sheet says it is waiting to sync. Then, opening the app with internet, it was published: *Synced to your privacy settings until 11:57 AM*.*
+*Phone, offline: the status changes to Deep Focus at once, and the sheet says it is waiting to sync. Then, opening the app with internet, it was published: "Synced to your privacy settings until 11:57 AM".*
 
 <img src="images/david/D-EC-2-status-sync-finish.png" width="700">
 
