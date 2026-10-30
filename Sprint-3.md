@@ -58,7 +58,7 @@ Features for schedule view:
 
 | # | Required item | Feature | Responsible | Juan David Guzmán Casadiego's part |
 |---|---|---|---|---|
-| F1 | Uses a sensor | Automatic *Commuting* status | David Alfonso Pérez Rojas | Live status card in the Dashboard that changes to *Commute / In Transit · Motion sensor* when the suggestion is accepted |
+| F1 | Uses a sensor | Automatic *Commuting* status | David Alfonso Pérez Rojas | Live status card in the Dashboard that changes to *Commute / In Transit to Motion sensor* when the suggestion is accepted |
 | F2 | Answers a Type 2 BQ | Recommended slot, BQ3 | Tatiana Pérez Suancha | *★ Recommended* badge in Compare Availability, read from `insights/bq3_slot_acceptance` |
 | F3 | Context-aware | Context-aware plan card | Tatiana Pérez Suancha | Same card in Today's Plans of the Dashboard: travel time, *You won't make it on time* and offline banner |
 | F4 | Smart feature | Best-slot recommender | **Juan David Guzmán Casadiego** | `AvailabilityEngine` and `OverlapRanking`, computed off the main thread; works offline with the saved group |
@@ -105,7 +105,7 @@ Some operations are intentionally treated as online-only. For example, importing
 
 This strategy was added to Schedule because users should still be able to access useful planning information when connectivity is temporarily unavailable, while operations that inherently require a remote service remain clearly identified as online-only.
 
-#### Java team · Juan David Guzmán Casadiego: F5 Sign In, F6 Dashboard, F4 Compare Availability
+#### Java team: Juan David Guzmán Casadiego: F5 Sign In, F6 Dashboard, F4 Compare Availability
 
 ParchApp Java is **online-first for anything other people share** (plans and groups are edited by the whole group, so the backend is the source of truth) and **offline-first for what is already on the phone**. Firestore keeps a local copy of every document the app read, and `ConnectivityMonitor` (`registerDefaultNetworkCallback`) tells each screen when the connection is lost or comes back. Code: PR #116, issue #43.
 
@@ -163,12 +163,12 @@ For example, while the default configuration may contain values such as 30, 45, 
 
 Local storage was selected for this functionality because these values are lightweight UI preferences, do not require collaboration with other users, and do not need to be stored remotely in Firebase. This reduces unnecessary network operations while preserving the personalized Schedule experience between sessions on the same device.
 
-#### Java team · Juan David Guzmán Casadiego: saved copy of the Schedule
+#### Java team: Juan David Guzmán Casadiego: saved copy of the Schedule
 
 `OfflineScheduleRepository` saves every answer of `getScheduleFriends` and `getScheduleDay` on the phone, in **SharedPreferences as JSON, one copy per signed-in user** (another account on the same phone never sees it). Only free/busy minutes are saved, never event titles. When the backend cannot be reached, Schedule shows the saved copy instead of an error.
 
 - **Persistent, not transient:** the copy survives closing the app and restarting the phone, which is the point: the user opens Schedule on the bus without signal and still sees the week.
-- **Age of the data:** each day is saved with its time, and offline Schedule says *Offline · showing your schedule saved from 11:45 AM. Planning needs a connection.*
+- **Age of the data:** each day is saved with its time, and offline Schedule says *Offline - showing your schedule saved from 11:45 AM. Planning needs a connection.*
 - **Storage limit:** at most **30 days per user**. An index in save order removes the oldest day when a new one is saved, because SharedPreferences is loaded whole into memory and must not grow forever.
 - **Why SharedPreferences and not a database:** the data is small (a few busy blocks per day), read by key (user + day + friends) and never queried; a key-value store is enough. Code: PR #120.
 
@@ -180,7 +180,7 @@ The Schedule feature applies asynchronous concurrency to independent I/O operati
 
 This strategy was appropriate because these operations are independent, network-bound tasks. Running them concurrently reduces cumulative waiting time and improves responsiveness, while the common availability calculation is performed only after all required data has been collected.
 
-#### Java team · Juan David Guzmán Casadiego: Dashboard loading and the availability engine
+#### Java team: Juan David Guzmán Casadiego: Dashboard loading and the availability engine
 
 **1. Dashboard: groups and today's plans in parallel** (issue #34, PR #115). The Dashboard needs two Firestore reads that do not depend on each other. `DashboardLoader` sends both to an `ExecutorService` (fixed pool of 2 threads named `parch-dashboard`, background priority). Each read uses `Tasks.await`, which is only allowed off the main thread, and posts its result to the main thread with `MainThread.post` as soon as it is ready. The main thread only draws, so the groups show without waiting for the plans and nothing blocks the UI.
 
@@ -208,7 +208,7 @@ In addition, the application stores metadata indicating the time of the last suc
 
 Caching makes sense in the Schedule module because schedules and availability data are remote information that users may still need to consult during short periods without connectivity. Instead of replacing the entire screen with an error, the application can preserve useful information and later synchronize again when connectivity returns.
 
-#### Java team · Juan David Guzmán Casadiego: Schedule days in memory (LRU)
+#### Java team: Juan David Guzmán Casadiego: Schedule days in memory (LRU)
 
 Every tap on a day of the Schedule week called the backend (`getScheduleDay`, 0.4-1 s), even for a day seen seconds before. `ScheduleDayCache` keeps those answers **in memory**, so a day is read in three layers: **memory to network to phone** (the saved copy above).
 
