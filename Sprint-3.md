@@ -297,7 +297,7 @@ Screenshots and code: [[Sprint 3 David Extra|Sprint-3-David-Extra]].
 
 ## FLutter
 
-# Gabriel Polania
+ Gabriel Polania
 
 The local-storage strategy in the schedule view is the persistence of **custom quick meeting-duration slots** using `SharedPreferences`. Users can personalize the quick-duration buttons displayed in Schedule by adding, editing, or removing preferred values. These preferences are stored locally on the device and associated with the authenticated user's identifier. When the user returns to Schedule, the application restores the saved configuration instead of resetting the interface to the default durations.
 
@@ -336,6 +336,8 @@ Local storage was selected for this functionality because these values are light
 Gabriel Polania
 
 The Schedule feature applies asynchronous concurrency to independent I/O operations during availability comparison. Personal schedule data and friends’ busy-time data are retrieved at the same time instead of sequentially. In addition, availability requests for multiple selected friends are executed concurrently. This strategy was appropriate because these operations are independent, network-bound tasks. Running them concurrently reduces cumulative waiting time and improves responsiveness, while the common availability calculation is performed only after all required data has been collected.
+
+<img width="971" height="144" alt="concurrencySchedule" src="https://github.com/user-attachments/assets/93c0b4ee-b21f-4418-847e-23a7d35e776c" />
 
 #### Java team: multi-threading summary
 
