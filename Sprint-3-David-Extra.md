@@ -2,7 +2,7 @@
 
 This page explains, with screenshots, code and its reasons, what David built for Sprint 3 in the Java app (`SPRINT-3-JAVA`). It complements the team page [[Sprint 3|Sprint-3]] and was prepared from his pull requests (#55, #57, #62, #65, #74, #77 to #79, #86, #89, #91, #95, #97, #99, #101, #110, #114, #117, #118 and #124).
 
-Screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); the rest on the Android emulator. All of them run against the real Firebase project `parchapp-ee6cc`. Code images are the real code in `develop`, with their line numbers.
+The existing app screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); the original emulator app screenshots use the real Firebase project `parchapp-ee6cc`. The refreshed Profile and Activity Created screenshots were taken on Android Studio's `Medium_Phone` emulator with the local `demo-parchapp` Firebase emulators. Code images are the real code in `develop`, with their line numbers.
 
 **Contents**
 
@@ -49,11 +49,11 @@ Screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); 
 
 <img src="images/david/04-compare-soonest-ranking.png" width="190"> <img src="images/david/05-profile.png" width="190"> <img src="images/david/09-logged-out-sign-in.png" width="190"> <img src="images/david/06-privacy-and-settings.png" width="190">
 
-*Phone: F4 Soonest ranking (8:00 AM first), Profile with Log out, Sign In after logging out (F5, no saved session left), Privacy and settings.*
+*Phone: F4 Soonest ranking, Sign In after logging out (F5), Privacy and settings. Emulator (`Medium_Phone`, local demo data): the current Profile with academic details, photo controls, stats and availability.*
 
 <img src="images/david/F2-2-activity-created-decision-saved.png" width="190"> <img src="images/david/F6-7-reminder-30-min-saved.png" width="190">
 
-*Emulator: Activity Created with the recommendation decision (F2) and the reminder saved (F6).*
+*Emulator (`Medium_Phone`, local demo data): the current Activity Created screen with Copy Invite Link and WhatsApp actions, and the same screen after its 30-minute reminder is saved.*
 
 <img src="images/david/07-alerts-and-reminders.png" width="190"> <img src="images/david/08-suggested-times.png" width="190"> <img src="images/david/F6-9-invitation-before-rsvp.png" width="190"> <img src="images/david/F6-10-rsvp-accepted.png" width="190">
 
