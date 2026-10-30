@@ -77,11 +77,17 @@ For example, while the default configuration may contain values such as 30, 45, 
 
 Local storage was selected for this functionality because these values are lightweight UI preferences, do not require collaboration with other users, and do not need to be stored remotely in Firebase. This reduces unnecessary network operations while preserving the personalized Schedule experience between sessions on the same device.
 
+### e. multi-threading/concurrency strategy
+
+The Schedule feature applies asynchronous concurrency to independent I/O operations during availability comparison. Personal schedule data and friends’ busy-time data are retrieved at the same time instead of sequentially. In addition, availability requests for multiple selected friends are executed concurrently.
+
+This strategy was appropriate because these operations are independent, network-bound tasks. Running them concurrently reduces cumulative waiting time and improves responsiveness, while the common availability calculation is performed only after all required data has been collected.
+
 ### f. Caching strategies
 
 Caching is used for remote Schedule information that may still be useful when temporary connectivity problems occur.
 
-The application relies on **Firestore local persistence** to retain previously retrieved Firebase data on the device. This allows schedule-related information that has already been accessed to remain available when the network becomes temporarily unavailable.
+The application relies on Firestore local persistence to retain previously retrieved Firebase data on the device. This allows schedule-related information that has already been accessed to remain available when the network becomes temporarily unavailable.
 
 In addition, the application stores metadata indicating the time of the last successful Schedule update. This allows the interface to distinguish between current online information and previously retrieved information being used as a fallback.
 
