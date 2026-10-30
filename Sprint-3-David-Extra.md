@@ -47,13 +47,17 @@ Screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); 
 
 *Phone, F1 with the real accelerometer: detection active while the sheet is open, the suggestion after shaking the phone, and the status set by the motion sensor.*
 
-<img src="images/david/F4-3-ranking-soonest.png" width="190"> <img src="images/david/F2-2-activity-created-decision-saved.png" width="190"> <img src="images/david/F6-7-reminder-30-min-saved.png" width="190"> <img src="images/david/F5-3-profile-with-logout.png" width="190">
+<img src="images/david/04-compare-soonest-ranking.png" width="190"> <img src="images/david/05-profile.png" width="190"> <img src="images/david/09-logged-out-sign-in.png" width="190"> <img src="images/david/06-privacy-and-settings.png" width="190">
 
-*F4 Soonest ranking, Activity Created with the recommendation decision (F2), reminder saved (F6), Profile with Log out (F5).*
+*Phone: F4 Soonest ranking (8:00 AM first), Profile with Log out, Sign In after logging out (F5, no saved session left), Privacy and settings.*
 
-<img src="images/david/F6-8-alerts-reminders-and-invitation.png" width="190"> <img src="images/david/F6-9-invitation-before-rsvp.png" width="190"> <img src="images/david/F6-10-rsvp-accepted.png" width="190"> <img src="images/david/07-suggested-times-back-online.png" width="190">
+<img src="images/david/F2-2-activity-created-decision-saved.png" width="190"> <img src="images/david/F6-7-reminder-30-min-saved.png" width="190">
 
-*Alerts and reminders, an invitation and its RSVP, and Suggested Times.*
+*Emulator: Activity Created with the recommendation decision (F2) and the reminder saved (F6).*
+
+<img src="images/david/07-alerts-and-reminders.png" width="190"> <img src="images/david/08-suggested-times.png" width="190"> <img src="images/david/F6-9-invitation-before-rsvp.png" width="190"> <img src="images/david/F6-10-rsvp-accepted.png" width="190">
+
+*Phone: Alerts and reminders, Suggested Times. Emulator: an invitation and its RSVP.*
 
 ---
 
@@ -91,7 +95,9 @@ Screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); 
 
 <img src="images/david/01-status-saved-offline-pending-sync.png" width="190"> <img src="images/david/02-status-sheet-waiting-to-sync.png" width="190">
 
-*Phone, offline: the status changes to Deep Focus at once, and the sheet says it is waiting to sync.*
+<img src="images/david/03-status-sheet-synced-online.png" width="190">
+
+*Phone, offline: the status changes to Deep Focus at once, and the sheet says it is waiting to sync. Then, opening the app with internet, it was published: *Synced to your privacy settings until 11:57 AM*.*
 
 <img src="images/david/D-EC-2-status-sync-finish.png" width="700">
 

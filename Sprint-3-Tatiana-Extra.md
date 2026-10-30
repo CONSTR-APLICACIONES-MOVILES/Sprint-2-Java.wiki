@@ -43,17 +43,17 @@ Screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); 
 
 **Views:** Groups screen and shared bottom navigation (#76), Group Details (#75, #90), Create Group with input rules (#90, #102), shared top header, calendar logo and app icon (#98). **Team dashboard:** the app sends its analytics events to Firestore (#105).
 
-<img src="images/tatiana/01-groups-list.png" width="190"> <img src="images/tatiana/F6-3-create-group-form.png" width="190"> <img src="images/tatiana/F6-4-group-created-with-pending-invite.png" width="190"> <img src="images/tatiana/F6-2-group-details-realtime.png" width="190">
+<img src="images/tatiana/01-groups-list.png" width="190"> <img src="images/tatiana/02-create-group-typing.png" width="190"> <img src="images/tatiana/F6-4-group-created-with-pending-invite.png" width="190"> <img src="images/tatiana/09-group-details-members-realtime.png" width="190">
 
-*Groups list (phone), Create Group, the new group with its pending invite, and Group Details listening in real time.*
+*Phone: Groups list, Create Group with an invite, and the members of Group Details listening in real time. Emulator: the new group with its pending invite.*
 
-<img src="images/tatiana/F1-1-campus-check-on-campus.png" width="190"> <img src="images/tatiana/F1-2-campus-check-off-campus.png" width="190"> <img src="images/tatiana/F3-3-group-details-plan-card-travel-late.png" width="190"> <img src="images/tatiana/F4-2-ranking-preferred-hours.png" width="190">
+<img src="images/tatiana/08-group-details-online.png" width="190"> <img src="images/tatiana/F1-1-campus-check-on-campus.png" width="190"> <img src="images/tatiana/F3-3-group-details-plan-card-travel-late.png" width="190"> <img src="images/tatiana/10-compare-preferred-hours-and-bq3.png" width="190">
 
-*F1 campus check (on and off campus), F3 plan card with travel time and late warning, F4 ranking by preferred hours.*
+*Phone: Group Details online (synced just now, F1 off campus with the phone's GPS, F3/F7 travel time from Google Maps) and F4 ranking by preferred hours with the BQ3 answer. Emulator: F1 on campus and the F3 late warning.*
 
-<img src="images/tatiana/F5-2-continue-as-session-restored.png" width="190"> <img src="images/tatiana/BQ3-compare-insight-text.png" width="190">
+<img src="images/tatiana/07-continue-as-session-restored.png" width="190">
 
-*F5 Continue as with the saved session, and the BQ3 answer inside Compare Availability.*
+*Phone: F5 Continue as with the saved session.*
 
 ---
 
