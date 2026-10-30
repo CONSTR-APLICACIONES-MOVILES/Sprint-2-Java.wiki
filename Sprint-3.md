@@ -63,35 +63,43 @@ Features for schedule view:
 
 #### Java team: features delivered in Sprint 3 (Sprint 2 features included)
 
-| # | Required item | Feature | Responsible | Juan David Guzmán Casadiego's part |
-|---|---|---|---|---|
-| F1 | Uses a sensor | Automatic *Commuting* status | David Alfonso Pérez Rojas | Live status card in the Dashboard that changes to *Commute / In Transit to Motion sensor* when the suggestion is accepted |
-| F2 | Answers a Type 2 BQ | Recommended slot, BQ3 | Tatiana Pérez Suancha | *★ Recommended* badge in Compare Availability, read from `insights/bq3_slot_acceptance` |
-| F3 | Context-aware | Context-aware plan card | Tatiana Pérez Suancha | Same card in Today's Plans of the Dashboard: travel time, *You won't make it on time* and offline banner |
-| F4 | Smart feature | Best-slot recommender | **Juan David Guzmán Casadiego** | `AvailabilityEngine` and `OverlapRanking`, computed off the main thread; works offline with the saved group |
-| F5 | Authentication | Sign in with Firebase Auth | **Juan David Guzmán Casadiego** | Email and password, **Google Sign-In** (working on the real project `parchapp-ee6cc`), *Continue as* with the saved session, and offline handling |
-| F6 | External service, backend | Groups, activities and RSVPs in Firestore | Tatiana Pérez Suancha | Dashboard reads my groups and today's plans, in parallel and cache-then-network |
-| F7 | External service | Travel time from Google Maps | David Alfonso Pérez Rojas | Travel time cached per activity, reused only near where it was measured |
+Every member built a part of each required feature. All of them are in `develop` and were tested on a real phone (Xiaomi 25078RA3EL, Android 15) against the real Firebase project `parchapp-ee6cc`.
 
-**New in Sprint 3 by Juan David Guzmán Casadiego**
+| # | Required item | Feature | Responsible | Juan David Guzmán Casadiego | Tatiana Pérez Suancha | David Alfonso Pérez Rojas |
+|---|---|---|---|---|---|---|
+| F1 | Uses a sensor | Automatic *Commuting* status | David | Live status card in the Dashboard (*Motion sensor*) | Campus area check with the Fused Location Provider | `StatusService` with the accelerometer and the suggestion |
+| F2 | Answers a Type 2 BQ | Recommended slot, BQ3 | Tatiana | *Recommended* badge in Compare Availability | `slot_selected` event, BQ3 query and its answer in the app | `was_modified` flag in Activity Created |
+| F3 | Context-aware | Context-aware plan card | Tatiana | Card in Today's Plans of the Dashboard | Card in Group Details with travel time and late warning | `ConnectivityMonitor` and the offline banner |
+| F4 | Smart feature | Best-slot recommender | Juan David | `AvailabilityEngine` and `OverlapRanking` | `PreferenceRanking` (preferred hours) | `SoonestRanking` (earliest start) |
+| F5 | Authentication | Sign in with Firebase Auth | Juan David | Email, password and **Google Sign-In** | *Continue as* with the saved session | Log out |
+| F6 | External service, backend | Groups, activities and RSVPs in Firestore | Tatiana | Dashboard reads groups and today's plans | Create Group with invitations, Group Details in real time | Activity Created and its reminder |
+| F7 | External service | Travel time from Google Maps | David | Travel time per activity, reused only nearby | Travel time in the Group Details card | Travel-time client with 8 s timeout and walking fallback, and its cache |
 
-- **Schedule screen** with the Flutter team's design, ported to Java, keeping the Java features: Google Calendar import (free/busy, 56 days), timeline of my busy blocks and my friends', common slots, hours/minutes duration stepper, and planning from a slot or, after comparing friends, without one.
-- **Compare Availability full screen** (issue #29) and **Groups list** (issue #28).
-- **BQ9** tracking in the app (`activity_created` with `source` / `comparison_id`, `activity_confirmed`) and its card in the team dashboard.
-- **Eventual connectivity** for Sign In, Dashboard and Compare Availability, and **multithreading** for the Dashboard (sections c and e).
+**New in Sprint 3**
 
-#### Changes from Sprint 2 and its feedback (Juan David Guzmán Casadiego)
+- **Juan David:** Schedule with the Flutter design (Google Calendar import, common slots, planning from a slot or after comparing friends), Compare Availability full screen, Groups list, BQ9, and the strategies in sections c to f.
+- **Tatiana:** Groups, Group Details and Create Group views, shared top header and app icon, analytics events sent to Firestore for the team dashboard, BQ3 answer in Compare Availability, BQ7, the Create Group draft in Room and Group Details offline.
+- **David:** Set Availability Status, Activity Created, Alerts and reminders, Profile, Privacy and Settings views, Flutter features ported to Java (Suggested Times, RSVP telemetry, expected reply time), BQ2, BQ6, and the status sync with the backend.
 
-| Before (Sprint 2) | Now (Sprint 3) | Why |
-|---|---|---|
-| The app ran against the local Firebase emulators | Connected to the real Firebase project `parchapp-ee6cc` (Auth, Firestore, Functions) | A real, shared backend for both apps |
-| Google Sign-In showed *Configure the Firebase OAuth client* | Google Sign-In works (OAuth client and SHA fingerprints registered) | F5 was incomplete |
-| Travel time used the Distance Matrix API | Uses the **Routes API** (`computeRouteMatrix`), with the same 8 s timeout and walking fallback | Google no longer enables the legacy Distance Matrix API on new projects |
-| The Java Schedule had its own design | Same design as the Flutter Schedule, keeping the Java features | Both apps look and behave the same |
-| Offline, Sign In opened Google and said *Email or password is incorrect* | Offline banner, Google is not opened, honest messages, *Continue as* works offline | Eventual connectivity antipatterns |
-| The Dashboard waited for the network and loaded one read after the other | Cache, then network, both reads in parallel, refresh on reconnect | Faster first screen (1.84 s vs 3.33 s) and never empty |
-| The offline banner only appeared if the app started offline | It appears and hides when the connection changes while the app is open | Bug found while testing |
-| The saved travel time was reused after moving across the city | Reused only within 300 m of where it was measured | Wrong travel times |
+Full detail with screenshots and code: [[Sprint 3 JD Extra|Sprint-3-JD-Extra]], [[Sprint 3 Tatiana Extra|Sprint-3-Tatiana-Extra]] and [[Sprint 3 David Extra|Sprint-3-David-Extra]].
+
+#### Changes from Sprint 2 and its feedback (Java team)
+
+| Before (Sprint 2) | Now (Sprint 3) | Why | By |
+|---|---|---|---|
+| The app ran against the local Firebase emulators | Connected to the real Firebase project `parchapp-ee6cc` (Auth, Firestore, Functions) | A real backend shared by both apps | Juan David |
+| Google Sign-In showed *Configure the Firebase OAuth client* | Google Sign-In works (OAuth client and SHA fingerprints registered) | F5 was incomplete | Juan David |
+| Travel time used the Distance Matrix API | Uses the **Routes API** (`computeRouteMatrix`), same 8 s timeout and walking fallback | Google no longer enables the legacy API on new projects | Juan David |
+| The Java Schedule had its own design | Same design as the Flutter Schedule, keeping the Java features | Both apps look and behave the same | Juan David |
+| Offline, Sign In opened Google and said *Email or password is incorrect* | Offline banner, Google is not opened, honest messages, *Continue as* works offline | Eventual connectivity antipatterns | Juan David |
+| The Dashboard waited for the network, one read after the other | Cache, then network, both reads in parallel, refresh on reconnect | Faster first screen (1.84 s vs 3.33 s), never empty | Juan David |
+| Several screens had no offline behavior | Every functionality has a strategy (table in section c) | Rubric point 8 | Juan David |
+| Bottom buttons hidden by the 3-button navigation bar on Android 15+ | Every screen keeps clear of the system bars and the keyboard | Bug found on a real phone | Juan David |
+| The Create Group form was lost when the app closed | Draft saved in Room on every change and restored | Do not lose what the user wrote | Tatiana |
+| Group Details was empty or old offline without saying so | Saved copy with *Offline - showing the saved copy* and its sync time | Eventual connectivity | Tatiana |
+| The BQ3 answer only lived in the backend | Shown inside Compare Availability, cached in memory and in a file | The BQ answer changes what the user sees | Tatiana |
+| The availability status stayed on the phone | Published to the group; offline changes saved and sent later (latest only), with expiry | Friends see the real status | David |
+| The travel time was measured every time | LRU cache of 100 entries, 15 minutes, same destination and nearby origin | Fewer Routes API calls | David |
 
 ### c. Eventual connectivity strategies
 
@@ -185,6 +193,32 @@ Measured on the emulator in airplane mode: 6 groups from the cache in 114 ms and
 
 <img src="images/juan-david/EC-6-compare-offline-slots-from-saved-data.png" width="210"> <img src="images/juan-david/EC-7-compare-back-online-plan-enabled.png" width="210">
 
+#### Java team: Tatiana Pérez Suancha: Create Group and Group Details
+
+| Field | Create Group | Group Details |
+|---|---|---|
+| Event | The user fills the form, or loses the connection while filling it | The user opens a group without internet |
+| System response | The draft is saved on every change; offline the *Create Group* button turns off with *You are offline. Your draft is saved and you can create the group when the connection comes back.*; it turns on by itself; closing the app does not lose the draft | The group shows from the phone with *Offline - showing the saved copy*, its last sync time, the campus check and the walking estimate |
+| Antipatterns avoided | Losing what was written; a button that fails silently or stays disabled | Empty screen; old data shown as fresh |
+| Caching strategy | Network only to create, local draft | LRU in memory, Firestore cache, then network |
+| Storage type | Room (SQLite) | Firestore offline persistence + SharedPreferences (sync time) |
+| Data type | Name, date, time, invited emails | Group, members and plans |
+
+Screenshots and code: [[Sprint 3 Tatiana Extra|Sprint-3-Tatiana-Extra]].
+
+#### Java team: David Alfonso Pérez Rojas: availability status and travel time
+
+| Field | Availability status | Travel time (F7) |
+|---|---|---|
+| Event | The user changes the status (manually or from the motion sensor) without internet | No network, or Google takes more than 8 seconds |
+| System response | The status changes at once; the sheet says *Saved here - waiting to sync with your groups. Tap to retry.*; only the latest change is published when the network is back or the app opens again, unless it already expired | The card shows a walking estimate instead of an error |
+| Antipatterns avoided | Blocking the change; sending stale statuses in order; silent failure | Empty card; endless loading |
+| Caching strategy | Local first, background sync of the latest revision | LRU cache, then Routes API, then walking fallback |
+| Storage type | SharedPreferences (per account) | Memory |
+| Data type | Status, duration, expiry, revision, sync state | Minutes per activity |
+
+Screenshots and code: [[Sprint 3 David Extra|Sprint-3-David-Extra]].
+
 ### d. Local storage strategies
 
 Local storage is used for information that belongs to the user's personal interface configuration and does not need to be synchronized with the backend. The main local-storage strategy is the persistence of **custom quick meeting-duration slots** using `SharedPreferences`.
@@ -194,6 +228,18 @@ Users can personalize the quick-duration buttons displayed in Schedule by adding
 For example, while the default configuration may contain values such as 30, 45, 60, and 120 minutes, a user may replace them with durations that better match their own scheduling habits.
 
 Local storage was selected for this functionality because these values are lightweight UI preferences, do not require collaboration with other users, and do not need to be stored remotely in Firebase. This reduces unnecessary network operations while preserving the personalized Schedule experience between sessions on the same device.
+
+#### Java team: local storage summary
+
+| Where | What is stored | How | Why | By |
+|---|---|---|---|---|
+| Schedule | Free/busy days of me and my friends, per user, at most 30 days, with the time saved | SharedPreferences (JSON) | Show the week offline and say how old it is | Juan David |
+| Alerts | The last alert list, per user, with the time saved | SharedPreferences (JSON) | Show the alerts offline instead of an empty screen | Juan David |
+| Create Group | The draft and its invites | **Room** (two related tables, one transaction) | Do not lose the form; one draft has many invites | Tatiana |
+| BQ3 answer | The last result | JSON file (written to a temporary file first) | Survives when Firestore clears its cache | Tatiana |
+| Group Details | Last sync time of each group | SharedPreferences | Say how old the data is offline | Tatiana |
+| Availability status | Status, duration, expiry, revision, sync state | SharedPreferences (per account) | The status changes instantly and the sync knows what is left to publish | David |
+| Profile and privacy | Profile photo and privacy settings | File and SharedPreferences | Available offline | David |
 
 #### Java team: Juan David Guzmán Casadiego: saved copy of the Schedule
 
@@ -211,6 +257,18 @@ Local storage was selected for this functionality because these values are light
 The Schedule feature applies asynchronous concurrency to independent I/O operations during availability comparison. Personal schedule data and friends’ busy-time data are retrieved at the same time instead of sequentially. In addition, availability requests for multiple selected friends are executed concurrently.
 
 This strategy was appropriate because these operations are independent, network-bound tasks. Running them concurrently reduces cumulative waiting time and improves responsiveness, while the common availability calculation is performed only after all required data has been collected.
+
+#### Java team: multi-threading summary
+
+| Where | Strategy | Thread | Why | By |
+|---|---|---|---|---|
+| Dashboard | Groups and plans read **in parallel** (pool of 2), answers on the main thread | `parch-dashboard` | Two independent network reads: 1.84 s instead of 3.33 s | Juan David |
+| Compare Availability | Slots computed on a **serial queue** | `parch-availability` | CPU work off the main thread; answers arrive in order, no race condition | Juan David |
+| Create Group draft | **Serial queue** for every Room read and write | `parch-draft` | Database I/O off the main thread; the last draft always wins | Tatiana |
+| Group Details | **Tasks inside a task**: a parent waits for two child reads in another pool | `parch-group-open`, `parch-group-read` | Two independent reads at once without blocking the parent's pool | Tatiana |
+| BQ3 file | Serial queue | `parch-insight-file` | File I/O off the main thread | Tatiana |
+| Availability status | **Serial queue**, one publication in flight, then the newest revision | `parch-presence-sync` | Network off the main thread, order kept, shared state under a lock | David |
+| Travel time | Routes API call on its own executor with an 8 s timeout | single executor | The plan card never freezes | David |
 
 #### Java team: Juan David Guzmán Casadiego: Dashboard loading and the availability engine
 
@@ -240,6 +298,16 @@ In addition, the application stores metadata indicating the time of the last suc
 
 Caching makes sense in the Schedule module because schedules and availability data are remote information that users may still need to consult during short periods without connectivity. Instead of replacing the entire screen with an error, the application can preserve useful information and later synchronize again when connectivity returns.
 
+#### Java team: caching summary
+
+| Where | What | Structure | Limits | Why | By |
+|---|---|---|---|---|---|
+| Schedule | Days answered by the backend | LRU (`LinkedHashMap` in access order) | 14 days, 5 minutes, cleared after importing the calendar | Moving between days without calling the backend (436 ms to 0 ms) | Juan David |
+| Dashboard | Groups and plans | Firestore offline cache, read first | Managed by Firestore | The first screen is never empty (86 ms vs 9.7 s offline) | Juan David |
+| Group Details | Groups opened last | Android `LruCache` | 20 groups per account | Draw at once; Firestore replaces it when it answers | Tatiana |
+| BQ3 answer | The last result | Memory, then Firestore, then file | 10 minutes in memory | The badge and the answer without waiting | Tatiana |
+| Travel time | Minutes per activity | LRU (`LinkedHashMap` in access order) | 100 entries, 15 minutes, same destination and nearby origin | Fewer Routes API calls; traffic changes | David |
+
 #### Java team: Juan David Guzmán Casadiego: Schedule days in memory (LRU)
 
 Every tap on a day of the Schedule week called the backend (`getScheduleDay`, 0.4-1 s), even for a day seen seconds before. `ScheduleDayCache` keeps those answers **in memory**, so a day is read in three layers: **memory to network to phone** (the saved copy above).
@@ -256,4 +324,3 @@ Every tap on a day of the Schedule week called the backend (`getScheduleDay`, 0.
 | When the network returns | The next tap on an expired day goes to the network and refreshes memory and phone |
 
 *Measured on the emulator:* Tuesday from the network in **436 ms**; switching Friday <-> Tuesday afterwards from memory in **0 ms**. The methods are `synchronized` because answers arrive on Firebase threads while the screen reads from the main thread. Code: PR #120, issue #46.
-
