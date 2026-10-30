@@ -105,6 +105,31 @@ Some operations are intentionally treated as online-only. For example, importing
 
 This strategy was added to Schedule because users should still be able to access useful planning information when connectivity is temporarily unavailable, while operations that inherently require a remote service remain clearly identified as online-only.
 
+#### Java app: eventual connectivity in every functionality
+
+The rubric asks for a strategy in **each** functionality. This is the full list of the Java app, with who built each part. The screens marked *new* got their strategy in PR #122 (Juan David).
+
+| Functionality | Without internet | Strategy | By |
+|---|---|---|---|
+| Welcome | Works the same | Always offline (static screen) | Team |
+| Sign In (F5) | Banner, Google is not opened, honest messages, *Continue as* works | Network only to sign in, local session | Juan David |
+| Create Account (*new*) | Banner, Google is not opened, the form is kept | Network only | Juan David |
+| Dashboard (F6 part, F1 card, F3 card) | Saved groups and plans at once, banner, reload when the network returns | Cache, then network | Juan David |
+| Set Availability Status, Quick status (F1) | Works the same, the status is saved on the phone | Always offline (SharedPreferences) | David |
+| Travel time (F3, F7) | Walking estimate | Cache (LRU), then Routes API, then walking fallback | David, Tatiana |
+| Groups list (*new*) | Banner, groups and next plans from the phone, honest text when plans can not load, reload | Network, falling back to cache | Juan David |
+| Group Details (F6) | Saved group with *last synced* time | Firestore cache + saved sync time | Tatiana |
+| Create Group | The draft is kept, the button turns off and back on by itself | Local draft + network only to create | Tatiana |
+| Compare Availability (F4, F2) | Slots computed from the saved group, *Connect to plan* | Cached data, local computation | Juan David, Tatiana (BQ3 in memory) |
+| New Activity (*new*) | *Connect to the internet to create the activity. Your form stays as you left it.* | Network only to publish | Juan David |
+| Activity Created (*new*) | Banner, honest error, loads again when the network returns; reminder checks the network | Network only + automatic retry | Juan David |
+| Suggested Times (*new*) | *Suggested times need the server; they will load when you are back online*, then loads by itself | Network only + automatic retry | Juan David |
+| Schedule | Saved week with its time; import checks the network first (*new*) | Memory, network, saved copy | Juan David |
+| Alerts (*new*) | Saved alerts with their time; answering and reminders check the network | Network, falling back to saved copy | Juan David |
+| Profile, photo, Privacy settings | Photo and settings kept on the phone | Local storage | David |
+
+Screenshots and code: [[Sprint 3 JD Extra|Sprint-3-JD-Extra]].
+
 #### Java team: Juan David Guzmán Casadiego: F5 Sign In, F6 Dashboard, F4 Compare Availability
 
 ParchApp Java is **online-first for anything other people share** (plans and groups are edited by the whole group, so the backend is the source of truth) and **offline-first for what is already on the phone**. Firestore keeps a local copy of every document the app read, and `ConnectivityMonitor` (`registerDefaultNetworkCallback`) tells each screen when the connection is lost or comes back. Code: PR #116, issue #43.
