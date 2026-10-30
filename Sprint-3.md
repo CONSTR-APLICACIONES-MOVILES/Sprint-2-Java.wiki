@@ -1,3 +1,5 @@
+> **Juan David Guzmán Casadiego (Java):** full explanation with screenshots, code and measurements in [[Sprint 3 · JD Extra|Sprint-3-JD-Extra]].
+
 ## 1. Business Questions
 
 The following Business Questions (BQs) define the information and knowledge that can be obtained from ParchApp's data through an analytics engine. 
@@ -85,6 +87,9 @@ Features for schedule view:
 | The saved travel time was reused after moving across the city | Reused only within 300 m of where it was measured | Wrong travel times |
 
 ### c. Eventual connectivity strategies
+
+> **Juan David Guzmán Casadiego (Java):** full explanation with screenshots, code and measurements in [[Sprint 3 · JD Extra|Sprint-3-JD-Extra]].
+
 
 The Schedule follows an **online-first strategy with local fallback**. When the device has connectivity, the application retrieves the most recent schedule and availability information from Firebase. When connectivity is unavailable, the application attempts to keep previously available schedule information visible instead of immediately blocking the user with an error screen.
 

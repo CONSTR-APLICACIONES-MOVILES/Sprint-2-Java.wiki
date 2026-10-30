@@ -205,4 +205,4 @@ To set up the backend (deploying the rules, seeding the demo groups, linking Big
 * `FirestoreGroupRepository` still tries to create a demo group when it is missing. The security rules now reject that write because the backend seeds the groups, so this code can be removed.
 * The folder `analytics/sql` is a copy of the queries that now live in the Backend repository and should be removed to avoid two versions.
 * `AvailabilityActivity` and its layout `activity_availability.xml` are legacy code replaced by `AvailabilityStatusSheet`. Nothing opens them, and they remain only until the team decides to delete them.
-
+- [[Sprint 3 · JD Extra (Juan David)|Sprint-3-JD-Extra]]
