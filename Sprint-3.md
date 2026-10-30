@@ -158,6 +158,17 @@ For example, while the default configuration may contain values such as 30, 45, 
 
 Local storage was selected for this functionality because these values are lightweight UI preferences, do not require collaboration with other users, and do not need to be stored remotely in Firebase. This reduces unnecessary network operations while preserving the personalized Schedule experience between sessions on the same device.
 
+#### Java team · Juan David Guzmán Casadiego: saved copy of the Schedule
+
+`OfflineScheduleRepository` saves every answer of `getScheduleFriends` and `getScheduleDay` on the phone, in **SharedPreferences as JSON, one copy per signed-in user** (another account on the same phone never sees it). Only free/busy minutes are saved, never event titles. When the backend cannot be reached, Schedule shows the saved copy instead of an error.
+
+- **Persistent, not transient:** the copy survives closing the app and restarting the phone, which is the point: the user opens Schedule on the bus without signal and still sees the week.
+- **Age of the data:** each day is saved with its time, and offline Schedule says *Offline · showing your schedule saved from 11:45 AM. Planning needs a connection.*
+- **Storage limit:** at most **30 days per user**. An index in save order removes the oldest day when a new one is saved, because SharedPreferences is loaded whole into memory and must not grow forever.
+- **Why SharedPreferences and not a database:** the data is small (a few busy blocks per day), read by key (user + day + friends) and never queried; a key-value store is enough. Code: PR #120.
+
+<img src="images/juan-david/CACHE-1-schedule-offline-saved-copy-with-time.png" width="210">
+
 ### e. multi-threading/concurrency strategy
 
 The Schedule feature applies asynchronous concurrency to independent I/O operations during availability comparison. Personal schedule data and friends’ busy-time data are retrieved at the same time instead of sequentially. In addition, availability requests for multiple selected friends are executed concurrently.
@@ -191,4 +202,21 @@ The application relies on Firestore local persistence to retain previously retri
 In addition, the application stores metadata indicating the time of the last successful Schedule update. This allows the interface to distinguish between current online information and previously retrieved information being used as a fallback.
 
 Caching makes sense in the Schedule module because schedules and availability data are remote information that users may still need to consult during short periods without connectivity. Instead of replacing the entire screen with an error, the application can preserve useful information and later synchronize again when connectivity returns.
+
+#### Java team · Juan David Guzmán Casadiego: Schedule days in memory (LRU)
+
+Every tap on a day of the Schedule week called the backend (`getScheduleDay`, 0.4–1 s), even for a day seen seconds before. `ScheduleDayCache` keeps those answers **in memory**, so a day is read in three layers: **memory → network → phone** (the saved copy above).
+
+| Question | Answer |
+|---|---|
+| What is cached | The busy blocks of me and the compared friends for one day (key: user + date + friends) |
+| Why | Avoid a network call (latency, data) when moving between days of the same week |
+| Where | RAM, an **LRU**: `LinkedHashMap` in access order; `get` and `put` are O(1) |
+| How much | 14 days (the two weeks the selector shows); when full, the least recently used day goes |
+| How long | 5 minutes per day (TTL), because a friend can change their calendar; after that the network is asked again |
+| Invalidation | Cleared after importing my Google Calendar, because my busy blocks changed |
+| Without network | Memory still answers for 5 minutes; then the saved copy on the phone |
+| When the network returns | The next tap on an expired day goes to the network and refreshes memory and phone |
+
+*Measured on the emulator:* Tuesday from the network in **436 ms**; switching Friday ↔ Tuesday afterwards from memory in **0 ms**. The methods are `synchronized` because answers arrive on Firebase threads while the screen reads from the main thread. Code: PR #120, issue #46.
 
