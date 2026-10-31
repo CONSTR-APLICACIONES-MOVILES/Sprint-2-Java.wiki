@@ -277,6 +277,48 @@ Some operations are intentionally treated as online-only. For example, importing
 
 The general replay queue supports `respondToActivityInvitation` and `markAlertsRead`. Notification-event dismissal is not part of that queue. Offline labels are **Offline** and **Offline copy**.
 
+### Scenario 8: Weather on the group cards without internet
+
+| Field | Value |
+|---|---|
+| Title | Seeing the weather on Active Groups while offline |
+| Event | The user opens Active Groups without internet after having opened it online before. |
+| System response | The cards keep showing the last saved forecast. If it is one hour old or more, the card says "saved N h ago". If nothing was saved, the card shows without weather, with no error. |
+| Antipatterns avoided | Empty cards, endless loading, showing an old forecast as if it were new. |
+| Caching strategy | Use the saved forecast if it is recent, otherwise ask the internet, and if there is no internet use the saved one (up to 24 h). |
+| Storage type | Memory and SharedPreferences. |
+| Data type | Hourly weather forecast. |
+
+<img width="300" alt="jhon_vega_weather_message_no_connection" src="https://github.com/user-attachments/assets/3ceaf4ad-0438-4ae4-8425-3c032c05dfda" />
+
+### Scenario 9: Changing the profile photo without internet
+
+| Field | Value |
+|---|---|
+| Title | Taking a profile photo while offline |
+| Event | The user taps "Take a picture" without internet. |
+| System response | The app shows "You're offline. Connect to update your photo." and the current photo stays the same. |
+| Antipatterns avoided | Upload that never ends, strange Firebase errors, losing the current photo. |
+| Caching strategy | Internet only, checking the connection first. |
+| Storage type | Firebase (remote). |
+| Data type | Profile photo. |
+
+<img width="300" alt="jhon_vega_photo_no_connection" src="https://github.com/user-attachments/assets/f532ac42-1548-4ef3-bfb8-f302d8bd77ab" />
+
+### Scenario 10: Face ID sign in without internet
+
+| Field | Value |
+|---|---|
+| Title | Signing in with Face ID while offline |
+| Event | The user logged out and taps "Sign in with Face ID" without internet. |
+| System response | The app shows "Face ID sign-in needs an internet connection." The saved account is kept, so it works again when internet comes back. |
+| Antipatterns avoided | Asking for Face ID and then failing, deleting the saved account, generic error messages. |
+| Caching strategy | Internet only to sign in, account saved on the phone. |
+| Storage type | iOS Keychain (secure storage). |
+| Data type | Saved email and password. |
+
+<img width="300" alt="jhon_vega_faceID_needs_connection" src="https://github.com/user-attachments/assets/2a55e821-2180-4b72-a3fb-29d6ddb17d85" />
+
 #### Java app: eventual connectivity in every functionality
 
 The rubric asks for a strategy in **each** functionality. This is the full list of the Java app, with who built each part. The screens marked *new* got their strategy in PR #122 (Juan David).
