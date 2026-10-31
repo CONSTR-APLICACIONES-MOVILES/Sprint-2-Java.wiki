@@ -97,6 +97,7 @@ Every member built a part of each required feature. All of them are in `develop`
 | F14 | Notifications | Friendship notifications | Gabriel Pinto | Implemented actionable friendship requests, acceptance notices and persistent read/dismiss state. |
 | F15 | App telemetry / Type 1 BQ | Activity creation reliability — BQ2 | Gabriel Pinto | Instrumented activity creation attempts, outcomes, duration and errors, and connected them to the backend reliability aggregate and dashboard card. |
 | F16 | Multiple purposes / Type 5 BQ | Reminder-policy analysis — BQ14 | Gabriel Pinto | Integrated reminder-policy observations and dashboard comparisons of confirmation delay and notification volume by group size, explicitly reporting insufficient samples. || F17 | Uses a sensor | Profile photo with the camera | Jhon Vega | The user takes a new profile photo with one "Take a picture" button. |
+| F17 | Uses a sensor | Profile photo with the camera | Jhon Vega | The user takes a new profile photo with one "Take a picture" button. |
 | F18 | Answers a Type 2 BQ | Expected reply time (BQ5) | Jhon Vega | The group card shows how long groups like yours usually take to answer and warns when replies are slower than usual. |
 | F19 | Context-aware | Upcoming activities first | Jhon Vega | Groups are ordered by the activity that starts soonest, with labels like "In 45 min" or "Tomorrow". |
 | F20 | Smart feature | Better time suggestion | Jhon Vega | If rain or a storm is expected at the activity time, the app suggests a nearby hour with better weather. |
