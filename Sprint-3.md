@@ -58,6 +58,8 @@ The following Business Questions (BQs) define the information and knowledge that
 | **BQ2 (Flutter)** | Gabriel Pinto | **Type 1. App Telemetry** | What percentage of activity creation requests fail or time out when users submit a new activity? | Flutter records unique activity creation attempts, their outcomes, duration and errors. The backend calculates the failure/timeout percentage among uploaded attempts, and the dashboard reports unresolved attempts separately. This identifies reliability problems without treating missing telemetry as successful requests. |
 | **BQ14 (Flutter)** | Gabriel Pinto | **Type 5. Multiple Purposes** | Which reminder strategy leads groups to confirm activities faster while requiring the fewest notifications, and how does this vary by group size? | Combines user experience improvement with feature analysis. The backend compares reminder policies using confirmation delay and notification volume, segmented by group size. The dashboard reports sample sizes and pending observations; it does not declare a winning strategy when evidence is insufficient. |
 
+BQ13 continues Gabriel Pinto's Sprint 2 work: recommendation opportunities are linked to attributable activity confirmation outcomes and used for history-aware ranking when freshness and sample requirements are met. BQ14 is his primary new Sprint 3 BQ; BQ2 is an additional Flutter telemetry implementation. The dashboard requires ParchApp login and displays unavailable rates or insufficient samples explicitly instead of inventing results.
+
 ### b. Features to be delivered in Sprint 3
 
 
@@ -86,6 +88,13 @@ Every member built a part of each required feature. All of them are in `develop`
 | F3 | Context-aware | Nearby Friends Recommendation | Gabriel Polania | Developed context-aware friend recommendations based on the user's current location and geographic proximity. |
 | F4 | Authentication | Google Sign-In | Gabriel Polania | Integrated Google OAuth authentication to securely authorize access to the user's Google Calendar. |
 | F5 | External service | Google Calendar Integration | Gabriel Polania | Integrated the Google Calendar API to import calendar availability and synchronize private events and shared busy/free slots with Firebase Firestore. |
+| F6 | Social coordination | Usernames, friendships and share codes | Gabriel Pinto | Implemented username lookup, public profiles and consent-based friendship requests, acceptance, rejection, cancellation and removal. Profile and group share codes follow separate flows. |
+| F7 | Activity management | Participants and attendance responses | Gabriel Pinto | Organizers can invite and remove eligible participants. Members can join eligible activities and change their attendance response, with backend permission checks. |
+| F8 | Notifications | Friendship notifications | Gabriel Pinto | Implemented actionable friendship requests, acceptance notices and persistent read/dismiss state. |
+| F9 | Profile | Availability status | Gabriel Pinto | Connected availability updates to backend persistence and displayed the user's status in profile and coordination flows. |
+| F10 | Authentication | Session restoration | Gabriel Pinto | Restored Firebase Auth sessions after app restart without treating temporary network failures as invalid credentials. |
+| F11 | Resilience | Offline content and deferred operations | Gabriel Pinto | Added account-scoped offline snapshots, bounded Groups loading and replay of supported attendance responses and alert-read operations. |
+| F12 | Analytics | BQ2, BQ13 and BQ14 integration | Gabriel Pinto | Connected Flutter telemetry to backend aggregates and dashboard cards for creation reliability, recommendation confirmation and reminder-policy analysis. |
 
 
 **New in Sprint 3**
@@ -126,6 +135,12 @@ Flutter
 | Schedule availability was not personalized using user preferences. | Added personalized availability recommendations based on preferred slot durations and overlapping free time. | Help users identify suitable meeting slots based on their preferences. | Gabriel Polania |
 | Friend availability was not retrieved concurrently from Firestore. | Implemented asynchronous queries using `Future.wait` to load multiple friends' busy blocks concurrently. | Reduce sequential waiting time and improve Schedule responsiveness. | Gabriel Polania |
 | Schedule relied on local or simulated data during development. | Connected Schedule to the real Firebase project `parchapp-ee6cc`. | Allow real users to access shared schedule information across devices. | Gabriel Polania |
+| Groups could remain loading after connectivity was lost. | Added bounded loading, cached content and explicit offline states. | Avoid indefinite waiting and preserve previously retrieved information. | Gabriel Pinto |
+| Friendship and profile discovery flows were incomplete. | Added usernames, friendship actions and profile/group share codes. | Support consent-based discovery and invitations. | Gabriel Pinto |
+| Activity attendance did not cover changes of plans. | Added editable responses and organizer participant management. | Allow members to change their attendance and organizers to manage invitations. | Gabriel Pinto |
+| Friendship notices could reappear after acknowledgement. | Persisted notification read/dismiss state. | Respect the user's acknowledgement across reloads. | Gabriel Pinto |
+| Availability updates and session reopening required integration fixes. | Connected status persistence and restored authenticated sessions. | Preserve profile consistency and session continuity. | Gabriel Pinto |
+| Flutter analytics required additional instrumentation and dashboard integration. | Implemented BQ2 telemetry, extended BQ13 and added BQ14 aggregates and cards. | Answer the business questions using recorded outcomes and explicit sample limits. | Gabriel Pinto |
 
 
 ### c. Eventual connectivity strategies
@@ -210,6 +225,43 @@ Some operations are intentionally treated as online-only. For example, importing
 | Data type | Updated personal schedules, friends' availability, and recalculated common free time slots. |
 
 
+
+#### Flutter: additional connectivity scenarios
+
+| Feature | Offline behavior | Strategy | Responsible |
+|---|---|---|---|
+| Groups | Displays previously retrieved groups with **Offline copy**; without cached data, shows an explicit offline state instead of indefinite loading. | Bounded network/cache requests and Firestore cache fallback. | Gabriel Pinto |
+| Profile, friends, alerts and activities | Supported reads use the current account's saved responses when connectivity is unavailable. | Persistent account-scoped snapshots. | Gabriel Pinto |
+| Activity attendance | Retains supported response changes locally and replays them when connectivity allows. | Persistent pending-operation queue with conflict handling. | Gabriel Pinto |
+| Mark alerts read | Saves the supported operation for later replay. | Deferred write queue. | Gabriel Pinto |
+| Group/activity creation, friendship and participant changes | Requires connectivity; does not report a successful server update while offline. | Online-only mutations outside the supported replay queue. | Gabriel Pinto |
+| Session restoration | Reopens the saved authenticated session; temporary network failure does not automatically sign out. | Firebase Auth session persistence. | Gabriel Pinto |
+
+### Scenario 6: Opening Groups Offline
+
+| Field | Value |
+|---|---|
+| Title | Accessing Groups without connectivity |
+| Event | The user opens Groups after losing internet connectivity. |
+| System response | Previously retrieved groups are displayed with **Offline copy**. If no usable cache exists, an explicit offline state is shown. Loading ends within bounded waits. |
+| Antipatterns avoided | Infinite loading, treating missing cache as an empty account, and presenting saved data as fresh. |
+| Caching strategy | Network retrieval with Firestore cache fallback. |
+| Storage type | Firestore SDK-managed local persistence. |
+| Data type | Previously retrieved groups and related group content. |
+
+### Scenario 7: Changing Attendance Offline
+
+| Field | Value |
+|---|---|
+| Title | Retaining an attendance response during a connection loss |
+| Event | The user changes an activity invitation response while offline. |
+| System response | The supported operation is retained locally and replayed when connectivity allows. A stale response is handled as a conflict instead of silently overwriting newer state. |
+| Antipatterns avoided | Losing the user's response, claiming immediate server confirmation and overwriting a newer response. |
+| Caching strategy | Persistent snapshot and restricted deferred-write queue. |
+| Storage type | Account-scoped SQLite storage. |
+| Data type | Cached invitation state and pending response operation. |
+
+The general replay queue supports `respondToActivityInvitation` and `markAlertsRead`. Notification-event dismissal is not part of that queue. Offline labels are **Offline** and **Offline copy**.
 
 #### Java app: eventual connectivity in every functionality
 
@@ -326,6 +378,16 @@ Local storage was selected for this functionality because these values are light
 
 
 
+#### Flutter: local storage summary
+
+| Where | What is stored | How | Why | Responsible |
+|---|---|---|---|---|
+| Supported API reads | Cached responses and freshness metadata, separated by Firebase project and user. | SQLite through `SqliteOfflineStore`. | Keep previously retrieved content available after process termination and during connectivity loss. | Gabriel Pinto |
+| Supported offline mutations | Pending attendance responses and alert-read operations. | SQLite pending-operation table, written transactionally with cached state. | Preserve operation order and a consistent persisted snapshot for replay. | Gabriel Pinto |
+| Authentication | Restored authenticated session. | Firebase Auth SDK-managed persistence. | Avoid requiring a new login after closing and reopening the app. | Gabriel Pinto |
+
+SQLite separates account namespaces, cached responses and pending operations into related tables. Transactions preserve consistent writes; account scoping prevents reuse of another account's responses. The implementation is in `lib/core/data/sqlite_offline_store.dart` and is covered by `test/core/sqlite_offline_store_test.dart`.
+
 #### Java team: local storage summary
 
 | Where | What is stored | How | Why | By |
@@ -359,6 +421,15 @@ Gabriel Polania
 The Schedule feature applies asynchronous concurrency to independent I/O operations during availability comparison. Personal schedule data and friends’ busy-time data are retrieved at the same time instead of sequentially. In addition, availability requests for multiple selected friends are executed concurrently. This strategy was appropriate because these operations are independent, network-bound tasks. Running them concurrently reduces cumulative waiting time and improves responsiveness, while the common availability calculation is performed only after all required data has been collected.
 
 <img width="971" height="144" alt="concurrencySchedule" src="https://github.com/user-attachments/assets/93c0b4ee-b21f-4418-847e-23a7d35e776c" />
+
+#### Flutter: additional concurrency strategies
+
+| Where | Strategy | Execution | Why | Responsible |
+|---|---|---|---|---|
+| Offline JSON serialization | Flutter `compute` for decoding payloads of at least 32,768 characters and qualifying encoding workloads. | Separate isolate on native platforms. | Move larger CPU workloads away from the UI isolate while avoiding unnecessary overhead for small payloads. | Gabriel Pinto |
+| Offline cache and pending operations | Serialized asynchronous access through `OfflineMobileApi._locked`. | Ordered asynchronous queue. | Prevent interleaving shared-state updates and preserve operation order. | Gabriel Pinto |
+
+The implementation is in `lib/core/data/offline_document_codec.dart` and `lib/core/data/offline_mobile_api.dart`. An asynchronous serial queue coordinates state; it is not itself a background thread. Web `compute` does not provide native background-isolate execution.
 
 #### Java team: multi-threading summary
 
@@ -404,6 +475,15 @@ In addition, the application stores metadata indicating the time of the last suc
 
 Caching makes sense in the Schedule module because schedules and availability data are remote information that users may still need to consult during short periods without connectivity. Instead of replacing the entire screen with an error, the application can preserve useful information and later synchronize again when connectivity returns.
 
+
+#### Flutter: additional caching strategies
+
+| Where | What | Structure | Limits | Why | Responsible |
+|---|---|---|---|---|---|
+| Supported callable reads | Profile, friends, alerts, activities and schedule responses. | LRU response cache backed by persistent offline snapshots. | Default capacity of 64 entries, scoped to Firebase project and account. | Reuse retrieved responses and preserve useful content during connectivity loss. | Gabriel Pinto |
+| Groups | Previously retrieved group content. | Firestore SDK-managed local cache. | Bounded server/cache waits; availability depends on previously retrieved documents. | Display saved content without indefinite network loading. | Gabriel Pinto |
+
+Freshness metadata is retained internally, while fallback content uses **Offline copy**. Eligible connectivity failures can use saved responses; authorization failures must not become successful cached access. The LRU capacity limits entry count rather than total bytes. The implementation is in `lib/core/data/offline_mobile_api.dart`, with verification in `test/core/offline_mobile_api_test.dart` and `test/features/groups/groups_offline_test.dart`.
 
 #### Java team: caching summary
 
