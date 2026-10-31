@@ -10,7 +10,6 @@ here is the dashboard pipeline: https://parchapp-ee6cc.web.app/
 >
 > **David Alfonso Pérez Rojas (Java):** [[Sprint 3 David Extra|Sprint-3-David-Extra]].
 
-> **Gabriel Pinto (Flutter):** [[Sprint 3 Gabriel Pinto|Sprint-3-Gabriel-Pinto]].
 
 ## 1. Business Questions
 
