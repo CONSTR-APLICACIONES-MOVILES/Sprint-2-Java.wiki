@@ -1,18 +1,5 @@
 This page explains what I built for Sprint 3 in the Flutter app. It complements the team page [[Sprint 3|Sprint-3]]. Screenshots were taken on a real iPhone with the app in release mode and the real Firebase project.
 
-**Contents**
-
-- [Summary](#summary)
-- [Features](#features)
-- [BQs](#bqs)
-- [Eventual connectivity](#eventual-connectivity)
-- [Local storage](#local-storage)
-- [Multi-threading](#multi-threading)
-- [Caching](#caching)
-- [Viva: how to justify each strategy](#viva-how-to-justify-each-strategy)
-
----
-
 ## Summary
 
 | Requirement | My implementation |
