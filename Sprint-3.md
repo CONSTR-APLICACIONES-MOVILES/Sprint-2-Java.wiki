@@ -486,6 +486,8 @@ The Schedule feature applies asynchronous concurrency to independent I/O operati
 |---|---|---|---|---|
 | Offline JSON serialization | Flutter `compute` for decoding payloads of at least 32,768 characters and qualifying encoding workloads. | Separate isolate on native platforms. | Move larger CPU workloads away from the UI isolate while avoiding unnecessary overhead for small payloads. | Gabriel Pinto |
 | Offline cache and pending operations | Serialized asynchronous access through `OfflineMobileApi._locked`. | Ordered asynchronous queue. | Prevent interleaving shared-state updates and preserve operation order. | Gabriel Pinto |
+| Weather forecast | Flutter `compute` to read the weather data from the internet. | Separate isolate. | The forecast has many hours of data, so reading it apart keeps the screen smooth. | Jhon Vega |
+| Active Groups loading | The groups are shown first and the weather loads after, without blocking. | Asynchronous (Future). | The user sees their groups right away, and if the weather fails the groups still show. | Jhon Vega |
 
 The implementation is in `lib/core/data/offline_document_codec.dart` and `lib/core/data/offline_mobile_api.dart`. An asynchronous serial queue coordinates state; it is not itself a background thread. Web `compute` does not provide native background-isolate execution.
 
