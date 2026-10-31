@@ -572,3 +572,5 @@ Every tap on a day of the Schedule week called the backend (`getScheduleDay`, 0.
 | When the network returns | The next tap on an expired day goes to the network and refreshes memory and phone |
 
 *Measured on the emulator:* Tuesday from the network in **436 ms**; switching Friday <-> Tuesday afterwards from memory in **0 ms**. The methods are `synchronized` because answers arrive on Firebase threads while the screen reads from the main thread. Code: PR #120, issue #46.
+### Ethics Video Reflection
+https://youtu.be/OnHkmOb_PZA
