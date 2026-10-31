@@ -542,6 +542,7 @@ Caching makes sense in the Schedule module because schedules and availability da
 |---|---|---|---|---|---|
 | Supported callable reads | Profile, friends, alerts, activities and schedule responses. | LRU response cache backed by persistent offline snapshots. | Default capacity of 64 entries, scoped to Firebase project and account. | Reuse retrieved responses and preserve useful content during connectivity loss. | Gabriel Pinto |
 | Groups | Previously retrieved group content. | Firestore SDK-managed local cache. | Bounded server/cache waits; availability depends on previously retrieved documents. | Display saved content without indefinite network loading. | Gabriel Pinto |
+| Weather on group cards | Hourly forecast for each place. | Memory first, then saved copy on the phone, then internet (Decorator pattern). | Fresh for 1 hour, usable without internet for up to 24 hours. | The weather changes slowly, so we avoid repeated calls and it works offline. | Jhon Vega |
 
 Freshness metadata is retained internally, while fallback content uses **Offline copy**. Eligible connectivity failures can use saved responses; authorization failures must not become successful cached access. The LRU capacity limits entry count rather than total bytes. The implementation is in `lib/core/data/offline_mobile_api.dart`, with verification in `test/core/offline_mobile_api_test.dart` and `test/features/groups/groups_offline_test.dart`.
 
