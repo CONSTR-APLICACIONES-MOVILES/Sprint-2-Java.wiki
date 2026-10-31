@@ -308,7 +308,7 @@ Screenshots and code: [[Sprint 3 David Extra|Sprint-3-David-Extra]].
 
 ### d. Local storage strategies
 
-## FLutter
+## Flutter
 
  Gabriel Polania
 
@@ -317,6 +317,10 @@ The local-storage strategy in the schedule view is the persistence of **custom q
 For example, while the default configuration may contain values such as 30, 45, 60, and 120 minutes, a user may replace them with durations that better match their own scheduling habits. 
 
 Local storage was selected for this functionality because these values are lightweight UI preferences, do not require collaboration with other users, and do not need to be stored remotely in Firebase. This reduces unnecessary network operations while preserving the personalized Schedule experience between sessions on the same device.
+<img width="300" height="700" alt="IMG_9205" src="https://github.com/user-attachments/assets/510fa961-62de-499e-8937-a4b1e4bd7c03" />
+<img width="300" height="700" alt="IMG_9204" src="https://github.com/user-attachments/assets/5a37d830-6d10-4b78-b89c-0e0507334a5b" />
+
+
 
 #### Java team: local storage summary
 
