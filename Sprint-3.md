@@ -441,6 +441,8 @@ Local storage was selected for this functionality because these values are light
 | Supported API reads | Cached responses and freshness metadata, separated by Firebase project and user. | SQLite through `SqliteOfflineStore`. | Keep previously retrieved content available after process termination and during connectivity loss. | Gabriel Pinto |
 | Supported offline mutations | Pending attendance responses and alert-read operations. | SQLite pending-operation table, written transactionally with cached state. | Preserve operation order and a consistent persisted snapshot for replay. | Gabriel Pinto |
 | Authentication | Restored authenticated session. | Firebase Auth SDK-managed persistence. | Avoid requiring a new login after closing and reopening the app. | Gabriel Pinto |
+| Weather on group cards | The hourly forecast of each place and the time it was downloaded. | SharedPreferences. | It is small data and lets the app show the weather without internet. | Jhon Vega |
+| Face ID sign in | The email and password of the saved account, only if the user turns on Face ID. | iOS Keychain (secure storage). | It is private data, so it must be saved encrypted. | Jhon Vega |
 
 SQLite separates account namespaces, cached responses and pending operations into related tables. Transactions preserve consistent writes; account scoping prevents reuse of another account's responses. The implementation is in `lib/core/data/sqlite_offline_store.dart` and is covered by `test/core/sqlite_offline_store_test.dart`.
 
