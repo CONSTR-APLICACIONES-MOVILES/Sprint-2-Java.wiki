@@ -5,6 +5,9 @@
 > **David Alfonso Pérez Rojas (Java):** [[Sprint 3 David Extra|Sprint-3-David-Extra]].
 
 > **Gabriel Polania (Flutter):** [[Sprint 3 Gabriel Polania|Sprint-3-Gabriel-Polania]].
+
+> **Gabriel Pinto (Flutter):** [[Sprint 3 Gabriel Pinto|Sprint-3-Gabriel-Pinto]].
+
 ## 1. Business Questions
 
 The following Business Questions (BQs) define the information and knowledge that can be obtained from ParchApp's data through an analytics engine. 
