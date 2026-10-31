@@ -9,6 +9,8 @@ here is the dashboard pipeline: https://parchapp-ee6cc.web.app/
 > **Tatiana Pérez Suancha (Java):** [[Sprint 3 Tatiana Extra|Sprint-3-Tatiana-Extra]].
 >
 > **David Alfonso Pérez Rojas (Java):** [[Sprint 3 David Extra|Sprint-3-David-Extra]].
+> 
+> **Jhon Vega (Flutter):** [[Sprint 3 Jhon Vega|Sprint-3-Jhon-Vega]].
 
 
 ## 1. Business Questions
