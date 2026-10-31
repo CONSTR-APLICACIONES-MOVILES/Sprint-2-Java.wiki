@@ -149,7 +149,7 @@ Some operations are intentionally treated as online-only. For example, importing
 | Storage type | Firebase Firestore local persistence and the Schedule's in-memory state. |
 | Data type | Personal schedule blocks, friends' busy/free availability, and calculated common time slots. |
 
-<img width="1125" height="2436" alt="IMG_9202" src="https://github.com/user-attachments/assets/91d0b4e3-529f-4650-8d26-b89f403358df" />
+<img width="300" height="400" alt="IMG_9200" src="https://github.com/user-attachments/assets/9ab6acb9-c57f-47ed-af97-bf92eb0f1233" />
 
 ### Scenario 2: Opening Schedule Offline with Previously Available Data
 
@@ -163,7 +163,7 @@ Some operations are intentionally treated as online-only. For example, importing
 | Storage type | Firebase Firestore local cache and in-memory Schedule state. |
 | Data type | Previously retrieved personal schedule blocks, friends' availability, and calculated time slots. |
 
-<img width="1125" height="2436" alt="IMG_9201" src="https://github.com/user-attachments/assets/55b75cf5-bb90-4e69-83aa-cb1bf09a462f" />
+<img width="300" height="400" alt="IMG_9201" src="https://github.com/user-attachments/assets/55b75cf5-bb90-4e69-83aa-cb1bf09a462f" />
 
 
 ### Scenario 3: Opening Schedule Offline Without Cached Data
@@ -190,7 +190,8 @@ Some operations are intentionally treated as online-only. For example, importing
 | Storage type | Google Calendar API for remote events, Firebase Firestore for synchronized schedule blocks, and local Firestore persistence for cached data. |
 | Data type | Google Calendar events, private schedule blocks, and shared busy/free availability. |
 
-<img width="1125" height="2436" alt="IMG_9200" src="https://github.com/user-attachments/assets/9ab6acb9-c57f-47ed-af97-bf92eb0f1233" />
+
+<img width="300" height="400" alt="IMG_9202" src="https://github.com/user-attachments/assets/91d0b4e3-529f-4650-8d26-b89f403358df" />
 
 ### Scenario 5: Recovering Internet Connectivity
 
