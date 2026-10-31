@@ -149,6 +149,12 @@ Flutter
 | Friendship notices could reappear after acknowledgement. | Persisted notification read/dismiss state. | Respect the user's acknowledgement across reloads. | Gabriel Pinto |
 | Availability updates and session reopening required integration fixes. | Connected status persistence and restored authenticated sessions. | Preserve profile consistency and session continuity. | Gabriel Pinto |
 | Flutter analytics required additional instrumentation and dashboard integration. | Implemented BQ2 telemetry, extended BQ13 and added BQ14 aggregates and cards. | Answer the business questions using recorded outcomes and explicit sample limits. | Gabriel Pinto |
+| The camera had two options to choose a photo. | One simple "Take a picture" button. | Make the sensor use clear and simple. | Jhon Vega |
+| The reply time estimate (BQ5) was hidden. | It is always visible and says "Reply estimate coming soon" while there is no data. | The user always sees the answer of the BQ. | Jhon Vega |
+| Group cards did not show the weather. | Each card shows the forecast and suggests a better hour if it will rain. | Help groups plan with the weather in mind. | Jhon Vega |
+| Signing in again always needed the password. | Face ID sign in. | Faster and safe way to come back to the app. | Jhon Vega |
+| The iOS app used an old Firebase project. | iOS now uses the same Firebase project as the team. | Everyone sees the same data. | Jhon Vega |
+| The app had the default Flutter icon. | The ParchApp logo is the app icon. | The app looks like a real product. | Jhon Vega |
 
 
 ### c. Eventual connectivity strategies
