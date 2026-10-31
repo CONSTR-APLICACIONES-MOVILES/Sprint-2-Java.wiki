@@ -1,5 +1,6 @@
 BQ 
 
+
 | ID | Implemented by | Type | Business Question | Rationale |
 |---|---|---|---|---|
-| **BQ9** Changed | Gabriel Polania | **Type 3. Feature Analysis** | What is the optimal automatic Google Calendar synchronization interval for ParchApp based on the overall frequency of manual calendar imports across users? | Currently, users must manually reimport their Google Calendar events to update their Schedule. By analyzing the frequency and time intervals between manual imports across all users, ParchApp can identify general synchronization patterns and determine an appropriate automatic refresh interval for the application. It is Type 3 because it aggregates historical user behavior to support a data-driven product decision, reduce manual interactions, and keep shared availability information more up to date. |
+| **BQ9** Changed | Gabriel Polania | **Type 3. Feature Analysis** | What percentage of all schedule slots in ParchApp originate from the Google Calendar import feature? | By analyzing the source of schedule slots stored in Firebase Firestore, ParchApp can measure how much users rely on Google Calendar integration compared with other methods of creating schedule blocks. It is Type 3 because it aggregates data across users to evaluate feature adoption and support product decisions regarding future improvements to Schedule. |
