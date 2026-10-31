@@ -1,4 +1,6 @@
 here is the code for flutter team: https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-3-Flutter.git
+here is the code for Java team: https://github.com/CONSTR-APLICACIONES-MOVILES/SPRINT-3-JAVA
+here is the dashboard pipeline: https://parchapp-ee6cc.web.app/
 
 > **Juan David Guzmán Casadiego (Java):** full explanation with screenshots, code and measurements in [[Sprint 3 JD Extra|Sprint-3-JD-Extra]].
 >
