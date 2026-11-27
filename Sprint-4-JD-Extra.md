@@ -12,7 +12,7 @@ All measurements were taken on Juan David's phone (Xiaomi 25078RA3EL, Android 15
 
 `ScheduleActivity` is the screen with the most views in the app. Its layout holds the friend chips, the Google Calendar card, the duration chips, the week strip and a timeline with hour lines, busy blocks and common slots. Before Sprint 4, **every change called `render()`, which deleted and recreated all six parts**, including parts that had not changed:
 
-- Changing the duration (30m → 45m) rebuilt the friend chips, the Google Calendar card and the week strip, although none of them depend on the duration.
+- Changing the duration (30m -> 45m) rebuilt the friend chips, the Google Calendar card and the week strip, although none of them depend on the duration.
 - Changing the day called `render()` twice, once for the loading state and once with the answer, so the chips and the week strip were rebuilt twice per tap.
 - Each timeline render removed and recreated the 16 hour lines of each lane (32 views), although they never move.
 - Every view creation parsed its color from text (`Color.parseColor("#64748B")`), and every date label created a new `SimpleDateFormat`, which parses its pattern and loads locale data.
@@ -45,7 +45,7 @@ private void renderParts(int parts) {
 }
 ```
 
-The callers say what they changed: `selectDay` → `refreshDay(PART_WEEK)`, `toggleFriend`/`toggleCompare` → `refreshDay(PART_CHIPS)`, `setDuration` and the network answer → `render(PART_DAY)`.
+The callers say what they changed: `selectDay` -> `refreshDay(PART_WEEK)`, `toggleFriend`/`toggleCompare` -> `refreshDay(PART_CHIPS)`, `setDuration` and the network answer -> `render(PART_DAY)`.
 
 **2. Hour lines created once.** The lines are the first children of each lane, so only the blocks and slots after them are removed:
 
@@ -83,7 +83,7 @@ private static String format(String pattern, Calendar day) {
 ### How it was measured (profiling tools)
 
 1. **Perfetto**, the Android system profiler (the same system trace that the Android Studio CPU profiler records). The render is instrumented with trace sections (`android.os.Trace` through `BackgroundThreads.beginSection`): `Schedule.render` and one section per part (`Schedule.renderChips`, `Schedule.renderTimeline`, …). This instrumentation was committed **before** the optimization (commit `50059ca`), so both builds are measured in the same way.
-2. **Profile GPU rendering** (Developer options → "Profile HWUI rendering" → "On screen as bars"), to see the frame times on the phone.
+2. **Profile GPU rendering** (Developer options -> "Profile HWUI rendering" -> "On screen as bars"), to see the frame times on the phone.
 
 The same script ran on both builds on the same phone, in the same group (Me + 2 friends, 13 common slots): **20 duration changes** (30m, 45m, 1h, 2h five times) and **20 day changes** (Monday to Friday four times), with Perfetto recording:
 
@@ -103,9 +103,9 @@ The traces were read with Perfetto's `trace_processor` (SQL over the `slice` and
 | Trace section | Before: calls | Before: total | Before: median | After: calls | After: total | After: median |
 |---|---|---|---|---|---|---|
 | `Schedule.render` | 59 | 3812 ms | **63.0 ms** | 63 | 1733 ms | **24.1 ms** |
-| `renderChips` | 59 | 696 ms | 10.6 ms | 0 | 0 ms | – |
-| `renderImport` | 59 | 59 ms | 0.9 ms | 0 | 0 ms | – |
-| `renderDurations` | 59 | 591 ms | 9.1 ms | 0 | 0 ms | – |
+| `renderChips` | 59 | 696 ms | 10.6 ms | 0 | 0 ms | - |
+| `renderImport` | 59 | 59 ms | 0.9 ms | 0 | 0 ms | - |
+| `renderDurations` | 59 | 591 ms | 9.1 ms | 0 | 0 ms | - |
 | `renderWeek` | 59 | 923 ms | 15.2 ms | 21 | 292 ms | 13.5 ms |
 | `renderTimeline` | 59 | 1339 ms | 25.2 ms | 63 | 1228 ms | 21.4 ms |
 | `renderBanner` | 59 | 113 ms | 1.7 ms | 63 | 121 ms | 1.8 ms |
@@ -125,10 +125,10 @@ The traces were read with Perfetto's `trace_processor` (SQL over the `slice` and
 
 ### What the numbers say
 
-- **A render is 2.6× faster**: median 63.0 ms → 24.1 ms, and the main thread spent 3.8 s → 1.7 s rendering for the same 40 taps (−55 %). In the GPU bars the frame of a day change used to go past the top of the screen and now stops halfway.
+- **A render is 2.6× faster**: median 63.0 ms -> 24.1 ms, and the main thread spent 3.8 s -> 1.7 s rendering for the same 40 taps (−55 %). In the GPU bars the frame of a day change used to go past the top of the screen and now stops halfway.
 - **The work that was not needed disappeared**: chips, Google Calendar card and duration chips went from 1346 ms to 0 ms. The week strip is drawn 21 times instead of 59 (once per day change, never on a duration change).
 - **Fewer views means less layout**: the framework's `measure` went from 984 ms to 324 ms, and the total frame time (`Choreographer#doFrame`) from 8.2 s to 6.9 s.
-- **What did not change, said honestly:** the cost of one week strip render barely moved (15.2 → 13.5 ms), so most of the gain in that part comes from drawing it fewer times, not from reusing the formatter. Perfetto's frame timeline shows "App Deadline Missed" at 40 frames before and 44 after; the increase in janky frames (241 → 333) is all "Buffer Stuffing", which is the queue of the compositor, not the app missing its deadline. The timeline is still about 21 ms per render, because it creates a view for every busy block and every slot. Reusing those views would be the next optimization.
+- **What did not change, said honestly:** the cost of one week strip render barely moved (15.2 -> 13.5 ms), so most of the gain in that part comes from drawing it fewer times, not from reusing the formatter. Perfetto's frame timeline shows "App Deadline Missed" at 40 frames before and 44 after; the increase in janky frames (241 -> 333) is all "Buffer Stuffing", which is the queue of the compositor, not the app missing its deadline. The timeline is still about 21 ms per render, because it creates a view for every busy block and every slot. Reusing those views would be the next optimization.
 
 Raw output of the analysis: [`evidence/sprint4/schedule-perfetto-summary.txt`](https://github.com/CONSTR-APLICACIONES-MOVILES/SPRINT-3-JAVA/blob/main/docs/evidence/sprint4/schedule-perfetto-summary.txt).
 
@@ -162,16 +162,16 @@ From **Group Details** a member opens the **House Chat** of the group, or a **di
 | Feature | Sprint 2 | Sprint 3 | Sprint 4 |
 |---|---|---|---|
 | **F4. Best-slot recommender** (responsible, smart feature) | `AvailabilityEngine` + `OverlapRanking` (Strategy) | Off the main thread, works offline | Used by the chat to share the best common slot of today |
-| **F5. Sign in with Firebase Auth** (responsible, authentication) | Email and password, Google Sign-In | Google Sign-In fixed (OAuth client and SHA), Continue as, Log out, offline handling | – |
-| F1. Automatic Commuting status | Live status card in the Dashboard | Motion sensor (Commute / In Transit) | – |
-| F2. Recommended slot (BQ3) | Recommended badge in Compare Availability | Same, works with cached data | – |
-| F3. Context-aware plan card | Plan card in Today's Plans | Travel time, "You won't make it on time", offline banner | – |
-| F6. Groups, activities and RSVPs | Dashboard reads groups and today's plans | In parallel, cache then network | – |
-| F7. Travel time from Google Maps | Travel time cached per activity | Reused only nearby | – |
-| Schedule | – | Flutter design: Google Calendar import, timeline, common slots, duration stepper | Renders only what changed (point 3); same view as the Flutter `sch-back` branch (last updated banner, integrations row, no default friends); **friends hidden while offline** (teacher's correction) |
-| **Group Chat** (new view) | – | – | House Chat, direct chats, common slot card, offline sending |
-| **Chat notifications** | – | – | New messages in the notifications screen, open the chat |
-| **Andes Events** (ported from Flutter) | – | – | University events catalog, search and categories, saved events, Add / Remove from Schedule (the event becomes busy time in Schedule), offline add queue |
+| **F5. Sign in with Firebase Auth** (responsible, authentication) | Email and password, Google Sign-In | Google Sign-In fixed (OAuth client and SHA), Continue as, Log out, offline handling | - |
+| F1. Automatic Commuting status | Live status card in the Dashboard | Motion sensor (Commute / In Transit) | - |
+| F2. Recommended slot (BQ3) | Recommended badge in Compare Availability | Same, works with cached data | - |
+| F3. Context-aware plan card | Plan card in Today's Plans | Travel time, "You won't make it on time", offline banner | - |
+| F6. Groups, activities and RSVPs | Dashboard reads groups and today's plans | In parallel, cache then network | - |
+| F7. Travel time from Google Maps | Travel time cached per activity | Reused only nearby | - |
+| Schedule | - | Flutter design: Google Calendar import, timeline, common slots, duration stepper | Renders only what changed (point 3); same view as the Flutter `sch-back` branch (last updated banner, integrations row, no default friends); **friends hidden while offline** (teacher's correction) |
+| **Group Chat** (new view) | - | - | House Chat, direct chats, common slot card, offline sending |
+| **Chat notifications** | - | - | New messages in the notifications screen, open the chat |
+| **Andes Events** (ported from Flutter) | - | - | University events catalog, search and categories, saved events, Add / Remove from Schedule (the event becomes busy time in Schedule), offline add queue |
 
 Details and evidence of the Schedule changes and Andes Events: [[sprint4-schedule-andes-events.md|Sprint-4-JD-Schedule-and-Andes-Events]].
 
@@ -187,13 +187,13 @@ Details and evidence of the Schedule changes and Andes Events: [[sprint4-schedul
 | Where | Strategy | Why | Sprint |
 |---|---|---|---|
 | Sign In (F5) | Network only to sign in; Continue as uses the local Firebase Auth session; Google is not opened offline | Signing in needs the server, but a returning user should not be blocked | 3 |
-| Dashboard (F6, F1, F3) | Cache, then network (`Source.CACHE` → `Source.DEFAULT`), reload when the network returns | Saved plans on screen in 86 ms instead of waiting 9.7 s for Firestore to give up | 3 |
+| Dashboard (F6, F1, F3) | Cache, then network (`Source.CACHE` -> `Source.DEFAULT`), reload when the network returns | Saved plans on screen in 86 ms instead of waiting 9.7 s for Firestore to give up | 3 |
 | Compare Availability (F4, F2) | Cached group data, local computation, network only to publish | The slots can be computed on the phone; only creating the plan needs the server | 3 |
-| Schedule | Memory → network → saved copy, with the time it was saved | The user sees their week offline and knows it may be old | 3 |
+| Schedule | Memory -> network -> saved copy, with the time it was saved | The user sees their week offline and knows it may be old | 3 |
 | **Group Chat** | Firestore offline persistence: the chat opens with the saved messages; a message sent offline is written locally at once, shown with a clock and "Sending…", and sent by Firestore when the network returns; offline banner (`ConnectivityWatcher`) | A chat must let you write without network; the server time keeps the order right | **4** |
 | Shared pieces | `ConnectivityWatcher` (banner + reload on reconnect), `OfflineGuard` (check on every tap, network error vs other errors) | Nothing stays disabled after reconnecting, messages are honest | 3 |
 | **Schedule offline** | Offline only my saved schedule is shown: friend chips hidden, Add friends and Compare blocked with a message, a day saved with friends reduced to my blocks, no friends sent when planning; amber banner with the last update; on reconnect friends and the day reload and a green "Schedule updated" shows for 5 s | The teacher's correction: friends' data can be old offline, so they must not appear in the comparison | **4** |
-| **Andes Events** | Outbox `AndesOutbox`: "Add to Schedule" is saved on the phone first, then sent (pending → syncing → confirmed / failed); a lost connection keeps it pending, a refusal from the backend becomes failed and waits for Retry; sent when the screen opens, when the app opens online and every time the connection returns; offline banner with the last sync; removing needs the network | The user can add an event without network and it reaches the backend later without duplicates | **4** |
+| **Andes Events** | Outbox `AndesOutbox`: "Add to Schedule" is saved on the phone first, then sent (pending -> syncing -> confirmed / failed); a lost connection keeps it pending, a refusal from the backend becomes failed and waits for Retry; sent when the screen opens, when the app opens online and every time the connection returns; offline banner with the last sync; removing needs the network | The user can add an event without network and it reaches the backend later without duplicates | **4** |
 
 ### d. Local storage
 
@@ -203,7 +203,7 @@ Details and evidence of the Schedule changes and Andes Events: [[sprint4-schedul
 | Schedule friends list, Alerts copy | SharedPreferences (JSON per user) | Small values always read whole by one key | 3 |
 | Alerts copy | Now also keeps the chat of each chat alert, so it opens the chat offline | Same reason | **4** |
 | Group Chat | Firestore local cache (persistence) | The last 100 messages of each chat stay on the phone for offline reading and pending writes | **4** |
-| **Andes Events** | **Room** table `andes_events` (migration 2 → 3), key (owner, list, eventId), three lists: `catalog` (public events of the next 15 days), `saved` (bookmarks per account) and `outbox` (adds waiting for the backend) | Many rows per user that are filtered by date and status, and the outbox must survive closing the app | **4** |
+| **Andes Events** | **Room** table `andes_events` (migration 2 -> 3), key (owner, list, eventId), three lists: `catalog` (public events of the next 15 days), `saved` (bookmarks per account) and `outbox` (adds waiting for the backend) | Many rows per user that are filtered by date and status, and the outbox must survive closing the app | **4** |
 | Andes Events | SharedPreferences `catalog.lastSync` | One value: the time of the last confirmed catalog, shown in the offline banner | **4** |
 | Schedule offline | Room query `newestOfDate(owner, date)` over `schedule_days` | Offline, find the newest saved copy of a day even if it was saved with friends, and keep only my blocks | **4** |
 
@@ -212,7 +212,7 @@ Details and evidence of the Schedule changes and Andes Events: [[sprint4-schedul
 | Where | Strategy | Why | Sprint |
 |---|---|---|---|
 | Dashboard | Fixed pool of 2 named threads (`parch-dashboard`) for two independent Firestore reads, results posted to the main thread | Screen ready after the slower read, not the sum (1.84 s instead of 3.33 s) | 3 |
-| AvailabilityEngine (F4) | Single-thread executor used as a serial queue (`parch-availability`) | CPU work off the main thread; answers arrive in order, so no locks are needed | 2–3 |
+| AvailabilityEngine (F4) | Single-thread executor used as a serial queue (`parch-availability`) | CPU work off the main thread; answers arrive in order, so no locks are needed | 2-3 |
 | Room (Schedule) | Serial queue `parch-schedule-db` | Disk I/O off the main thread, one write at a time | 3 |
 | **Group Chat** | **HandlerThread + Looper** (`parch-chat`) as the executor of the Firestore listener; rows built there, list posted to the main thread | A long-lived listener needs one thread with its own queue; thread confinement for the formatters | **4** |
 | **Chat list** | `DiffUtil` on a background thread (`ListAdapter`) | Only the changed rows are drawn | **4** |
@@ -223,7 +223,7 @@ Details and evidence of the Schedule changes and Andes Events: [[sprint4-schedul
 
 | Where | Strategy | Why | Sprint |
 |---|---|---|---|
-| Schedule days | LRU `LinkedHashMap` in access order, 14 entries, 5-minute TTL, synchronized | A day goes from 247–352 ms over the network to 0 ms from memory; the TTL because a friend can change their calendar | 3 |
+| Schedule days | LRU `LinkedHashMap` in access order, 14 entries, 5-minute TTL, synchronized | A day goes from 247-352 ms over the network to 0 ms from memory; the TTL because a friend can change their calendar | 3 |
 | Profile photo | **Glide** with `AppGlideModule`: memory cache of 2 screens, 20 MB disk cache | Small round photos shown on every screen | 3 |
 | Group Chat | `limitToLast(100)` over the Firestore cache | An old chat does not load or keep everything | **4** |
 | Schedule | Colors and date formatters computed once and reused (point 3) | Less work on the main thread per render | **4** |
