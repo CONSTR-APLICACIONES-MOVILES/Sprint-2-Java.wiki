@@ -11,9 +11,9 @@
 - [[Sprint 3 Tatiana Extra (Tatiana): code, screenshots and strategies|Sprint-3-Tatiana-Extra]]
 - [[Sprint 3 David Extra (David): code, screenshots and strategies|Sprint-3-David-Extra]]
 - [[Sprint 4|Sprint-4]]
-- [[Sprint 4 · JD Extra (Juan David)|Sprint-4-JD-Extra]] · [[Schedule and Andes Events|Sprint-4-JD-Schedule-and-Andes-Events]]
-- [[Sprint 4 · David Extra (David)|Sprint-4-David-Extra]]
-- [[Sprint 4 · Tatiana Extra (Tatiana)|Sprint-4-Tatiana-Extra]]
+- [[Sprint 4 JD Extra (Juan David)|Sprint-4-JD-Extra]], [[Schedule and Andes Events|Sprint-4-JD-Schedule-and-Andes-Events]]
+- [[Sprint 4 David Extra (David)|Sprint-4-David-Extra]]
+- [[Sprint 4 Tatiana Extra (Tatiana)|Sprint-4-Tatiana-Extra]]
 
 ## Overview
 
