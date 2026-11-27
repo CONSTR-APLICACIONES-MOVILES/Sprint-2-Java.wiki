@@ -313,104 +313,114 @@ A traditional Least Recently Used (LRU) cache removes the items that have not be
 
 ---
 
+## 5. Features and strategies by sprint
+
+
 ## 5. Features and strategies by sprint (Gabriel Polania)
 
 ### a. Features
 
-| Sprint | Feature / contribution | Implementation evidence |
+The following table identifies the features delivered throughout the three sprints, their purpose, and their contribution to ParchApp.
+
+| Sprint | Feature | Description and purpose |
 |---|---|---|
-| Sprint 2 | Personal Schedule, selected-day timeline, friend busy intervals and common availability | [Schedule view](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/presentation/views/schedule_view.dart) · [availability service](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/domain/services/availability_service.dart) |
-| Sprint 2 / 3 | Google Calendar authorization and import | [import use case](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/domain/use_cases/import_google_calendar.dart) · [ViewModel](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/presentation/view_models/schedule_view_model.dart) |
-| Sprint 3 | Schedule offline recovery and local synchronization metadata | [Schedule ViewModel](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/presentation/view_models/schedule_view_model.dart) · [cache metadata](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/data/repositories/local_schedule_cache_metadata_repository.dart) |
-| Sprint 3 | Local Schedule preferences | [SharedPreferences repository](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/data/repositories/local_schedule_preferences_repository.dart) |
-| Sprint 4 | New Andes Events view and saved events | [Andes Events implementation](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/tree/sch-back/ParchApp-Flutter/lib/features/andes_events) |
-| Sprint 4 | Cached event discovery and offline Add to Schedule outbox | [cache/outbox design notes](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/docs/andes_events_viva_voce4.md) |
-| Sprint 4 | Schedule widget layout micro-optimization | [Section 3](#3-micro-optimization-simplifying-nested-layouts-in-schedule); optimized diff publication pending |
-
-*Sprint labels are based on the development history discussed in the project; confirm precise milestone ownership against the submitted Sprint 2 and 3 versions if required by the instructor.*
-
-### b. Business questions
-
-**BQ9 — Percentage of Schedule slots imported from Google Calendar**  
-**Responsible:** Gabriel Polania  
-**Type:** Confirm against the Sprint 1 approved BQ list before submission.
-
-**Question:** *What percentage of a user's Schedule slots originated from a Google Calendar import?*
-
-**Rationale:** Calendar importing is part of the value proposition because it minimizes repeated manual data entry. Measuring the share of imported slots shows how widely that integration is used, though it is not a direct measure of activity confirmation or retention.
-
-**Metric:** `100 × (Google Calendar-imported Schedule slots / eligible Schedule slots)`. The exact denominator, event-source tagging and aggregation scope must match the implemented backend definition.
-
-**Implementation background:** In the backend project, this insight is associated with the Schedule import aggregation and refresh functions. Link the final deployed function, dashboard query and a real BQ9 result here; **do not substitute the Java BQ9 confirmation-conversion metric**.
-
-**Evidence pending:** approved BQ type, live metric value, exact backend source link and dashboard screenshot.
-
-### c. Eventual connectivity
-
-**Where:** [AndesEventsViewModel](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/presentation/view_models/andes_events_view_model.dart), [catalog repository](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/firebase_andes_events_repository.dart), [schedule outbox](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/sqlite_schedule_outbox.dart); earlier [Schedule ViewModel](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/presentation/view_models/schedule_view_model.dart).
-
-**Why:** Campus connectivity is intermittent. An available network interface does not guarantee that Firestore is reachable; the app must distinguish cached information, pending local intent and server-confirmed results.
-
-**Implementation:** Cache-first catalog read with server refresh; fallback to last cached near-term list; explicit offline/reconnecting/error banners; automatic refresh on reconnection or app resume; persistent pending Add-to-Schedule operations with retry and authenticated, transactional server confirmation. Google Calendar import is not assumed to work offline.
-
-**Limitations:** No background worker runs after process termination; unseen events cannot be fabricated offline; errors such as permission denial are distinct from temporary connectivity failures.
-
-### d. Local storage
-
-| Mechanism | What is stored | Why |
-|---|---|---|
-| [SharedPreferencesAsync — Schedule preferences](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/data/repositories/local_schedule_preferences_repository.dart) | Quick duration and related Schedule preferences | Preserve user choices across restarts |
-| [SharedPreferencesAsync — Schedule cache metadata](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/data/repositories/local_schedule_cache_metadata_repository.dart) | Date-specific last-updated information | Communicate freshness |
-| [SQLite — Saved Events](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/sqlite_saved_andes_events_repository.dart) | User-bookmarked event snapshots, scoped to project/UID | Persistent, offline-readable Saved tab |
-| [SQLite — Andes catalog cache](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/sqlite_andes_events_cache.dart) | Rolling 15-day event snapshot and confirmed synchronization metadata | Fast local display and offline discovery |
-| [SQLite — Schedule outbox](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/sqlite_schedule_outbox.dart) | Pending event-to-Schedule intentions, status and retry metadata | Survive app restarts without falsely claiming remote success |
-
-SQLite namespaces are used for data separation, not encryption. Saved snapshots may become stale and are not synchronized between devices merely because they exist locally.
-
-### e. Multithreading
-
-**Mechanism:** Dart `Future`, `async`/`await` and `StreamSubscription` are used for **concurrent asynchronous I/O**, rather than creating additional Dart isolates.
-
-**Where:** [AndesEventsViewModel.load/onResume](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/presentation/view_models/andes_events_view_model.dart).
-
-```dart
-final remote = networkAvailable != false
-    ? refresh()
-    : Future<void>.value();
-final local = _showCache();
-await Future.wait([local, remote]);
-```
-
-**Why:** Local SQLite reads and remote Firestore queries need not wait for each other. Each operation can complete and update the interface independently. Generation counters guard against stale responses; a single-flight remote request avoids duplicate requests; and a serialized cache-write tail avoids overlapping database replacements.
-
-**Profiling/test evidence from project documentation:** A synthetic test with approximately 80 ms local and 160 ms network delays reported authoritative data at **250 ms sequential** versus **168 ms concurrent** in one run. It also reported one network request despite three simultaneous triggers. These are **controlled test-environment measurements**, not proof of a production-device speedup.
-
-**Evidence:** [concurrency tests](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/test/features/andes_events/concurrency_test.dart) · [performance test](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/test/features/andes_events/concurrency_performance_test.dart) · [technical notes](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/docs/andes_events_viva_voce4.md).
-
-*Technical distinction:* asynchronous concurrency is not CPU parallel execution. No isolate-based speedup is claimed for this feature.
-
-### f. Caching
-
-**Strategy:** *Cache then network*, with **time-based eviction** for near-term campus events.
-
-**Where:** [SqliteAndesEventsCache](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/sqlite_andes_events_cache.dart) and [AndesCacheWindow](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/domain/repositories/andes_events_cache.dart).
-
-The cache stores only previously fetched events overlapping the next **15 Bogotá calendar days**, including events already underway. The online Firestore catalog can show valid future events beyond this window. A successful server fetch atomically replaces eligible cached records and updates the last-confirmed-sync timestamp; a failed request retains local data. Expired events are pruned on opening/resuming and other appropriate lifecycle transitions.
-
-**Why time-based eviction instead of LRU:** An event's usefulness primarily depends on its start/end time, not its viewing frequency. An expired event should not survive just because it was opened recently.
-
-**Boundaries:** Offline discovery is limited to already-cached near-term events; Saved Events are separate durable bookmarks; cached information is not authoritative proof of an event's current details. The catalog cache is not a universal offline store for the entire application.
+| **Sprint 2** | Schedule | Displays the user's personal calendar, supports navigation between days, and represents events as time blocks. |
+| Sprint 2 | Compare Availability | Compares availability with selected friends and identifies common free time slots for planning activities. |
+| Sprint 2 | Meeting Duration Preferences | Provides quick meeting-duration options to help users find suitable available periods. |
+| **Sprint 3** | Google Calendar Integration | Integrates Google OAuth and the Google Calendar API to import real calendar events instead of relying on simulated information. |
+| Sprint 3 | Firebase Schedule Synchronization | Stores private calendar events and shared busy/free availability in Firebase Firestore, allowing friends to compare schedules without exposing private event details. |
+| Sprint 3 | GPS Location Tracking | Uses the device's GPS sensor to retrieve the user's geographic coordinates and support location-based features. |
+| Sprint 3 | Nearby Friends | Identifies nearby friends based on geographic proximity, providing context-aware recommendations. |
+| Sprint 3 | Personalized Slot Recommendations | Suggests suitable meeting times based on user preferences and overlapping availability. |
+| Sprint 3 | Offline Schedule | Preserves previously retrieved Schedule information and refreshes it after connectivity is restored. |
+| Sprint 3 | Local Duration Preferences | Uses SharedPreferences to save customized quick meeting durations and restore them across application sessions. |
+| **Sprint 4** | Andes Events | Introduces a new view where students can discover university events, search by text, filter by categories, and review event details. |
+| Sprint 4 | Saved Andes Events | Allows users to bookmark university events and access their saved information locally, including during connectivity interruptions. |
+| Sprint 4 | Add to Schedule | Allows students to add university events to their personal Schedule and preserves pending operations when synchronization cannot be completed immediately. |
+| Sprint 4 | Offline Andes Events | Provides offline access to previously retrieved upcoming events using a persistent SQLite cache with a rolling 15-day window. |
 
 ---
 
-## Final evidence checklist
+### b. Business questions
 
-- [ ] Publish or link the final optimized Schedule diff (the currently inspected remote `perf/micro-optimizations` file still contains BEFORE structures).
-- [ ] Attach the two actual Flutter DevTools JSON exports and before/after screenshots to the Wiki.
-- [ ] Reproduce matched profiling interactions and visually verify unchanged lane sizing.
-- [ ] Add real iOS screenshots: Andes Events catalog, details, Saved, offline, and pending/confirmed states.
-- [ ] Confirm all feature tests and device acceptance outcomes.
-- [ ] Link the actual deployed Flutter BQ9 aggregation, approved BQ type and measured dashboard result.
-- [ ] Connect the shared revenue model and original Sprint 1 value proposition to point 2.
+The following Business Questions were associated with the Schedule functionality throughout the project.
 
-**Internal Wiki navigation:** [Return to Sprint 4 index](Sprint-4) · [Micro-optimization](#3-micro-optimization-simplifying-nested-layouts-in-schedule) · [Andes Events](#4-new-view-andes-events) · [Strategies](#5-features-and-strategies-by-sprint-gabriel-polania)
+| Sprint | Business Question | Responsible | Type | Rationale |
+|---|---|---|---|---|
+| **Sprint 2** | **BQ4 (Modified):** How often do users use the quick meeting-duration slots available in the Schedule screen? | Gabriel Polania | **Type 2 — Direct User Experience Improvement** | Evaluates the use of quick meeting-duration options and helps determine whether personalized durations improve the Schedule experience compared with fixed default values. |
+| **Sprint 3** | **BQ9 (Modified):** What percentage of all schedule slots in ParchApp originate from the Google Calendar import feature? | Gabriel Polania | **Type 3 — Feature Analysis** | Measures adoption of Google Calendar integration by identifying the proportion of Schedule slots originating from imported events. This information helps evaluate the feature's contribution and guide future improvements. |
+
+For Sprint 4, Juan Diego clarified that we only needed to complete or revise our previously implemented Business Questions if they were incomplete or required improvements.
+
+Since we originally defined 14 Business Questions in Sprint 1, and only two remained unimplemented, neither of which was related to the Schedule feature, I did not implement an additional Business Question for this sprint.
+
+Furthermore, my two previously implemented Business Questions (BQ4 and BQ9) were already completed and met the requirements, so no further changes were necessary.
+
+
+### c. Eventual connectivity strategies
+
+
+| Sprint | Feature | Strategy | Where it was applied | Why it was necessary |
+|---|---|---|---|---|
+| **Sprint 3** | Schedule | Online-first with local fallback | Personal calendar and friends' availability | Allow users to consult previously retrieved schedule information during connectivity interruptions instead of displaying an empty calendar. |
+| Sprint 3 | Google Calendar Import | Online-only operation with explicit connectivity feedback | Google Calendar synchronization | Importing events requires an external API. When offline, the application informs the user and preserves previously retrieved information. |
+| Sprint 3 | Schedule Reconnection | Automatic refresh after connectivity recovery | Schedule and availability information | Ensure previously cached availability is updated when connectivity returns without requiring the user to restart the application. |
+| **Sprint 4** | Andes Events Catalog | Cache-then-network with offline fallback | University events catalog | Allow students to browse previously retrieved university events when the Firestore service is unavailable. |
+| Sprint 4 | Andes Events Search and Filters | Local functionality during connectivity loss | Event search, category filters, and event details | Keep useful interactions available offline using previously retrieved information. |
+| Sprint 4 | Saved Andes Events | Offline-first local bookmarks | Saved Events tab | Allow users to save, remove, and consult bookmarked events without depending on internet connectivity. |
+| Sprint 4 | Add to Schedule | Persistent pending-operation queue with eventual synchronization | Adding university events to the personal Schedule | Preserve user actions during connectivity interruptions and synchronize them after the backend becomes available. |
+| Sprint 4 | Andes Events Reconnection | Automatic refresh and pending-operation synchronization | Event catalog and Add to Schedule actions | Recover updated information and complete pending operations when connectivity returns. |
+| Sprint 4 | Connectivity Feedback | Explicit offline and synchronization states | Andes Events interface | Clearly distinguish cached information, pending actions, connection recovery, and confirmed server operations. |
+
+---
+
+### d. Local storage strategies
+
+
+| Sprint | Feature | Local storage strategy | Where it was applied | Why it was necessary |
+|---|---|---|---|---|
+| **Sprint 3** | Personalized Meeting Durations | SharedPreferences | Schedule quick-duration selector | Preserve each user's customized meeting-duration options without requiring Firebase requests or resetting preferences after restarting the application. |
+| Sprint 3 | Schedule Synchronization Metadata | SharedPreferences | Last successful Schedule update information | Preserve synchronization timestamps so the application can indicate when locally available Schedule information was last updated. |
+| **Sprint 4** | Saved Andes Events | Persistent SQLite database | Saved Events tab | Preserve bookmarked events across application restarts and allow offline access independently of the live university event catalog. |
+| Sprint 4 | Andes Events Catalog | Persistent SQLite database | Previously retrieved university events | Store structured event information locally so users can browse the eligible event catalog when disconnected. |
+| Sprint 4 | Pending Schedule Operations | Persistent SQLite outbox | Add to Schedule functionality | Prevent unconfirmed user actions from being lost after connectivity interruptions or application restarts. |
+
+**Storage mechanisms:** Sprint 3 primarily used SharedPreferences for lightweight preferences and synchronization metadata. Sprint 4 introduced dedicated SQLite databases for structured event records and persistent pending operations.
+
+---
+
+### e. Multi-threading / concurrency strategies
+
+
+
+| Sprint | Feature | Concurrency strategy | Where it was applied | Why it was necessary |
+|---|---|---|---|---|
+| **Sprint 3** | Schedule Availability Retrieval | Concurrent asynchronous requests | Retrieving personal schedule data and selected friends' availability | Reduce cumulative network waiting time by requesting independent information concurrently rather than sequentially. |
+| Sprint 3 | Multiple Friends' Availability | Future-based concurrent retrieval | Loading busy/free information for multiple selected friends | Allow independent availability requests to overlap and improve responsiveness when comparing several schedules. |
+| **Sprint 4** | Andes Events Loading | Concurrent SQLite and Firestore requests using `Future.wait` | Initial event catalog loading | Allow cached events to be displayed independently while the complete authoritative catalog is retrieved from Firestore. |
+| Sprint 4 | Andes Events Refresh | Single-flight asynchronous requests | Manual refresh, reconnection, and automatic catalog updates | Prevent several simultaneous triggers from producing unnecessary duplicate Firestore requests. |
+| Sprint 4 | Andes Events State Management | Generation validation and stale-response protection | Cache loading, Firestore responses, and connectivity changes | Prevent delayed or outdated asynchronous results from replacing newer confirmed event information. |
+| Sprint 4 | Andes Events Cache Synchronization | Serialized asynchronous cache writes | SQLite catalog replacement | Prevent conflicting operations from overwriting newer cached data and preserve consistency between event records and synchronization metadata. |
+| Sprint 4 | Add to Schedule Synchronization | Serialized asynchronous operation processing | Persistent Schedule outbox | Coordinate pending operations, prevent overlapping synchronization attempts, and maintain consistent operation states. |
+
+**Concurrency clarification:** These strategies use asynchronous I/O concurrency rather than manually created CPU threads or Dart isolates.
+
+**Sprint 4 performance evidence:** In a controlled synthetic test, the concurrent Andes Events loading strategy reduced the time required for the authoritative result from approximately 250 ms to 168 ms, representing a 32.8% reduction. These results are from simulated I/O delays, not production Firebase measurements.
+
+---
+
+### f. Caching strategies
+
+
+
+| Sprint | Feature | Caching strategy | Where it was applied | Why it was necessary |
+|---|---|---|---|---|
+| **Sprint 3** | Schedule Information | Firebase Firestore local persistence | Previously retrieved personal calendar blocks | Allow previously accessed Schedule information to remain available during temporary connectivity interruptions. |
+| Sprint 3 | Friends' Availability | Reuse of previously retrieved availability information | Schedule comparison with selected friends | Preserve previously loaded busy/free information when remote services cannot be reached. |
+| Sprint 3 | Schedule Cache Freshness | Persistent last-updated metadata | Schedule offline status | Distinguish previously retrieved information from newly synchronized data and communicate its age to the user. |
+| **Sprint 4** | Andes Events Catalog | Cache-then-network | University events discovery | Display locally cached information while requesting the latest complete event catalog from Firestore. |
+| Sprint 4 | Offline University Events | Persistent SQLite cache with a rolling 15-day window | Andes Events catalog | Retain relevant upcoming events for offline consultation without storing the complete historical catalog. |
+| Sprint 4 | Expired Event Removal | Time-based cache eviction | Andes Events local catalog | Remove events that no longer fall within the eligible time window instead of retaining irrelevant records. |
+| Sprint 4 | Cache Synchronization | Atomic cache replacement after successful server retrieval | SQLite event records and synchronization metadata | Keep cached event information consistent and avoid replacing valid offline data when network requests fail. |
+| Sprint 4 | Cache Freshness | Last successful synchronization timestamp | Andes Events offline interface | Inform users when the cached catalog was last updated and prevent outdated information from being presented as current. |
+
