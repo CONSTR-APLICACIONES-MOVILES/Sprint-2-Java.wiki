@@ -4,9 +4,9 @@ This page is the index of Sprint 4. It follows points 2, 3, 4 and 5 of the Sprin
 
 | Teammate | Page |
 |---|---|
-| Juan David Guzmán Casadiego | [Sprint 4 · JD Extra](Sprint-4-JD-Extra) and [Schedule like Flutter, friends hidden offline, and Andes Events](Sprint-4-JD-Schedule-and-Andes-Events) |
-| David Alfonso Pérez Rojas | [Sprint 4 · David Extra](Sprint-4-David-Extra) |
-| Tatiana Pérez Suancha | [Sprint 4 · Tatiana Extra](Sprint-4-Tatiana-Extra) |
+| Juan David Guzmán Casadiego | [Sprint 4 JD Extra](Sprint-4-JD-Extra) and [Schedule like Flutter, friends hidden offline, and Andes Events](Sprint-4-JD-Schedule-and-Andes-Events) |
+| David Alfonso Pérez Rojas | [Sprint 4 David Extra](Sprint-4-David-Extra) |
+| Tatiana Pérez Suancha | [Sprint 4 Tatiana Extra](Sprint-4-Tatiana-Extra) |
 
 ---
 
@@ -20,9 +20,9 @@ TO DO by the team.
 
 | Teammate | Where | Section |
 |---|---|---|
-| Juan David | `ScheduleActivity`: renders only what changed (Perfetto: `Schedule.render` median 63.0 ms → 24.1 ms) | [3. Micro-optimization: Schedule renders only what changed](Sprint-4-JD-Extra#3-micro-optimization-schedule-renders-only-what-changed) |
-| David | `ActivityDraftsActivity`: renders the list only when it changed (Perfetto: total 158.47 ms → 79.07 ms) | [3. Micro-optimization: My drafts renders the list only when it changed](Sprint-4-David-Extra#3-micro-optimization-my-drafts-renders-the-list-only-when-it-changed) |
-| Tatiana | `GroupsActivity`: the Groups list (Perfetto: `Groups.bindGroups` 193.8 ms → 28.7 ms) | [3. Micro-optimization: the Groups list](Sprint-4-Tatiana-Extra#3-micro-optimization-the-groups-list) |
+| Juan David | `ScheduleActivity`: renders only what changed (Perfetto: `Schedule.render` median 63.0 ms -> 24.1 ms) | [3. Micro-optimization: Schedule renders only what changed](Sprint-4-JD-Extra#3-micro-optimization-schedule-renders-only-what-changed) |
+| David | `ActivityDraftsActivity`: renders the list only when it changed (Perfetto: total 158.47 ms -> 79.07 ms) | [3. Micro-optimization: My drafts renders the list only when it changed](Sprint-4-David-Extra#3-micro-optimization-my-drafts-renders-the-list-only-when-it-changed) |
+| Tatiana | `GroupsActivity`: the Groups list (Perfetto: `Groups.bindGroups` 193.8 ms -> 28.7 ms) | [3. Micro-optimization: the Groups list](Sprint-4-Tatiana-Extra#3-micro-optimization-the-groups-list) |
 
 ---
 
@@ -41,7 +41,7 @@ TO DO by the team.
 | Item | Juan David | David | Tatiana |
 |---|---|---|---|
 | a. Features | [a. Features](Sprint-4-JD-Extra#a-features) | [a. Features](Sprint-4-David-Extra#a-features) | [a. Features](Sprint-4-Tatiana-Extra#a-features) |
-| b. Business questions | [b. Business questions](Sprint-4-JD-Extra#b-business-questions) | – | [b. Business questions](Sprint-4-Tatiana-Extra#b-business-questions) |
+| b. Business questions | [b. Business questions](Sprint-4-JD-Extra#b-business-questions) | - | [b. Business questions](Sprint-4-Tatiana-Extra#b-business-questions) |
 | c. Eventual connectivity | [c. Eventual connectivity](Sprint-4-JD-Extra#c-eventual-connectivity) | [c. Eventual connectivity](Sprint-4-David-Extra#c-eventual-connectivity) | [c. Eventual connectivity](Sprint-4-Tatiana-Extra#c-eventual-connectivity) |
 | d. Local storage | [d. Local storage](Sprint-4-JD-Extra#d-local-storage) | [d. Local storage](Sprint-4-David-Extra#d-local-storage) | [d. Local storage](Sprint-4-Tatiana-Extra#d-local-storage) |
 | e. Multithreading | [e. Multithreading](Sprint-4-JD-Extra#e-multithreading) | [e. Multithreading](Sprint-4-David-Extra#e-multithreading) | [e. Multithreading](Sprint-4-Tatiana-Extra#e-multithreading) |
