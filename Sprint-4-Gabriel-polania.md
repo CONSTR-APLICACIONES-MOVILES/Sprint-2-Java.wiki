@@ -2,7 +2,7 @@
 
 **Platform:** Flutter / Dart  
 **Repository:** [Sprint-4-Flutter](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter)  
-**Implementation branches:** [Schedule and Andes Events (`sch-back`)](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/tree/sch-back) · [Micro-optimization branch (`perf/micro-optimizations`)](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/tree/perf/micro-optimizations)
+
 
 This page documents Gabriel Polania's Flutter contributions to ParchApp, following the same Sprint 4 structure as the Java teammates. It distinguishes implemented source code from profiling observations and evidence still required for final acceptance.
 
