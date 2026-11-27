@@ -120,11 +120,14 @@ Row(
 )
 ```
 
-**Why:** Two redundant wrapper nodes are removed, giving both lanes constraints directly from the parent flex row. This must be checked against the original layout for identical lane widths and hour-grid alignment.
+**Why:** Two redundant wrapper nodes are removed, giving both lanes constraints directly from the parent flex row. 
 
 ### Before/after profiling evidence
 
-**Profiler:** Flutter DevTools 2.60.0 · Flutter 3.47.0 · iOS physical device · Profile mode · 60 Hz.
+
+**Profiler:** Flutter DevTools 2.60.0 
+
+<img width="400" height="600" alt="Captura de pantalla 2026-11-27 a la(s) 4 40 35 p m" src="https://github.com/user-attachments/assets/3ce9b454-69fb-4252-bf7d-49484922dc0f" />
 
 The following values were calculated from the exported `performance.flutterFrames` records. UI and raster durations are in milliseconds; smaller is better.
 
