@@ -1,4 +1,4 @@
-# Sprint 4: Gabriel Polania (Flutter)
+
 
 **Platform:** Flutter / Dart  
 **Repository:** [Sprint-4-Flutter](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter)  
@@ -6,28 +6,9 @@
 
 This page documents Gabriel Polania's Flutter contributions to ParchApp, following the same Sprint 4 structure as the Java teammates. It distinguishes implemented source code from profiling observations and evidence still required for final acceptance.
 
-**Contents:** [2. Value proposition](#2-value-proposition) · [3. Micro-optimization](#3-micro-optimization-simplifying-nested-layouts-in-schedule) · [4. New view: Andes Events](#4-new-view-andes-events) · [5. Features and strategies](#5-features-and-strategies-by-sprint-gabriel-polania)
 
 ---
 
-## 2. Value proposition
-
-ParchApp reduces the friction of coordinating university plans by showing availability, identifying compatible times and connecting those times to activities. My Flutter contributions focus on making this workflow private, accessible and relevant to the Uniandes campus.
-
-| Value delivered | Flutter implementation and evidence |
-|---|---|
-| Less manual scheduling | [Schedule view](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/schedule/presentation/views/schedule_view.dart) presents personal and friends' availability; [availability service](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/domain/services/availability_service.dart) supports comparisons. |
-| Calendar privacy | [Schedule block model](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/domain/entities/schedule_block.dart) and [Firebase schedule repository](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/data/repositories/firebase_schedule_repository.dart) separate personal events from friends' availability. Private details should not be revealed to peers. |
-| Less manual input | [Google Calendar import use case](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/domain/use_cases/import_google_calendar.dart) and [Schedule ViewModel](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/main/ParchApp-Flutter/lib/features/schedule/presentation/view_models/schedule_view_model.dart). |
-| Campus-specific discovery | [Andes Events view](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/presentation/views/andes_events_view.dart) lists university events and supports saving them or adding them to Schedule. |
-| Intermittent connectivity | [Andes Events cache](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/sqlite_andes_events_cache.dart), [saved-event storage](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/sqlite_saved_andes_events_repository.dart), and [persistent schedule outbox](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/sqlite_schedule_outbox.dart). |
-| More efficient rendering | Targeted simplification of Schedule widget hierarchies; the measured UI frame times are discussed in [Section 3](#3-micro-optimization-simplifying-nested-layouts-in-schedule). |
-
-**Comparison with the original proposition.** The original proposition emphasized turning shared free time into actual plans while preserving privacy. The final Flutter work extends this proposition by adding university-event discovery and explicitly handling connectivity loss. It does not replace the central availability-comparison workflow. The team's revenue-model assumptions and measured conversion data must be linked from the shared [Sprint 4 index](Sprint-4) before this section can be considered a complete response to point 2.
-
-**Business-question contribution.** My BQ9 measures the percentage of Schedule slots originating from Google Calendar imports. This is an *integration-adoption* measure; it does **not**, by itself, establish that activities are confirmed more often. The Java team's BQ9 about Compare Availability and activity confirmation is a **different question**, so the two should not be conflated.
-
----
 
 ## 3. Micro-optimization: Simplifying nested layouts in Schedule
 
@@ -35,7 +16,7 @@ ParchApp reduces the friction of coordinating university plans by showing availa
 
 The Schedule timeline repeatedly builds hour lines and arranges the personal and friends' columns. Its earlier Flutter layout contained wrappers that were unnecessary for the desired output: `Row` and `Expanded` around a single one-pixel line; a general-purpose `Container` used only to paint a line; and a nested `Row`/`Expanded` pair around two schedule lanes. Repeated, unnecessary layout nodes can add framework work, especially during timeline rebuilds.
 
-**Strategy:** *Avoid deeply nested layouts*. This is a local structural optimization—not a change to the availability algorithm, Firebase, caching or application architecture.
+**Strategy:** *Avoid deeply nested layouts*. 
 
 **Target file:** [schedule_view.dart](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/schedule/presentation/views/schedule_view.dart). The BEFORE structures are also visible in the [repository's `perf/micro-optimizations` branch](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/perf/micro-optimizations/ParchApp-Flutter/lib/features/schedule/presentation/views/schedule_view.dart). The optimized snippets below were reviewed from the local Codex changes; **their publication in the linked remote branch is not yet verified**.
 
