@@ -1,1 +1,50 @@
-jhon vega
+# Sprint 4: ParchApp (Java)
+
+This page is the index of Sprint 4. It follows points 2, 3, 4 and 5 of the Sprint 4 description and links to the section of each teammate. The content of each section is the one in `docs/` of the [SPRINT-3-JAVA repository](https://github.com/CONSTR-APLICACIONES-MOVILES/SPRINT-3-JAVA/tree/main/docs).
+
+| Teammate | Page |
+|---|---|
+| Juan David Guzmán Casadiego | [[Sprint 4 · JD Extra|Sprint-4-JD-Extra]] and [[Schedule like Flutter, friends hidden offline, and Andes Events|Sprint-4-JD-Schedule-and-Andes-Events]] |
+| David Alfonso Pérez Rojas | [[Sprint 4 · David Extra|Sprint-4-David-Extra]] |
+| Tatiana Pérez Suancha | [[Sprint 4 · Tatiana Extra|Sprint-4-Tatiana-Extra]] |
+
+---
+
+## 2. Value proposition
+
+TO DO by the team.
+
+---
+
+## 3. Micro-optimization strategies (with profiling before and after)
+
+| Teammate | Where | Section |
+|---|---|---|
+| Juan David | `ScheduleActivity`: renders only what changed (Perfetto: `Schedule.render` median 63.0 ms → 24.1 ms) | [3. Micro-optimization: Schedule renders only what changed](Sprint-4-JD-Extra#3-micro-optimization-schedule-renders-only-what-changed) |
+| David | `ActivityDraftsActivity`: renders the list only when it changed (Perfetto: total 158.47 ms → 79.07 ms) | [3. Micro-optimization: My drafts renders the list only when it changed](Sprint-4-David-Extra#3-micro-optimization-my-drafts-renders-the-list-only-when-it-changed) |
+| Tatiana | `GroupsActivity`: the Groups list (Perfetto: `Groups.bindGroups` 193.8 ms → 28.7 ms) | [3. Micro-optimization: the Groups list](Sprint-4-Tatiana-Extra#3-micro-optimization-the-groups-list) |
+
+---
+
+## 4. New view per teammate
+
+| Teammate | New view | Section |
+|---|---|---|
+| Juan David | Group Chat (House Chat and direct chats) | [4. New view: Group Chat (House Chat and direct chats)](Sprint-4-JD-Extra#4-new-view-group-chat-house-chat-and-direct-chats) |
+| David | Activity drafts | [4. New feature: Activity drafts](Sprint-4-David-Extra#4-new-feature-activity-drafts) |
+| Tatiana | Help (contextual help that works offline) | [4. New view: Help (contextual help that works offline)](Sprint-4-Tatiana-Extra#4-new-view-help-contextual-help-that-works-offline) |
+
+---
+
+## 5. Features, BQs and strategies by sprint
+
+| Item | Juan David | David | Tatiana |
+|---|---|---|---|
+| a. Features | [a. Features](Sprint-4-JD-Extra#a-features) | [a. Features](Sprint-4-David-Extra#a-features) | [a. Features](Sprint-4-Tatiana-Extra#a-features) |
+| b. Business questions | [b. Business questions](Sprint-4-JD-Extra#b-business-questions) | – | [b. Business questions](Sprint-4-Tatiana-Extra#b-business-questions) |
+| c. Eventual connectivity | [c. Eventual connectivity](Sprint-4-JD-Extra#c-eventual-connectivity) | [c. Eventual connectivity](Sprint-4-David-Extra#c-eventual-connectivity) | [c. Eventual connectivity](Sprint-4-Tatiana-Extra#c-eventual-connectivity) |
+| d. Local storage | [d. Local storage](Sprint-4-JD-Extra#d-local-storage) | [d. Local storage](Sprint-4-David-Extra#d-local-storage) | [d. Local storage](Sprint-4-Tatiana-Extra#d-local-storage) |
+| e. Multithreading | [e. Multithreading](Sprint-4-JD-Extra#e-multithreading) | [e. Multithreading](Sprint-4-David-Extra#e-multithreading) | [e. Multithreading](Sprint-4-Tatiana-Extra#e-multithreading) |
+| f. Caching | [f. Caching](Sprint-4-JD-Extra#f-caching) | [f. Caching](Sprint-4-David-Extra#f-caching) | [f. Caching](Sprint-4-Tatiana-Extra#f-caching) |
+
+Sprint 2 and Sprint 3 rows: Juan David lists them in the same tables ([5. Features and strategies by sprint (Juan David)](Sprint-4-JD-Extra#5-features-and-strategies-by-sprint-juan-david)); for Tatiana they are in [[Sprint 3 Tatiana Extra|Sprint-3-Tatiana-Extra]].
