@@ -12,7 +12,39 @@ This page is the index of Sprint 4. It follows points 2, 3, 4 and 5 of the Sprin
 
 ## 2. Value proposition
 
-TO DO by the team.
+University students lose time and plans coordinating schedules through chat, and ParchApp finds the time that works for everyone and turns it into a confirmed plan.
+
+### One-line version
+> **ParchApp turns "when can we all meet?" into a confirmed plan in seconds: it finds the free time everyone shares, without exposing anyone's private calendar, and it keeps working on campus with bad signal.**
+
+### 1. Problem
+Group plans at Uniandes die in the chat: "when are you free?", 40 messages later nothing is confirmed. Every student's schedule changes by the week (classes, monitorías, labs, gym), and nobody wants to share their whole calendar.
+
+### 2. Target user
+Uniandes students organizing study groups, project meetings and social plans with friends. These are busy, irregular schedules, and the campus has spotty connectivity.
+
+### 3. What makes it different (each point is something the app already does)
+
+| Value | Backing feature |
+|---|---|
+| **Finds the common slot for you** | The F4 best-slot recommender compares everyone's availability and ranks the slots, with a "Recommended" badge (BQ3). |
+| **Privacy by design** | Friends only see "busy from X to Y", never titles or places. The Google Calendar import keeps busy periods only. |
+| **From slot to plan in one flow** | Compare Availability -> create activity -> RSVPs and confirmation. The slot can also be shared in the group chat. |
+| **Built for campus life** | Andes Events adds university events to your schedule. Context-aware plan cards show travel time and "you won't make it on time". |
+| **Works offline** | Schedule, plans and chat open without network, and actions sync when the connection returns. |
+| **Fast** | The Schedule render went from 63 ms to 24 ms in the profiled test, and the dashboard is ready in 1.84 s. |
+
+### 4. Evidence from our own data
+- **BQ9:** activities created after using Compare Availability reach Confirmed at a higher rate than those created without it (`insights/bq9_compare_usage` in the dashboard). That is the strongest proof that the core feature creates value.
+- **BQ1:** the engine stays fast even for large groups.
+- Each teammate's BQs and features cover their own angle:
+  - David: drafts and responses by status, which means fewer abandoned plans.
+  - Tatiana: Help offline, which means less friction.
+
+### 5. Against the alternatives
+- **WhatsApp groups:** they only let you talk; they don't compute availability.
+- **Google Calendar sharing:** it exposes too much, and it doesn't rank slots or create plans.
+- **When2meet or Doodle:** they need manual input every time, they have no social layer and no campus events, and they don't work offline.
 
 ---
 
