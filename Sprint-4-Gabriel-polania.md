@@ -155,46 +155,90 @@ The following values were calculated from the exported `performance.flutterFrame
 Students often discover campus activities in separate channels and then manually recreate them in a personal calendar. Andes Events brings university event discovery into ParchApp, allowing students to inspect an event and express interest or request its addition to Schedule from a single view.
 
 ### Implemented interface
+<img width="500" height="1000" alt="IMG_9238" src="https://github.com/user-attachments/assets/92a47366-1613-4f82-87a8-8bbe0fafbb75" /> <img width="500" height="1000" alt="IMG_9240" src="https://github.com/user-attachments/assets/65899a76-6ba1-4641-9ef6-886b61114955" />
 
-**Source:** [AndesEventsView](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/presentation/views/andes_events_view.dart) · [AndesEventsViewModel](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/presentation/view_models/andes_events_view_model.dart).
+The view includes:
+- an event catalog, category filtering and text search. 
+- event details showing title, description, date, time and location
+- an **All Events / Saved** selection
+- bookmarking
+- an **Add to Schedule** action with a removal path
 
-The view includes an event catalog, category filtering and text search; event details showing title, description, date, time and location; an **All Events / Saved** selection; bookmarking; an **Add to Schedule** action with a removal path; and connectivity/synchronization feedback. It uses the project's shared app bar, navigation bar and theme colors.
 
-The published catalog is read from Firestore using [FirebaseAndesEventsRepository](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/firebase_andes_events_repository.dart). Event data is represented by [AndesEvent](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/domain/entities/andes_event.dart).
+### c. Eventual connectivity
 
-### Interface and technical architecture
 
-```text
-AndesEventsView
-    ↓ (user input / view state)
-AndesEventsViewModel
-    ├── Firestore repository: authoritative published catalog
-    ├── SQLite catalog cache: rolling next-15-day offline snapshot
-    ├── SQLite Saved Events: durable user bookmarks
-    └── SQLite Schedule outbox + Firestore transaction sender
-```
+The Andes Events view implements a **cache-then-network strategy with eventual synchronization of pending Schedule operations**. This allows students to continue discovering previously retrieved university events, searching, filtering, and saving events locally when internet connectivity is unavailable.
 
-### Offline behavior and truthful status
+This strategy was necessary because students may experience unstable connectivity across campus. Completely blocking event discovery whenever the network fails would reduce the usefulness of ParchApp.
 
-On opening, the view launches the local cache read and remote request concurrently. Cached events can become visible while the full catalog loads. The online list includes all valid future published events; the **offline cache intentionally stores only events intersecting the next 15 Bogotá calendar days**. Expired cache records are pruned by time, not by least-recently-used order. The app labels offline data as potentially stale and displays the last confirmed synchronization time when available.
+The implementation distinguishes between two types of operations:
 
-Saved bookmarks use a **separate** SQLite database scoped to Firebase project and user ID. They survive catalog-cache pruning and application restarts, but are local to the device and may become stale. Saving an event is not the same as adding it to Schedule.
+1. **Reading events:** previously cached events remain available offline, while Firestore provides the complete, authoritative catalog when connectivity is available.
+2. **Adding events to Schedule:** the user's intention is stored in a persistent SQLite outbox. The operation is synchronized with Firestore when the backend becomes available, without claiming success before server confirmation.
 
-A persistent SQLite outbox records **Add to Schedule** intentions before synchronization. Entries can be `pending`, `syncing`, `confirmed`, or `failed`; interrupted work can resume when the application runs again. A server-only Firestore transaction verifies authoritative event information and performs the required private Schedule and availability writes. The UI does **not** show `Added` until confirmation. There is no guarantee of synchronization while the application is terminated. Removing an event from Schedule requires connectivity.
 
-### Evidence and acceptance
+#### Scenario 1: Opening Andes Events with an internet connection
 
-| Requirement | Repository evidence |
+| Field | Value |
 |---|---|
-| New Flutter view, search and filtering | [andes_events_view.dart](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/presentation/views/andes_events_view.dart) and [andes_events_view_model.dart](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/presentation/view_models/andes_events_view_model.dart) |
-| Firestore event catalog | [firebase_andes_events_repository.dart](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/firebase_andes_events_repository.dart) |
-| Offline rolling cache | [sqlite_andes_events_cache.dart](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/sqlite_andes_events_cache.dart) |
-| User bookmarks | [sqlite_saved_andes_events_repository.dart](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/sqlite_saved_andes_events_repository.dart) |
-| Durable Add to Schedule | [sqlite_schedule_outbox.dart](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/sqlite_schedule_outbox.dart) and [firebase_schedule_intent_sender.dart](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/lib/features/andes_events/data/repositories/firebase_schedule_intent_sender.dart) |
-| Automated tests in source | [Andes Events tests](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/tree/sch-back/ParchApp-Flutter/test/features/andes_events) |
-| Source design notes | [Andes Events documentation](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter/blob/sch-back/ParchApp-Flutter/docs/andes_events_viva_voce4.md) |
+| **Title** | Loading Andes Events online |
+| **Event** | The user opens Andes Events with an internet connection. |
+| **System response** | The application starts reading the locally stored catalog and requesting the latest published university events from Firestore. Cached information can appear first, while a successful server response replaces it with the complete upcoming catalog. |
+| **Antipatterns avoided** | Unnecessarily waiting for a network response before displaying already available information; showing an empty screen during a slow request. |
+| **Caching strategy** | Cache then network, with Firestore as the authoritative data source. |
+| **Storage type** | SQLite local cache and Firebase Firestore. |
+| **Data type** | Event IDs, titles, descriptions, categories, locations, dates, times, and synchronization metadata. |
 
-**Screenshots and end-to-end demonstration:** insert actual screenshots for the online catalog, event details, Saved tab, offline banner and pending/confirmed Add to Schedule. Tests are present in the branch, but execution outcomes and physical-device acceptance are not inferred merely from their existence.
+<img width="500" height="1000" alt="IMG_9240" src="https://github.com/user-attachments/assets/65899a76-6ba1-4641-9ef6-886b61114955" />
+
+
+#### Scenario 2: Opening Andes Events without internet
+
+| Field | Value |
+|---|---|
+| **Title** | Browsing cached university events offline |
+| **Event** | The user opens Andes Events after previously loading the catalog, but the device has lost connectivity. |
+| **System response** | The application reads previously cached events from SQLite. The user can search, filter, open event details, and consult saved events. An offline banner explains that the catalog is limited to locally available information for the next 15 days and that event details may have changed. |
+| **Antipatterns avoided** | Displaying a completely empty screen; discarding previously downloaded information; presenting outdated events as current information. |
+| **Caching strategy** | Local SQLite fallback with a rolling 15-day event window. |
+| **Storage type** | SQLite persistent database. |
+| **Data type** | Cached event information and last successful synchronization timestamp. |
+
+<img width="500" height="1000" alt="IMG_9241" src="https://github.com/user-attachments/assets/3c9b2ece-2482-4f43-878c-503a329c126c" />
+
+
+#### Scenario 3: Adding an event to Schedule while offline
+
+| Field | Value |
+|---|---|
+| **Title** | Preserving Add to Schedule actions during connectivity loss |
+| **Event** | The user taps Add to Schedule while the backend cannot be reached. |
+| **System response** | The application records the operation in a persistent SQLite outbox and shows Pending sync. When connectivity becomes available, the application attempts synchronization. The event is marked as Added only after Firestore confirms the transaction. |
+| **Antipatterns avoided** | Losing the user's action; reporting an unsuccessful remote write as successful; creating duplicate Schedule events after retries. |
+| **Caching strategy** | Durable offline operation queue with eventual synchronization. |
+| **Storage type** | SQLite outbox and Firebase Firestore. |
+| **Data type** | Event snapshot, user and project identifiers, operation status, timestamps, retry count, and error information. |
+
+
+<img width="500" height="1000" alt="IMG_9242" src="https://github.com/user-attachments/assets/7e1e3046-3b9d-41a9-93c7-143f7318b387" />
+
+
+
+#### Scenario 4: Recovering internet connectivity
+
+| Field | Value |
+|---|---|
+| **Title** | Refreshing Andes Events and synchronizing pending operations |
+| **Event** | Internet connectivity returns after the user browsed cached events or queued an Add to Schedule operation. |
+| **System response** | The view starts a new authoritative Firestore request, refreshes the catalog, and attempts to synchronize eligible pending operations. The interface displays the reconnection state and removes the offline warning after confirmation. |
+| **Antipatterns avoided** | Requiring the user to restart the application; leaving cached data unchanged indefinitely; silently ignoring pending operations. |
+| **Caching strategy** | Cache then network, automatic refresh, and deferred synchronization. |
+| **Storage type** | Firebase Firestore, SQLite catalog cache, and SQLite operation outbox. |
+| **Data type** | Updated university events and pending Schedule operations. |
+
+
+
 
 ---
 
