@@ -70,7 +70,7 @@ Uniandes students organizing study groups, project meetings and social plans wit
 | Juan David | Group Chat (House Chat and direct chats) | [4. New view: Group Chat (House Chat and direct chats)](Sprint-4-JD-Extra#4-new-view-group-chat-house-chat-and-direct-chats) |
 | David | Activity drafts | [4. New feature: Activity drafts](Sprint-4-David-Extra#4-new-feature-activity-drafts) |
 | Tatiana | Help (contextual help that works offline) | [4. New view: Help (contextual help that works offline)](Sprint-4-Tatiana-Extra#4-new-view-help-contextual-help-that-works-offline) |
-| Gabriel (Flutter) | Andes Events (university events integrated into Schedule, backed by Firestore) | [4. New view: Andes Events](Sprint-4-Gabriel-polania#4-new-view-andes-events) |
+| Gabriel (Flutter) | Andes Events (university events integrated into Schedule) | [4. New view: Andes Events](Sprint-4-Gabriel-polania#4-new-view-andes-events) |
 
 
 ---
