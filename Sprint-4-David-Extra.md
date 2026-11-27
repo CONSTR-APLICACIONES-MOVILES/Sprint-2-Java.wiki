@@ -19,9 +19,9 @@ Firebase emulators, so the UI is the same but the accounts and data are local.
 with the private cloud drafts. Both calls end in `render(drafts)`. Before the
 optimization every call removed all cards and inflated every row again:
 
-- local load → `container.removeAllViews()` + inflate rows,
-- sync answer → the same list is rendered again,
-- with 1 draft this cost about 15–20 ms per render, twice per opening,
+- local load -> `container.removeAllViews()` + inflate rows,
+- sync answer -> the same list is rendered again,
+- with 1 draft this cost about 15-20 ms per render, twice per opening,
 - with a longer draft list the removed/recreated views grow with the list.
 
 The second render is usually identical when the cloud answer has the same
@@ -107,8 +107,8 @@ ParchPerf logcat over the 20 cold openings:
 
 | Build | Render lines | Render time each |
 |---|---:|---:|
-| Before | 40 (2 per opening) | 13.56–24.91 ms |
-| After | 20 (1 per opening) | 13.39–19.39 ms |
+| Before | 40 (2 per opening) | 13.56-24.91 ms |
+| After | 20 (1 per opening) | 13.39-19.39 ms |
 
 ### What the numbers say
 
