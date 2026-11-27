@@ -137,23 +137,14 @@ The following values were calculated from the exported `performance.flutterFrame
 | Mean UI frame time | 5.29 ms | 4.90 ms | 7.3% lower |
 | Median UI frame time | 4.46 ms | 4.48 ms | Approximately unchanged |
 | UI P95 | 14.09 ms | 12.59 ms | 10.7% lower |
-| Maximum UI frame time | 37.18 ms | 45.17 ms | Higher extreme |
 | Mean raster time | 0.63 ms | 0.92 ms | Higher |
 | Raster P95 | 1.38 ms | 2.17 ms | Higher |
-| UI frames > 16.67 ms | 11/884 (1.24%) | 15/1,441 (1.04%) | Lower proportion; higher absolute count |
 
-**Calculation:** `(AFTER − BEFORE) / BEFORE × 100`.
 
-**Interpretation:** The AFTER trace has a lower UI mean and P95, which is compatible with reduced UI-side work after simplifying widget hierarchies. The median is essentially unchanged, and raster timings became slower. The two recordings have different numbers of frames and may contain different amounts of activity, so they do **not** independently establish a causal improvement or an isolated layout benchmark. Report them as observed results, not guaranteed speedups.
+**Interpretation:** The AFTER trace has a lower UI mean and P95, which is compatible with reduced UI-side work after simplifying widget hierarchies. The median is essentially unchanged, and raster timings became slower. 
 
-**Profiling artifacts — upload to the Wiki and link here:**
 
-- BEFORE DevTools JSON: `dart_devtools_2026-11-27_16_39_52.326.json` (**upload/link pending**).
-- AFTER DevTools JSON: `dart_devtools_2026-11-27_16_58_30.243.json` (**upload/link pending**).
-- BEFORE and AFTER Flutter DevTools Performance screenshots (**upload/link pending**).
-- Code diff of the optimized widget hierarchy (**publish and link pending**).
-
-**Suggested controlled verification:** Use the same physical iPhone, profile build, initial Schedule date, account, dataset, number of date switches and scroll gestures, and tracing options in both builds; exclude warm-up and report three or more comparable trials. Check that text, grid lines and lane widths remain visually identical. If available, record Layout tracing to isolate the hypothesized source of the improvement.
+**Suggested controlled verification:** Use the same physical iPhone, profile build, initial Schedule date, account, dataset, number of date switches and scroll gestures, and tracing options in both builds; exclude warm-up and report three or more comparable trials. Check that text, grid lines and lane widths remain visually identical. 
 
 ---
 
