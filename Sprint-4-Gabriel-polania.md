@@ -239,6 +239,77 @@ The implementation distinguishes between two types of operations:
 
 
 
+### d. Local storage
+
+
+The Andes Events feature uses **SQLite for persistent local storage** due to Andes Events requires structured records for saved events, offline catalog information, and pending Schedule operations.
+
+SQLite was selected because these records contain multiple attributes, require persistent identifiers, and must survive application restarts.
+
+Three separate databases support different responsibilities.
+
+#### 1. Saved Events — Persistent user bookmarks
+
+Users can save university events they are interested in and access them later through the Saved tab. These bookmarks are stored locally, independently of the live Firestore catalog. It does not automatically add the event to Schedule or write to Firestore. The records can be restored after restarting the application. However, they are device-local and do not automatically synchronize between devices.
+
+#### 2. Offline Event Catalog
+
+The application stores a subset of the previously retrieved university event catalog. Unlike saved bookmarks, catalog entries are temporary and can be removed when they fall outside the applicable cache window.
+
+#### 3. Pending Schedule Operations
+
+Andes Events also persists user actions that cannot immediately be confirmed by the backend. Persisting an operation before reporting Pending sync allows the application to recover unfinished work after reopening.
+
+
+### e. Multi-threading / concurrency strategy
+
+
+The Andes Events feature implements **asynchronous I/O concurrency using Dart Futures and async/await**.
+
+This strategy allows the application to retrieve locally cached information and request the authoritative Firestore catalog concurrently instead of waiting for one operation to finish before starting the other.
+
+
+#### Problem
+
+The Andes Events screen requires information from two independent sources:
+
+1. SQLite, which provides locally cached events.
+2. Firebase Firestore, which provides the latest university event catalog.
+
+Executing these operations sequentially would introduce unnecessary waiting.
+
+For example, if the application waited for the cache read to finish before requesting Firestore, the total completion time could approach the sum of both operations.
+
+
+#### Race condition prevention
+
+Concurrent operations introduce a risk: a delayed cache read could overwrite more recent information retrieved from Firestore. To avoid this problem, the ViewModel uses generation identifiers and the `serverConfirmed` state. These checks prevent obsolete responses from replacing newer confirmed information.
+
+
+### f. Caching strategies
+
+
+The Andes Events view implements a **persistent cache-then-network strategy with a rolling 15-day cache and time-based eviction**.
+
+The objective is to provide access to recently retrieved university events during connectivity interruptions while preventing expired information from accumulating indefinitely.
+
+This strategy is appropriate because university events are time-sensitive. Events that have already ended should not remain in the active offline catalog simply because the user accessed them recently.
+
+
+#### Cache-then-network behavior
+
+When the user opens Andes Events, the application attempts to load the local cache while requesting a fresh catalog from Firestore. The locally stored information can be displayed immediately after its read completes.The Firestore response then replaces this provisional information when successful.
+
+
+#### Time-based eviction
+
+The cache uses a rolling window starting at midnight in Bogotá and ending at midnight 15 calendar days later. An event is eligible for the local cache when it overlaps the active window and has not ended.
+
+
+#### Why time-based eviction instead of LRU?
+
+A traditional Least Recently Used (LRU) cache removes the items that have not been accessed recently. However, event information has a natural expiration time. An event that took place yesterday is no longer relevant for the upcoming-events catalog, even if it was accessed moments ago. Conversely, an event scheduled for tomorrow may still be relevant even if it has not been viewed recently. For this reason, time-based eviction better matches the behavior of Andes Events.
+
 
 ---
 
