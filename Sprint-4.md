@@ -4,9 +4,9 @@ This page is the index of Sprint 4. It follows points 2, 3, 4 and 5 of the Sprin
 
 | Teammate | Page |
 |---|---|
-| Juan David Guzmán Casadiego | [[Sprint 4 · JD Extra|Sprint-4-JD-Extra]] and [[Schedule like Flutter, friends hidden offline, and Andes Events|Sprint-4-JD-Schedule-and-Andes-Events]] |
-| David Alfonso Pérez Rojas | [[Sprint 4 · David Extra|Sprint-4-David-Extra]] |
-| Tatiana Pérez Suancha | [[Sprint 4 · Tatiana Extra|Sprint-4-Tatiana-Extra]] |
+| Juan David Guzmán Casadiego | [Sprint 4 · JD Extra](Sprint-4-JD-Extra) and [Schedule like Flutter, friends hidden offline, and Andes Events](Sprint-4-JD-Schedule-and-Andes-Events) |
+| David Alfonso Pérez Rojas | [Sprint 4 · David Extra](Sprint-4-David-Extra) |
+| Tatiana Pérez Suancha | [Sprint 4 · Tatiana Extra](Sprint-4-Tatiana-Extra) |
 
 ---
 
