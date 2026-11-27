@@ -17,7 +17,7 @@ These changes are in `ScheduleActivity` and `activity_schedule.xml`:
 
 While offline, Schedule only shows **my** saved schedule:
 
-- The friend chips disappear and the friends lane says "Friends · offline".
+- The friend chips disappear and the friends lane says "Friends - offline".
 - "Add friends" and "Compare" are dimmed. Tapping them explains that comparing needs a connection.
 - The banner says "N free slots found in your schedule", not "common slots", because nobody is being compared.
 - A day saved together with friends is reduced to my own blocks. This uses `OfflineScheduleRepository.onlyOwner` and `ScheduleDayDao.newestOfDate`.
@@ -53,14 +53,14 @@ Added events are stored in `andesSchedule/{uid}/events` as busy minutes. `getSch
 - **Caching.** A rolling 15-day window in Bogotá (`AndesCacheWindow`) is stored in Room in the table `andes_events`, list `catalog`.
   - Events are evicted by date, not LRU, because events expire by time.
   - The copy on the phone is shown immediately while the backend is asked. The confirmed answer replaces both the screen and the copy in one transaction.
-- **Local storage.** Room table `andes_events`, migration 2 → 3, holds three lists:
+- **Local storage.** Room table `andes_events`, migration 2 -> 3, holds three lists:
   - `catalog` (public)
   - `saved` (bookmarks per account, never evicted)
   - `outbox` (adds waiting for the backend)
 
   The time of the last confirmed catalog is a single value, so it lives in SharedPreferences.
 - **Eventual connectivity.** `AndesOutbox` handles "Add to Schedule".
-  - The request is saved on the phone first, then sent. Its states are pending → syncing → confirmed or failed.
+  - The request is saved on the phone first, then sent. Its states are pending -> syncing -> confirmed or failed.
   - A lost connection keeps the request pending. A refusal from the backend becomes failed and is only sent again after the user taps Retry.
   - Sending happens when the screen opens, when the app opens online, and each time the connection returns (`ParchApplication`).
   - Each request carries `clientUserId`, so it is never sent for another account.
