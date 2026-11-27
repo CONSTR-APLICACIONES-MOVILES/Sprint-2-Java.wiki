@@ -313,10 +313,8 @@ A traditional Least Recently Used (LRU) cache removes the items that have not be
 
 ---
 
-## 5. Features and strategies by sprint
 
-
-## 5. Features and strategies by sprint (Gabriel Polania)
+## 5. Features and strategies by sprint 
 
 ### a. Features
 
