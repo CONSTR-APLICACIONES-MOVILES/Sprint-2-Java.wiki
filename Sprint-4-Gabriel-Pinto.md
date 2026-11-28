@@ -169,15 +169,15 @@ Previously, the activity-creation flow focused on completing and publishing a pl
 - Suggested for you highlights an eligible pending draft when personal publication history has a unique leading category.
 - Header refresh reloads the list and requests synchronization. No separate Sync drafts button is needed; reconnection also triggers synchronization automatically.
 
-![My drafts populated with controlled profiling fixtures](img/opt1_snapshot_optimized_emulator.png)
+![My drafts populated with controlled profiling fixtures](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/ac98518bd10f45e6598677f2bba72ede7e75e2e9/img/opt1_snapshot_optimized_emulator.png)
 
 *Benchmark build with seeded data; not proof of production Firebase synchronization or the latest UI wording.*
 
-![Unchanged-form autosave scenario: baseline benchmark](img/opt4_fingerprint_baseline_emulator.png)
+![Unchanged-form autosave scenario: baseline benchmark](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/ac98518bd10f45e6598677f2bba72ede7e75e2e9/img/opt4_fingerprint_baseline_emulator.png)
 
 *Baseline benchmark with the unchanged-form guard disabled.*
 
-![Unchanged-form autosave scenario: optimized benchmark](img/opt4_fingerprint_optimized_emulator.png)
+![Unchanged-form autosave scenario: optimized benchmark](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/ac98518bd10f45e6598677f2bba72ede7e75e2e9/img/opt4_fingerprint_optimized_emulator.png)
 
 *Optimized benchmark with the unchanged-form guard enabled. Both screenshots use controlled test data.*
 
