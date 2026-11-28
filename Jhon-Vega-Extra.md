@@ -26,7 +26,7 @@ The second one was a timer that rebuilt the whole screen every 30 seconds, just 
 
 **After:**
 
-[after_microoptimization2.png]
+<img width="480" height="589" alt="after_microoptimization2" src="https://github.com/user-attachments/assets/8e783d55-891a-42c2-8d58-ad3081285fca" />
 
 **Why:** the photo only changes when the user takes a new one. So now I keep the decoded image and reuse it until the photo changes.
 
@@ -34,11 +34,11 @@ The second one was a timer that rebuilt the whole screen every 30 seconds, just 
 
 **Before:**
 
-[before_microoptimization2.png]
+<img width="413" height="208" alt="before_microoptimization2" src="https://github.com/user-attachments/assets/35127fb7-6b9a-4d69-9a8d-459511975547" />
 
 **After:**
 
-[after_microoptimization1.png]
+<img width="399" height="553" alt="after_microoptimization1" src="https://github.com/user-attachments/assets/84fb7222-e067-48c7-801a-29ac1c8bf888" />
 
 **Why:** now there is only one timer, and it fires when the status really expires. If the user has no expiry, no timer runs. I also remove the listener in `dispose`. The user sees the same thing, the status still changes to Offline on time.
 
@@ -48,11 +48,11 @@ The second one was a timer that rebuilt the whole screen every 30 seconds, just 
 
 **Before:**
 
-[before_memory.png]
+<img width="1276" height="790" alt="before_memory" src="https://github.com/user-attachments/assets/ec2d199e-3809-4336-8145-999d33c23d86" />
 
 **After:**
 
-[after_memory.png]
+<img width="1274" height="693" alt="after_memory" src="https://github.com/user-attachments/assets/22328b5c-aa9b-4567-ba84-47f0ddd5e007" />
 
 | Metric | BEFORE | AFTER |
 |---|---:|---:|
@@ -70,7 +70,9 @@ In ParchApp there was no place to see the activities you already did with your g
 
 ### Implemented interface
 
-[activity_history_online.jpeg] [activity_history_offline.jpeg]
+<img width="738" height="1600" alt="activity_history_online" src="https://github.com/user-attachments/assets/1f01b3bf-ff99-4db5-bf24-be4af5143310" />
+
+<img width="738" height="1600" alt="activity_history_offline" src="https://github.com/user-attachments/assets/e5e543f3-96c7-4241-a519-060a339c3534" />
 
 The view includes:
 - the list of past activities with date, place, people and status
@@ -95,7 +97,7 @@ The view uses **prefetch with a local fallback**. When you open Profile with int
 | **Storage type** | Local JSON file and image cache. |
 | **Data type** | Title, place, date, status, number of people and coordinates of each activity. |
 
-[activity_history_online.jpeg]
+<img width="738" height="1600" alt="activity_history_online" src="https://github.com/user-attachments/assets/1bf7bb36-bfe8-4999-b675-58f36ea92956" />
 
 #### Scenario 2: Opening Activity history without internet
 
@@ -109,7 +111,7 @@ The view uses **prefetch with a local fallback**. When you open Profile with int
 | **Storage type** | Local JSON file and image cache. |
 | **Data type** | Saved activities and the date they were saved. |
 
-[activity_history_offline.jpeg]
+<img width="738" height="1600" alt="activity_history_offline" src="https://github.com/user-attachments/assets/030d0b8f-73e1-4fc1-b107-61827ff7db0e" />
 
 #### Scenario 3: No saved history and no internet
 
@@ -169,7 +171,11 @@ The map image of each activity comes from OpenStreetMap, and I save it with **`c
 | Sprint 4 | Location picker on iOS | Before it only worked on Android. Now the map and the place search work on iPhone too. |
 | Sprint 4 | Profile micro-optimizations | The photo is decoded once and there is only one status timer. |
 
-[chat_online.jpeg] [chat_offline.jpeg] [chat_recovered_connection.jpeg]
+<img width="738" height="1600" alt="chat_online" src="https://github.com/user-attachments/assets/6ed123fb-b36f-4c88-8f40-88d36911b0d6" />
+
+<img width="738" height="1600" alt="chat_offline" src="https://github.com/user-attachments/assets/6de4d70b-efa3-4bd0-acd2-7032ec601ac0" />
+
+<img width="738" height="1600" alt="chat_recovered_connection" src="https://github.com/user-attachments/assets/493511af-ff25-4797-8b2b-4d40c9f118f9" />
 
 ---
 
