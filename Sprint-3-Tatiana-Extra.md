@@ -47,7 +47,7 @@ Screenshots marked *phone* were taken on a real Xiaomi 25078RA3EL (Android 15); 
 
 *Phone: Groups list, Create Group with an invite, and the members of Group Details listening in real time. Emulator: the new group with its pending invite.*
 
-<img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Group_Details_Online.png" width="190"> <img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Group_Details_Online.png" width="190"> <img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Group_Details_Late.png" width="190"> <img src="images/tatiana/10-compare-preferred-hours-and-bq3.png" width="190">
+<img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Group_Details_Online.png" width="190"> <img src="https://raw.githubusercontent.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/main/img/S3_Group_Details_Late.png" width="190"> <img src="images/tatiana/10-compare-preferred-hours-and-bq3.png" width="190">
 
 *Phone: Group Details online (synced just now, F1 off campus with the phone's GPS, F3/F7 travel time from Google Maps) and F4 ranking by preferred hours with the BQ3 answer. Emulator: F1 on campus and the F3 late warning.*
 
