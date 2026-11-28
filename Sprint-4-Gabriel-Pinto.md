@@ -1,7 +1,7 @@
 **Responsible:** Gabriel Enrique Rodríguez Pinto  
 **Platform:** Flutter / Dart  
 **Repository:** [Sprint-4-Flutter](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter)  
-**Related Java implementation:** [David's Activity drafts](Sprint-4-David-Extra#4-new-feature-activity-drafts)
+
 
 This page documents My drafts, its local persistence and synchronization strategies, and the before/after evaluation of four optimization strategies. Source implementation, measurements on an Android emulator, and physical-device acceptance are identified separately.
 
