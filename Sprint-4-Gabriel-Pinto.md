@@ -169,7 +169,7 @@ Previously, the activity-creation flow focused on completing and publishing a pl
 - Suggested for you highlights an eligible pending draft when personal publication history has a unique leading category.
 - Header refresh reloads the list and requests synchronization. No separate Sync drafts button is needed; reconnection also triggers synchronization automatically.
 
-![My drafts populated with controlled profiling fixtures](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/ac98518bd10f45e6598677f2bba72ede7e75e2e9/img/opt1_snapshot_optimized_emulator.png)
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/raw/ac98518bd10f45e6598677f2bba72ede7e75e2e9/img/opt1_snapshot_optimized_emulator.png" alt="My drafts" width="350">
 
 *Benchmark build with seeded data; not proof of production Firebase synchronization or the latest UI wording.*
 
