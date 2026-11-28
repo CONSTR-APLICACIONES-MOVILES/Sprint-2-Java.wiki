@@ -112,6 +112,6 @@ Gabriel Pinto's [personal page](Sprint-4-Gabriel-Pinto#5-features-and-strategies
 
 Jhon Vega's Sprint 2 and Sprint 3 features and strategies are in the same tables of [his page](Sprint-4-Jhon-Vega-Extra#5-features-and-strategies-by-sprint), with a Sprint column. In Sprint 4 he also added the House Chat to the Flutter app, the same chat the Java app has, and made the location picker work on iPhone.
 
-### Ethics Video Reflection
+## 6. Ethics Video Reflection
 
 https://youtu.be/e-L3O9RAzCU
