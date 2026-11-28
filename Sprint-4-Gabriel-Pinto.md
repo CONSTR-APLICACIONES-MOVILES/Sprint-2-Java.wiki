@@ -173,11 +173,11 @@ Previously, the activity-creation flow focused on completing and publishing a pl
 
 *Benchmark build with seeded data; not proof of production Firebase synchronization or the latest UI wording.*
 
-![Unchanged-form autosave scenario: baseline benchmark](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/ac98518bd10f45e6598677f2bba72ede7e75e2e9/img/opt4_fingerprint_baseline_emulator.png)
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/raw/ac98518bd10f45e6598677f2bba72ede7e75e2e9/img/opt4_fingerprint_baseline_emulator.png" alt="Unchanged-form autosave: baseline benchmark" width="350">
 
 *Baseline benchmark with the unchanged-form guard disabled.*
 
-![Unchanged-form autosave scenario: optimized benchmark](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/blob/ac98518bd10f45e6598677f2bba72ede7e75e2e9/img/opt4_fingerprint_optimized_emulator.png)
+<img src="https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-2-Java/raw/ac98518bd10f45e6598677f2bba72ede7e75e2e9/img/opt4_fingerprint_optimized_emulator.png" alt="Unchanged-form autosave: optimized benchmark" width="350">
 
 *Optimized benchmark with the unchanged-form guard enabled. Both screenshots use controlled test data.*
 
