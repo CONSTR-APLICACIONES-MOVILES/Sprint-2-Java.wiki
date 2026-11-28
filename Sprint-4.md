@@ -11,6 +11,7 @@ here is the code for flutter team: https://github.com/CONSTR-APLICACIONES-MOVILE
 | David Alfonso Pérez Rojas | [Sprint 4 David Extra](Sprint-4-David-Extra) |
 | Tatiana Pérez Suancha | [Sprint 4 Tatiana Extra](Sprint-4-Tatiana-Extra) |
 | Gabriel Polania Olarte (Flutter) | [Sprint 4 Gabriel polania](Sprint-4-Gabriel-polania) |
+| Gabriel Pinto (Flutter) | [Sprint 4 Gabriel Pinto](Sprint-4-Gabriel-Pinto) |
 
 ---
 
