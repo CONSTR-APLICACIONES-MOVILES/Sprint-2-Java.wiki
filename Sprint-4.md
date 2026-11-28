@@ -3,7 +3,7 @@
 
 This page is the index of Sprint 4. It follows points 2, 3, 4 and 5 of the Sprint 4 description and links to the section of each teammate. The content of each Java section is available in `docs/` of the [SPRINT-3-JAVA repository](https://github.com/CONSTR-APLICACIONES-MOVILES/SPRINT-3-JAVA/tree/main/docs)
 
-here is the code for flutter team: https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-3-Flutter.git
+here is the code for flutter team: https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter.git
 
 | Teammate | Page |
 |---|---|
