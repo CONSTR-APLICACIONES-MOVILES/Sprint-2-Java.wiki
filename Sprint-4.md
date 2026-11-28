@@ -90,3 +90,7 @@ Uniandes students organizing study groups, project meetings and social plans wit
 | f. Caching | [f. Caching](Sprint-4-JD-Extra#f-caching) | [f. Caching](Sprint-4-David-Extra#f-caching) | [f. Caching](Sprint-4-Tatiana-Extra#f-caching) | [f. Caching](Sprint-4-Gabriel-polania#f-caching) |
 
 Sprint 2 and Sprint 3 rows: Juan David lists them in the same tables ([5. Features and strategies by sprint (Juan David)](Sprint-4-JD-Extra#5-features-and-strategies-by-sprint-juan-david)); for Tatiana they are in [[Sprint 3 Tatiana Extra|Sprint-3-Tatiana-Extra]]. Gabriel's Flutter contributions from Sprints 2 and 3 are documented in [Sprint 4 Gabriel polania](Sprint-4-Gabriel-polania#5-features-and-strategies-by-sprint-gabriel-polania).
+### Ethics Video Reflection
+
+https://youtu.be/e-L3O9RAzCU
+
