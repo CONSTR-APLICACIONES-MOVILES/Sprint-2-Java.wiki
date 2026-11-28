@@ -21,7 +21,7 @@ The second one was a timer that rebuilt the whole screen every 30 seconds, just 
 
 **Before:**
 
-<img width="501" height="199" alt="before_microoptimization1" src="https://github.com/user-attachments/assets/a07d7d4c-2cb3-4f7b-adc3-4ad1d19a8ff4" />
+<img width="501" height="199" alt="before_microoptimization1" src="https://github.com/user-attachments/assets/c19c783e-8a3e-4b05-9c8f-2741ddc17292" />
 
 
 **After:**
