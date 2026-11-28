@@ -75,7 +75,7 @@ Each table has a Sprint column. The rows of Sprint 2 and Sprint 3 come from the 
 | BQ | Type | Made by | Rationale | Sprint |
 |---|---|---|---|---|
 | **BQ10**: Which activity categories, study, sports, social, or other, are selected most and least frequently, and what percentage of activities in each category reach Confirmed status? | Type 3, Feature Analysis | Tatiana | Shows whether the current categories are useful, which ones to prioritize and whether new ones are needed. Answered in the team dashboard with filters by dates, group size and category (BQ10 explorer, callable `getCategoryConfirmation`). | 4 |
-| **BQ7**: At which step do most users abandon the activity creation process: group selection, category selection, date and time selection, location, activity details, or review? | Type 3, Feature Analysis | Tatiana | The creation form has several inputs. Knowing where people leave shows which part is too complex and should be simplified. Answered in the team dashboard (`insights/bq7_creation_abandonment`). | 3 |
+| **BQ7**: At which step do most users abandon the activity creation process: group selection, category selection, date and time selection, location, activity details, or review? | Type 3, Feature Analysis | Tatiana | The creation form has several inputs. Knowing where people leave shows which part is too complex and should be simplified. Answered in the team dashboard with filters by period (7, 14, 30, 90 days or custom dates), day or week and entry point, with the share per step in a table and a chart, ties shown, and CSV export (BQ7 explorer, callable `getCreationFunnel`). | 3 |
 | **BQ3**: What percentage of the time slots suggested by the recommendation engine are accepted by the organizer without being changed? | Type 2, Direct User Experience Improvement | Tatiana | It measures whether the recommender is useful, and the answer changes what the user sees: the most accepted position is marked *Recommended*. | 2 |
 
 The explorer filters by period (7, 14, 30, 90 days or own dates), group by day or week, group size (all, solo, 2-3, 4-6, 7+) and category. It shows the most and least used category, a bar chart by category (activities and percentage confirmed), a table by day or week and a CSV export. The function reads the `activities` collection by creation date and is only available to organization accounts, because it reads every activity. An activity counts as confirmed if its status is `CONFIRMED` now, so recent activities may still be confirmed later.
@@ -133,4 +133,30 @@ Scenarios, with the format of the class (Diagram EventualConnectivity):
 
 ## Evidence
 
-In `docs/evidence/sprint4/tatiana/`: the two Perfetto traces (`groups-before.pftrace` and `groups-after.pftrace`), the table of numbers (`groups-perfetto-summary.txt`) and the three screenshots of Help (`help-entry.png`, `help.png` and `help-offline.png`).
+In the folder `docs/evidence/sprint4/tatiana/` of the Java repository: the two Perfetto traces (`groups-before.pftrace` and `groups-after.pftrace`), the table of numbers (`groups-perfetto-summary.txt`) and the screenshots below.
+
+### Help
+
+| Groups with the ? button | Help | Help offline |
+|---|---|---|
+| ![Groups with the ? button](https://github.com/CONSTR-APLICACIONES-MOVILES/SPRINT-3-JAVA/blob/main/docs/evidence/sprint4/tatiana/help-entry.png?raw=true) | ![Help](https://github.com/CONSTR-APLICACIONES-MOVILES/SPRINT-3-JAVA/blob/main/docs/evidence/sprint4/tatiana/help.png?raw=true) | ![Help offline](https://github.com/CONSTR-APLICACIONES-MOVILES/SPRINT-3-JAVA/blob/main/docs/evidence/sprint4/tatiana/help-offline.png?raw=true) |
+
+### Activity history
+
+| Online | Offline, with the saved copy banner |
+|---|---|
+| ![Activity history online](https://github.com/CONSTR-APLICACIONES-MOVILES/SPRINT-3-JAVA/blob/main/docs/evidence/sprint4/tatiana/activity-history.png?raw=true) | ![Activity history offline](https://github.com/CONSTR-APLICACIONES-MOVILES/SPRINT-3-JAVA/blob/main/docs/evidence/sprint4/tatiana/activity-history-offline.png?raw=true) |
+
+### Business questions in the dashboard
+
+BQ10 explorer with custom dates: KPIs, chart and the table by category.
+
+![BQ10 explorer](https://github.com/CONSTR-APLICACIONES-MOVILES/SPRINT-3-JAVA/blob/main/docs/evidence/sprint4/tatiana/evidencia_bq10_con_datos.jpg?raw=true)
+
+BQ7 explorer with data: KPIs, chart and the most abandoned step (ties shown).
+
+![BQ7 explorer](https://github.com/CONSTR-APLICACIONES-MOVILES/SPRINT-3-JAVA/blob/main/docs/evidence/sprint4/tatiana/evidencia_bq7_con_datos.jpg?raw=true)
+
+BQ7 with reversed dates: clear message, everything cleared and CSV disabled.
+
+![BQ7 reversed dates](https://github.com/CONSTR-APLICACIONES-MOVILES/SPRINT-3-JAVA/blob/main/docs/evidence/sprint4/tatiana/evidencia_bq7_error_fechas.jpg?raw=true)
