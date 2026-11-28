@@ -1,5 +1,3 @@
-# Sprint 4: Gabriel Pinto
-
 **Responsible:** Gabriel Enrique Rodríguez Pinto  
 **Platform:** Flutter / Dart  
 **Repository:** [Sprint-4-Flutter](https://github.com/CONSTR-APLICACIONES-MOVILES/Sprint-4-Flutter)  
