@@ -51,7 +51,7 @@ Uniandes students organizing study groups, project meetings and social plans wit
   - Tatiana: Help offline, which means less friction.
   - Gabriel Polania (Flutter): Google Calendar import adoption can be evaluated through the percentage of Schedule slots originating from Google Calendar (Flutter BQ9). The Schedule implementation also supports private availability comparison and offline access.
   - Gabriel Pinto (Flutter): a controlled profile-mode benchmark with 60 active drafts recorded My drafts' mean opening interval decreasing from 55.484 ms to 28.984 ms with lazy card construction. These are emulator performance observations, not production adoption or revenue evidence. The new draft-history question returns a suggestion to the individual user; its profiling fixtures do not establish real-user impact. [Measurements and scope](Sprint-4-Gabriel-Pinto#3-micro-optimizations-my-drafts).
-- Jhon Vega (Flutter): BQ5 shows organizers how long groups of their size usually take to answer an invitation, so they know when to send a reminder. BQ11 shows which campus areas and times concentrate the most confirmed activities, in the BQ11 card of the dashboard.
+  - Jhon Vega (Flutter): BQ5 shows organizers how long groups of their size usually take to answer an invitation, so they know when to send a reminder. BQ11 shows which campus areas and times concentrate the most confirmed activities, in the BQ11 card of the dashboard.
 
 ### 5. Against the alternatives
 - **WhatsApp groups:** they only let you talk; they don't compute availability.
